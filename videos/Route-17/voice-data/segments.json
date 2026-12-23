@@ -1,0 +1,1845 @@
+[
+{
+"who": "hero",
+"start": 3.76,
+"end": 6.06,
+"text": "Last bus, 11.59?",
+"units": [
+0,
+1
+],
+"a": 3.64,
+"b": 6.28,
+"id": "s000"
+},
+{
+"who": "hero",
+"start": 7.06,
+"end": 8.72,
+"text": "Just one more box.",
+"units": [
+2
+],
+"a": 6.94,
+"b": 8.94,
+"id": "s001"
+},
+{
+"who": "hero",
+"start": 14.76,
+"end": 15.82,
+"text": "Almost done.",
+"units": [
+3
+],
+"a": 14.64,
+"b": 16.04,
+"id": "s002"
+},
+{
+"who": "hero",
+"start": 16.52,
+"end": 18.22,
+"text": "Okay, go.",
+"units": [
+4,
+5
+],
+"a": 16.4,
+"b": 18.44,
+"id": "s003"
+},
+{
+"who": "hero",
+"start": 21.94,
+"end": 24.54,
+"text": "$42? For such a short ride?",
+"units": [
+6
+],
+"a": 21.82,
+"b": 24.76,
+"id": "s004"
+},
+{
+"who": "hero",
+"start": 26.7,
+"end": 28.24,
+"text": "Maybe I can catch it.",
+"units": [
+7
+],
+"a": 26.58,
+"b": 28.46,
+"id": "s005"
+},
+{
+"who": "hero",
+"start": 30.0,
+"end": 30.6,
+"text": "Oh no!",
+"units": [
+8
+],
+"a": 29.88,
+"b": 30.82,
+"id": "s006"
+},
+{
+"who": "hero",
+"start": 33.28,
+"end": 35.18,
+"text": "Wait! Please wait!",
+"units": [
+9,
+10
+],
+"a": 33.16,
+"b": 35.4,
+"id": "s007"
+},
+{
+"who": "hero",
+"start": 38.78,
+"end": 41.12,
+"text": "Thanks. I almost missed it.",
+"units": [
+11,
+12
+],
+"a": 38.66,
+"b": 41.34,
+"id": "s008"
+},
+{
+"who": "driver",
+"start": 42.32,
+"end": 43.52,
+"text": "Last one tonight.",
+"units": [
+13
+],
+"a": 42.2,
+"b": 43.74,
+"id": "s009"
+},
+{
+"who": "hero",
+"start": 49.26,
+"end": 50.96,
+"text": "Excuse me, that's my stop.",
+"units": [
+14
+],
+"a": 49.14,
+"b": 51.18,
+"id": "s010"
+},
+{
+"who": "driver",
+"start": 51.32,
+"end": 52.42,
+"text": "I'm not stopping.",
+"units": [
+15
+],
+"a": 51.2,
+"b": 52.64,
+"id": "s011"
+},
+{
+"who": "hero",
+"start": 52.88,
+"end": 53.72,
+"text": "Wait, what?",
+"units": [
+16
+],
+"a": 52.76,
+"b": 53.94,
+"id": "s012"
+},
+{
+"who": "hero",
+"start": 55.08,
+"end": 56.82,
+"text": "You just passed my stop!",
+"units": [
+17
+],
+"a": 54.96,
+"b": 57.04,
+"id": "s013"
+},
+{
+"who": "hero",
+"start": 60.0,
+"end": 61.08,
+"text": "Why didn't you stop?",
+"units": [
+18
+],
+"a": 59.88,
+"b": 61.3,
+"id": "s014"
+},
+{
+"who": "driver",
+"start": 63.26,
+"end": 64.78,
+"text": "Don't ask me again.",
+"units": [
+19
+],
+"a": 63.14,
+"b": 65.0,
+"id": "s015"
+},
+{
+"who": "driver",
+"start": 66.14,
+"end": 67.72,
+"text": "Go back to your seat.",
+"units": [
+20
+],
+"a": 66.02,
+"b": 67.94,
+"id": "s016"
+},
+{
+"who": "hero",
+"start": 70.7,
+"end": 71.84,
+"text": "That store.",
+"units": [
+21
+],
+"a": 70.58,
+"b": 72.06,
+"id": "s017"
+},
+{
+"who": "hero",
+"start": 73.24,
+"end": 74.96,
+"text": "We passed this already.",
+"units": [
+22
+],
+"a": 73.12,
+"b": 75.18,
+"id": "s018"
+},
+{
+"who": "hero",
+"start": 76.54,
+"end": 78.12,
+"text": "How is that possible?",
+"units": [
+23
+],
+"a": 76.42,
+"b": 78.34,
+"id": "s019"
+},
+{
+"who": "hero",
+"start": 78.74,
+"end": 80.1,
+"text": "We haven't turned.",
+"units": [
+24
+],
+"a": 78.62,
+"b": 80.32,
+"id": "s020"
+},
+{
+"who": "hero",
+"start": 81.3,
+"end": 83.56,
+"text": "No, that's the same stop.",
+"units": [
+25
+],
+"a": 81.18,
+"b": 83.78,
+"id": "s021"
+},
+{
+"who": "hero",
+"start": 85.0,
+"end": 86.3,
+"text": "That's impossible.",
+"units": [
+26
+],
+"a": 84.88,
+"b": 86.52,
+"id": "s022"
+},
+{
+"who": "hero",
+"start": 88.24,
+"end": 90.12,
+"text": "I don't recognize this road.",
+"units": [
+27
+],
+"a": 88.12,
+"b": 90.34,
+"id": "s023"
+},
+{
+"who": "hero",
+"start": 92.68,
+"end": 93.72,
+"text": "Where are we?",
+"units": [
+28
+],
+"a": 92.56,
+"b": 93.94,
+"id": "s024"
+},
+{
+"who": "hero",
+"start": 96.48,
+"end": 99.5,
+"text": "Wait, look at the bench. Who left that mark?",
+"units": [
+29,
+30,
+31
+],
+"a": 96.36,
+"b": 99.72,
+"id": "s025"
+},
+{
+"who": "hero",
+"start": 104.04,
+"end": 105.8,
+"text": "Someone must have been here just now.",
+"units": [
+32
+],
+"a": 103.92,
+"b": 106.02,
+"id": "s026"
+},
+{
+"who": "girl",
+"start": 117.52,
+"end": 119.58,
+"text": "Did you see someone back there?",
+"units": [
+33
+],
+"a": 117.4,
+"b": 119.8,
+"id": "s027"
+},
+{
+"who": "hero",
+"start": 127.3,
+"end": 128.58,
+"text": "It's there again.",
+"units": [
+34
+],
+"a": 127.18,
+"b": 128.8,
+"id": "s028"
+},
+{
+"who": "hero",
+"start": 129.1,
+"end": 130.58,
+"text": "How did it get there?",
+"units": [
+35
+],
+"a": 128.98,
+"b": 130.8,
+"id": "s029"
+},
+{
+"who": "hero",
+"start": 140.88,
+"end": 143.6,
+"text": "My reflection. It didn't turn.",
+"units": [
+36,
+37
+],
+"a": 140.76,
+"b": 143.82,
+"id": "s030"
+},
+{
+"who": "girl",
+"start": 147.84,
+"end": 149.3,
+"text": "Did you hear that?",
+"units": [
+38
+],
+"a": 147.72,
+"b": 149.52,
+"id": "s031"
+},
+{
+"who": "hero",
+"start": 151.38,
+"end": 153.24,
+"text": "There is nobody out there.",
+"units": [
+39
+],
+"a": 151.26,
+"b": 153.46,
+"id": "s032"
+},
+{
+"who": "hero",
+"start": 154.24,
+"end": 155.68,
+"text": "Don't go near it.",
+"units": [
+40
+],
+"a": 154.12,
+"b": 155.9,
+"id": "s033"
+},
+{
+"who": "hero",
+"start": 157.0,
+"end": 159.32,
+"text": "Wait. Look at this.",
+"units": [
+41,
+42
+],
+"a": 156.88,
+"b": 159.54,
+"id": "s034"
+},
+{
+"who": "hero",
+"start": 160.54,
+"end": 163.6,
+"text": "These stops, they don't exist anymore.",
+"units": [
+43
+],
+"a": 160.42,
+"b": 163.82,
+"id": "s035"
+},
+{
+"who": "hero",
+"start": 167.28,
+"end": 169.48,
+"text": "The depot is the last stop.",
+"units": [
+44
+],
+"a": 167.16,
+"b": 169.7,
+"id": "s036"
+},
+{
+"who": "girl",
+"start": 170.38,
+"end": 172.8,
+"text": "A depot isn't a passenger stop.",
+"units": [
+45
+],
+"a": 170.26,
+"b": 173.02,
+"id": "s037"
+},
+{
+"who": "hero",
+"start": 173.96,
+"end": 178.96,
+"text": "Then this wasn't a normal route. Wait, there's a date here.",
+"units": [
+46,
+47,
+48
+],
+"a": 173.84,
+"b": 179.13,
+"id": "s038"
+},
+{
+"who": "girl",
+"start": 179.16,
+"end": 179.88,
+"text": "1999?",
+"units": [
+49
+],
+"a": 179.04,
+"b": 180.1,
+"id": "s039"
+},
+{
+"who": "hero",
+"start": 182.42,
+"end": 184.62,
+"text": "And we're still following this route.",
+"units": [
+50
+],
+"a": 182.3,
+"b": 184.84,
+"id": "s040"
+},
+{
+"who": "hero",
+"start": 185.76,
+"end": 187.06,
+"text": "Let me check the route.",
+"units": [
+51
+],
+"a": 185.64,
+"b": 187.28,
+"id": "s041"
+},
+{
+"who": "hero",
+"start": 188.72,
+"end": 191.74,
+"text": "It says Route 17 is discontinued.",
+"units": [
+52
+],
+"a": 188.6,
+"b": 191.96,
+"id": "s042"
+},
+{
+"who": "girl",
+"start": 192.4,
+"end": 193.74,
+"text": "Then what are we riding?",
+"units": [
+53
+],
+"a": 192.28,
+"b": 193.96,
+"id": "s043"
+},
+{
+"who": "girl",
+"start": 196.54,
+"end": 197.78,
+"text": "Someone's whispering.",
+"units": [
+54
+],
+"a": 196.42,
+"b": 198.0,
+"id": "s044"
+},
+{
+"who": "hero",
+"start": 199.84,
+"end": 202.06,
+"text": "Outside? We're moving.",
+"units": [
+55,
+56
+],
+"a": 199.72,
+"b": 202.28,
+"id": "s045"
+},
+{
+"who": "girl",
+"start": 202.72,
+"end": 204.08,
+"text": "It's right outside.",
+"units": [
+57
+],
+"a": 202.6,
+"b": 204.3,
+"id": "s046"
+},
+{
+"who": "girl",
+"start": 205.28,
+"end": 206.66,
+"text": "It's right outside.",
+"units": [
+58
+],
+"a": 205.16,
+"b": 206.88,
+"id": "s047"
+},
+{
+"who": "hero",
+"start": 207.26,
+"end": 208.74,
+"text": "That was your voice.",
+"units": [
+59
+],
+"a": 207.14,
+"b": 208.96,
+"id": "s048"
+},
+{
+"who": "girl",
+"start": 209.12,
+"end": 210.56,
+"text": "I didn't say anything.",
+"units": [
+60
+],
+"a": 209.0,
+"b": 210.78,
+"id": "s049"
+},
+{
+"who": "girl",
+"start": 211.84,
+"end": 213.54,
+"text": "I didn't say anything.",
+"units": [
+61
+],
+"a": 211.72,
+"b": 213.76,
+"id": "s050"
+},
+{
+"who": "girl",
+"start": 215.44,
+"end": 218.8,
+"text": "Don't look behind you. I never said that.",
+"units": [
+62,
+63
+],
+"a": 215.32,
+"b": 219.02,
+"id": "s051"
+},
+{
+"who": "hero",
+"start": 219.34,
+"end": 220.54,
+"text": "Then don't turn around.",
+"units": [
+64
+],
+"a": 219.22,
+"b": 220.76,
+"id": "s052"
+},
+{
+"who": "hero",
+"start": 221.26,
+"end": 223.22,
+"text": "Then don't turn around.",
+"units": [
+65
+],
+"a": 221.14,
+"b": 223.44,
+"id": "s053"
+},
+{
+"who": "hero",
+"start": 225.26,
+"end": 226.72,
+"text": "Look at the glass.",
+"units": [
+66
+],
+"a": 225.14,
+"b": 226.94,
+"id": "s054"
+},
+{
+"who": "girl",
+"start": 227.78,
+"end": 229.84,
+"text": "There are three reflections.",
+"units": [
+67
+],
+"a": 227.66,
+"b": 230.06,
+"id": "s055"
+},
+{
+"who": "hero",
+"start": 231.3,
+"end": 233.28,
+"text": "But there's only two of us.",
+"units": [
+68
+],
+"a": 231.18,
+"b": 233.5,
+"id": "s056"
+},
+{
+"who": "girl",
+"start": 234.4,
+"end": 236.64,
+"text": "There's nobody behind us!",
+"units": [
+69
+],
+"a": 234.28,
+"b": 236.86,
+"id": "s057"
+},
+{
+"who": "hero",
+"start": 238.98,
+"end": 240.5,
+"text": "Look at that seat.",
+"units": [
+70
+],
+"a": 238.86,
+"b": 240.72,
+"id": "s058"
+},
+{
+"who": "girl",
+"start": 241.5,
+"end": 243.34,
+"text": "Something just sat down.",
+"units": [
+71
+],
+"a": 241.38,
+"b": 243.56,
+"id": "s059"
+},
+{
+"who": "driver",
+"start": 244.88,
+"end": 246.46,
+"text": "Don't open the doors.",
+"units": [
+72
+],
+"a": 244.76,
+"b": 246.68,
+"id": "s060"
+},
+{
+"who": "hero",
+"start": 247.34,
+"end": 248.74,
+"text": "You know what's outside?",
+"units": [
+73
+],
+"a": 247.22,
+"b": 248.96,
+"id": "s061"
+},
+{
+"who": "driver",
+"start": 251.02,
+"end": 252.96,
+"text": "I've seen it at the stops.",
+"units": [
+74
+],
+"a": 250.9,
+"b": 253.18,
+"id": "s062"
+},
+{
+"who": "hero",
+"start": 254.22,
+"end": 256.56,
+"text": "That clock says 11.59.",
+"units": [
+75
+],
+"a": 254.1,
+"b": 256.78,
+"id": "s063"
+},
+{
+"who": "girl",
+"start": 257.28,
+"end": 260.04,
+"text": "But your phone says 12.17.",
+"units": [
+76
+],
+"a": 257.16,
+"b": 260.26,
+"id": "s064"
+},
+{
+"who": "hero",
+"start": 261.18,
+"end": 262.54,
+"text": "It's not moving.",
+"units": [
+77
+],
+"a": 261.06,
+"b": 262.76,
+"id": "s065"
+},
+{
+"who": "hero",
+"start": 265.34,
+"end": 266.64,
+"text": "I didn't mean to.",
+"units": [
+78
+],
+"a": 265.22,
+"b": 266.86,
+"id": "s066"
+},
+{
+"who": "girl",
+"start": 267.72,
+"end": 269.58,
+"text": "It's there! At the stop!",
+"units": [
+79,
+80
+],
+"a": 267.6,
+"b": 269.8,
+"id": "s067"
+},
+{
+"who": "driver",
+"start": 270.36,
+"end": 271.7,
+"text": "Don't ring it again.",
+"units": [
+81
+],
+"a": 270.24,
+"b": 271.92,
+"id": "s068"
+},
+{
+"who": "girl",
+"start": 272.46,
+"end": 273.9,
+"text": "We have to get out.",
+"units": [
+82
+],
+"a": 272.34,
+"b": 274.12,
+"id": "s069"
+},
+{
+"who": "hero",
+"start": 276.2,
+"end": 278.22,
+"text": "He said not to open the doors.",
+"units": [
+83
+],
+"a": 276.08,
+"b": 278.44,
+"id": "s070"
+},
+{
+"who": "girl",
+"start": 278.78,
+"end": 280.94,
+"text": "Then what do we do? Stay here?",
+"units": [
+84,
+85
+],
+"a": 278.66,
+"b": 281.16,
+"id": "s071"
+},
+{
+"who": "girl",
+"start": 282.12,
+"end": 283.9,
+"text": "Then I'll try the window.",
+"units": [
+86
+],
+"a": 282.0,
+"b": 284.12,
+"id": "s072"
+},
+{
+"who": "hero",
+"start": 286.54,
+"end": 287.8,
+"text": "Don't open that!",
+"units": [
+87
+],
+"a": 286.42,
+"b": 288.02,
+"id": "s073"
+},
+{
+"who": "hero",
+"start": 289.42,
+"end": 290.86,
+"text": "Close it! Now!",
+"units": [
+88,
+89
+],
+"a": 289.3,
+"b": 291.08,
+"id": "s074"
+},
+{
+"who": "girl",
+"start": 292.16,
+"end": 293.28,
+"text": "I'm trying!",
+"units": [
+90
+],
+"a": 292.04,
+"b": 293.5,
+"id": "s075"
+},
+{
+"who": "hero",
+"start": 296.24,
+"end": 298.28,
+"text": "It's shut. Look down.",
+"units": [
+91,
+92
+],
+"a": 296.12,
+"b": 298.5,
+"id": "s076"
+},
+{
+"who": "girl",
+"start": 298.86,
+"end": 300.36,
+"text": "It's still in here.",
+"units": [
+93
+],
+"a": 298.74,
+"b": 300.58,
+"id": "s077"
+},
+{
+"who": "hero",
+"start": 301.66,
+"end": 303.32,
+"text": "It's moving by itself.",
+"units": [
+94
+],
+"a": 301.54,
+"b": 303.54,
+"id": "s078"
+},
+{
+"who": "girl",
+"start": 304.68,
+"end": 306.34,
+"text": "It's going to that seat.",
+"units": [
+95
+],
+"a": 304.56,
+"b": 306.56,
+"id": "s079"
+},
+{
+"who": "hero",
+"start": 307.68,
+"end": 308.78,
+"text": "It stopped.",
+"units": [
+96
+],
+"a": 307.56,
+"b": 309.0,
+"id": "s080"
+},
+{
+"who": "driver",
+"start": 310.3,
+"end": 311.76,
+"text": "In 1999,",
+"units": [
+97
+],
+"a": 310.18,
+"b": 311.98,
+"id": "s081"
+},
+{
+"who": "driver",
+"start": 312.38,
+"end": 313.58,
+"text": "I opened the doors.",
+"units": [
+98
+],
+"a": 312.26,
+"b": 313.8,
+"id": "s082"
+},
+{
+"who": "hero",
+"start": 314.42,
+"end": 316.12,
+"text": "What happened after that?",
+"units": [
+99
+],
+"a": 314.3,
+"b": 316.34,
+"id": "s083"
+},
+{
+"who": "driver",
+"start": 317.36,
+"end": 319.68,
+"text": "One passenger never came back.",
+"units": [
+100
+],
+"a": 317.24,
+"b": 319.9,
+"id": "s084"
+},
+{
+"who": "girl",
+"start": 320.82,
+"end": 322.18,
+"text": "Do you see that?",
+"units": [
+101
+],
+"a": 320.7,
+"b": 322.4,
+"id": "s085"
+},
+{
+"who": "hero",
+"start": 324.98,
+"end": 326.14,
+"text": "Who are you?",
+"units": [
+102
+],
+"a": 324.86,
+"b": 326.36,
+"id": "s086"
+},
+{
+"who": "nevi",
+"start": 327.06,
+"end": 328.52,
+"text": "Don't open the doors.",
+"units": [
+103
+],
+"a": 326.94,
+"b": 328.74,
+"id": "s087"
+},
+{
+"who": "nevi",
+"start": 330.58,
+"end": 331.9,
+"text": "You rang the bell.",
+"units": [
+104
+],
+"a": 330.46,
+"b": 332.12,
+"id": "s088"
+},
+{
+"who": "hero",
+"start": 333.08,
+"end": 334.52,
+"text": "It was an accident.",
+"units": [
+105
+],
+"a": 332.96,
+"b": 334.74,
+"id": "s089"
+},
+{
+"who": "nevi",
+"start": 336.16,
+"end": 338.42,
+"text": "The bell tells it where to wait.",
+"units": [
+106
+],
+"a": 336.04,
+"b": 338.64,
+"id": "s090"
+},
+{
+"who": "driver",
+"start": 339.6,
+"end": 340.28,
+"text": "Nevi?",
+"units": [
+107
+],
+"a": 339.48,
+"b": 340.5,
+"id": "s091"
+},
+{
+"who": "driver",
+"start": 340.94,
+"end": 342.52,
+"text": "I thought you were gone.",
+"units": [
+108
+],
+"a": 340.82,
+"b": 342.74,
+"id": "s092"
+},
+{
+"who": "nevi",
+"start": 343.06,
+"end": 344.5,
+"text": "You remember me.",
+"units": [
+109
+],
+"a": 342.94,
+"b": 344.72,
+"id": "s093"
+},
+{
+"who": "hero",
+"start": 345.72,
+"end": 346.82,
+"text": "You know her?",
+"units": [
+110
+],
+"a": 345.6,
+"b": 347.04,
+"id": "s094"
+},
+{
+"who": "driver",
+"start": 349.4,
+"end": 351.48,
+"text": "She rang the bell that night, too.",
+"units": [
+111
+],
+"a": 349.28,
+"b": 351.7,
+"id": "s095"
+},
+{
+"who": "driver",
+"start": 352.34,
+"end": 354.6,
+"text": "at the old East Yard stop.",
+"units": [
+112
+],
+"a": 352.22,
+"b": 354.82,
+"id": "s096"
+},
+{
+"who": "driver",
+"start": 355.64,
+"end": 357.4,
+"text": "I thought she'd be safe.",
+"units": [
+113
+],
+"a": 355.52,
+"b": 357.62,
+"id": "s097"
+},
+{
+"who": "driver",
+"start": 359.86,
+"end": 361.72,
+"text": "I watched her step outside.",
+"units": [
+114
+],
+"a": 359.74,
+"b": 361.94,
+"id": "s098"
+},
+{
+"who": "driver",
+"start": 362.6,
+"end": 364.32,
+"text": "She walked toward the shelter.",
+"units": [
+115
+],
+"a": 362.48,
+"b": 364.54,
+"id": "s099"
+},
+{
+"who": "driver",
+"start": 365.14,
+"end": 366.5,
+"text": "And then...",
+"units": [
+116
+],
+"a": 365.02,
+"b": 366.72,
+"id": "s100"
+},
+{
+"who": "driver",
+"start": 367.2,
+"end": 368.36,
+"text": "she was gone.",
+"units": [
+117
+],
+"a": 367.08,
+"b": 368.58,
+"id": "s101"
+},
+{
+"who": "girl",
+"start": 372.88,
+"end": 374.54,
+"text": "It's moving away from her.",
+"units": [
+118
+],
+"a": 372.76,
+"b": 374.76,
+"id": "s102"
+},
+{
+"who": "nevi",
+"start": 375.7,
+"end": 377.66,
+"text": "It won't stay away for long.",
+"units": [
+119
+],
+"a": 375.58,
+"b": 377.88,
+"id": "s103"
+},
+{
+"who": "nevi",
+"start": 378.88,
+"end": 380.72,
+"text": "You two can still leave.",
+"units": [
+120
+],
+"a": 378.76,
+"b": 380.94,
+"id": "s104"
+},
+{
+"who": "hero",
+"start": 381.74,
+"end": 383.06,
+"text": "What about the driver?",
+"units": [
+121
+],
+"a": 381.62,
+"b": 383.28,
+"id": "s105"
+},
+{
+"who": "nevi",
+"start": 384.74,
+"end": 386.34,
+"text": "He's bound to this route.",
+"units": [
+122
+],
+"a": 384.62,
+"b": 386.56,
+"id": "s106"
+},
+{
+"who": "nevi",
+"start": 387.26,
+"end": 389.02,
+"text": "There's one way off this route.",
+"units": [
+123
+],
+"a": 387.14,
+"b": 389.24,
+"id": "s107"
+},
+{
+"who": "hero",
+"start": 390.38,
+"end": 391.0,
+"text": "Where?",
+"units": [
+124
+],
+"a": 390.26,
+"b": 391.22,
+"id": "s108"
+},
+{
+"who": "nevi",
+"start": 392.42,
+"end": 395.34,
+"text": "The old depot, before the final turn.",
+"units": [
+125
+],
+"a": 392.3,
+"b": 395.56,
+"id": "s109"
+},
+{
+"who": "girl",
+"start": 396.88,
+"end": 399.0,
+"text": "Wait, it's marked on the map.",
+"units": [
+126
+],
+"a": 396.76,
+"b": 399.22,
+"id": "s110"
+},
+{
+"who": "hero",
+"start": 400.26,
+"end": 401.62,
+"text": "The old depot?",
+"units": [
+127
+],
+"a": 400.14,
+"b": 401.84,
+"id": "s111"
+},
+{
+"who": "nevi",
+"start": 402.4,
+"end": 404.16,
+"text": "The line still goes there.",
+"units": [
+128
+],
+"a": 402.28,
+"b": 404.38,
+"id": "s112"
+},
+{
+"who": "hero",
+"start": 406.74,
+"end": 408.7,
+"text": "What if the bus goes out of service?",
+"units": [
+129
+],
+"a": 406.62,
+"b": 408.92,
+"id": "s113"
+},
+{
+"who": "girl",
+"start": 410.06,
+"end": 411.94,
+"text": "Would that take us to the depot?",
+"units": [
+130
+],
+"a": 409.94,
+"b": 412.16,
+"id": "s114"
+},
+{
+"who": "nevi",
+"start": 413.04,
+"end": 414.74,
+"text": "Only if the route lets it.",
+"units": [
+131
+],
+"a": 412.92,
+"b": 414.96,
+"id": "s115"
+},
+{
+"who": "girl",
+"start": 416.28,
+"end": 417.98,
+"text": "Then how do we change it?",
+"units": [
+132
+],
+"a": 416.16,
+"b": 418.2,
+"id": "s116"
+},
+{
+"who": "driver",
+"start": 420.26,
+"end": 422.3,
+"text": "Only I can set the destination.",
+"units": [
+133
+],
+"a": 420.14,
+"b": 422.52,
+"id": "s117"
+},
+{
+"who": "nevi",
+"start": 422.8,
+"end": 424.36,
+"text": "Then you have to choose.",
+"units": [
+134
+],
+"a": 422.68,
+"b": 424.58,
+"id": "s118"
+},
+{
+"who": "girl",
+"start": 425.92,
+"end": 427.38,
+"text": "Do you see those lights?",
+"units": [
+135
+],
+"a": 425.8,
+"b": 427.6,
+"id": "s119"
+},
+{
+"who": "hero",
+"start": 429.64,
+"end": 431.14,
+"text": "Is that the old depot?",
+"units": [
+136
+],
+"a": 429.52,
+"b": 431.36,
+"id": "s120"
+},
+{
+"who": "nevi",
+"start": 432.12,
+"end": 434.6,
+"text": "Yes. The final turn is close.",
+"units": [
+137,
+138
+],
+"a": 432.0,
+"b": 434.82,
+"id": "s121"
+},
+{
+"who": "girl",
+"start": 435.8,
+"end": 437.6,
+"text": "The sign is flickering.",
+"units": [
+139
+],
+"a": 435.68,
+"b": 437.82,
+"id": "s122"
+},
+{
+"who": "hero",
+"start": 440.14,
+"end": 441.48,
+"text": "Out of service?",
+"units": [
+140
+],
+"a": 440.02,
+"b": 441.7,
+"id": "s123"
+},
+{
+"who": "nevi",
+"start": 442.62,
+"end": 444.02,
+"text": "He hasn't chosen yet.",
+"units": [
+141
+],
+"a": 442.5,
+"b": 444.24,
+"id": "s124"
+},
+{
+"who": "hero",
+"start": 444.92,
+"end": 446.14,
+"text": "He has to switch it.",
+"units": [
+142
+],
+"a": 444.8,
+"b": 446.36,
+"id": "s125"
+},
+{
+"who": "girl",
+"start": 447.92,
+"end": 449.46,
+"text": "Before the final turn?",
+"units": [
+143
+],
+"a": 447.8,
+"b": 449.68,
+"id": "s126"
+},
+{
+"who": "nevi",
+"start": 450.62,
+"end": 453.2,
+"text": "At the depot. Not before.",
+"units": [
+144,
+145
+],
+"a": 450.5,
+"b": 453.42,
+"id": "s127"
+},
+{
+"who": "hero",
+"start": 455.12,
+"end": 456.34,
+"text": "Open the doors.",
+"units": [
+146
+],
+"a": 455.0,
+"b": 456.56,
+"id": "s128"
+},
+{
+"who": "hero",
+"start": 458.02,
+"end": 459.12,
+"text": "I didn't say that.",
+"units": [
+147
+],
+"a": 457.9,
+"b": 459.34,
+"id": "s129"
+},
+{
+"who": "nevi",
+"start": 461.04,
+"end": 462.72,
+"text": "It's using your voice.",
+"units": [
+148
+],
+"a": 460.92,
+"b": 462.94,
+"id": "s130"
+},
+{
+"who": "girl",
+"start": 464.96,
+"end": 466.82,
+"text": "I can't stop myself.",
+"units": [
+149
+],
+"a": 464.84,
+"b": 467.04,
+"id": "s131"
+},
+{
+"who": "hero",
+"start": 468.08,
+"end": 469.5,
+"text": "Don't touch the door!",
+"units": [
+150
+],
+"a": 467.96,
+"b": 469.72,
+"id": "s132"
+},
+{
+"who": "nevi",
+"start": 470.86,
+"end": 472.66,
+"text": "It only needs one of you.",
+"units": [
+151
+],
+"a": 470.74,
+"b": 472.88,
+"id": "s133"
+},
+{
+"who": "driver",
+"start": 473.92,
+"end": 475.12,
+"text": "Let her go.",
+"units": [
+152
+],
+"a": 473.8,
+"b": 475.34,
+"id": "s134"
+},
+{
+"who": "driver",
+"start": 475.64,
+"end": 476.78,
+"text": "Open the doors.",
+"units": [
+153
+],
+"a": 475.52,
+"b": 477.0,
+"id": "s135"
+},
+{
+"who": "hero",
+"start": 478.1,
+"end": 479.54,
+"text": "That wasn't the driver.",
+"units": [
+154
+],
+"a": 477.98,
+"b": 479.76,
+"id": "s136"
+},
+{
+"who": "nevi",
+"start": 480.4,
+"end": 482.1,
+"text": "It's coming from the fog.",
+"units": [
+155
+],
+"a": 480.28,
+"b": 482.32,
+"id": "s137"
+},
+{
+"who": "girl",
+"start": 484.62,
+"end": 486.28,
+"text": "It's coming out of the fog.",
+"units": [
+156
+],
+"a": 484.5,
+"b": 486.5,
+"id": "s138"
+},
+{
+"who": "hero",
+"start": 488.58,
+"end": 490.12,
+"text": "That's what was at the stop.",
+"units": [
+157
+],
+"a": 488.46,
+"b": 490.34,
+"id": "s139"
+},
+{
+"who": "nevi",
+"start": 491.08,
+"end": 492.32,
+"text": "Don't let it touch you.",
+"units": [
+158
+],
+"a": 490.96,
+"b": 492.54,
+"id": "s140"
+},
+{
+"who": "girl",
+"start": 494.34,
+"end": 495.72,
+"text": "It's coming closer!",
+"units": [
+159
+],
+"a": 494.22,
+"b": 495.94,
+"id": "s141"
+},
+{
+"who": "nevi",
+"start": 498.06,
+"end": 499.34,
+"text": "Stay behind me.",
+"units": [
+160
+],
+"a": 497.94,
+"b": 499.56,
+"id": "s142"
+},
+{
+"who": "hero",
+"start": 500.32,
+"end": 501.88,
+"text": "How long can you hold it?",
+"units": [
+161
+],
+"a": 500.2,
+"b": 502.1,
+"id": "s143"
+},
+{
+"who": "nevi",
+"start": 503.94,
+"end": 505.8,
+"text": "I can't hold it much longer.",
+"units": [
+162
+],
+"a": 503.82,
+"b": 506.02,
+"id": "s144"
+},
+{
+"who": "driver",
+"start": 506.82,
+"end": 508.32,
+"text": "I'm ending this route.",
+"units": [
+163
+],
+"a": 506.7,
+"b": 508.54,
+"id": "s145"
+},
+{
+"who": "hero",
+"start": 509.48,
+"end": 510.54,
+"text": "It's working.",
+"units": [
+164
+],
+"a": 509.36,
+"b": 510.76,
+"id": "s146"
+},
+{
+"who": "driver",
+"start": 514.5,
+"end": 515.84,
+"text": "Go. Now.",
+"units": [
+165,
+166
+],
+"a": 514.38,
+"b": 516.06,
+"id": "s147"
+},
+{
+"who": "girl",
+"start": 516.28,
+"end": 518.38,
+"text": "What about Nevi?",
+"units": [
+167
+],
+"a": 516.16,
+"b": 518.6,
+"id": "s148"
+},
+{
+"who": "nevi",
+"start": 519.34,
+"end": 521.14,
+"text": "Don't look back.",
+"units": [
+168
+],
+"a": 519.22,
+"b": 521.36,
+"id": "s149"
+},
+{
+"who": "girl",
+"start": 522.8,
+"end": 524.6,
+"text": "Is it over?",
+"units": [
+169
+],
+"a": 522.68,
+"b": 524.82,
+"id": "s150"
+},
+{
+"who": "nevi",
+"start": 526.98,
+"end": 528.66,
+"text": "For you.",
+"units": [
+170
+],
+"a": 526.86,
+"b": 528.88,
+"id": "s151"
+}
+]

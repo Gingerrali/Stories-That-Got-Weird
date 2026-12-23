@@ -1,0 +1,152 @@
+Detected language: English
+en
+   3.76-   8.72  Last bus, 11.59? Just one more box.
+  14.76-  18.22  Almost done. Okay, go.
+  21.94-  24.54  $42? For such a short ride?
+  26.70-  28.24  Maybe I can catch it.
+  30.00-  30.60  Oh no!
+  33.28-  35.18  Wait! Please wait!
+  38.78-  41.12  Thanks. I almost missed it.
+  42.32-  43.52  Last one tonight.
+  49.26-  50.96  Excuse me, that's my stop.
+  51.32-  52.42  I'm not stopping.
+  52.88-  53.72  Wait, what?
+  55.08-  56.82  You just passed my stop!
+  60.00-  61.08  Why didn't you stop?
+  63.26-  64.78  Don't ask me again.
+  66.14-  67.72  Go back to your seat.
+  70.70-  71.84  That store.
+  73.24-  74.96  We passed this already.
+  76.54-  78.12  How is that possible?
+  78.74-  80.10  We haven't turned.
+  81.30-  83.56  No, that's the same stop.
+  85.00-  86.30  That's impossible.
+  88.24-  90.12  I don't recognize this road.
+  92.68-  93.72  Where are we?
+  96.48-  99.50  Wait, look at the bench. Who left that mark?
+ 104.04- 105.80  Someone must have been here just now.
+ 117.52- 119.58  Did you see someone back there?
+ 127.30- 128.58  It's there again.
+ 129.10- 130.58  How did it get there?
+ 140.88- 142.10  My reflection.
+ 142.56- 143.60  It didn't turn.
+ 147.84- 149.30  Did you hear that?
+ 151.38- 153.24  There is nobody out there.
+ 154.24- 155.68  Don't go near it.
+ 157.00- 159.32  Wait. Look at this.
+ 160.54- 163.60  These stops, they don't exist anymore.
+ 167.28- 169.48  The depot is the last stop.
+ 170.38- 172.80  A depot isn't a passenger stop.
+ 173.96- 176.04  Then this wasn't a normal route.
+ 176.30- 178.96  Wait, there's a date here.
+ 179.16- 179.88  1999?
+ 182.42- 184.62  And we're still following this route.
+ 185.76- 187.06  Let me check the route.
+ 188.72- 191.74  It says Route 17 is discontinued.
+ 192.40- 193.74  Then what are we riding?
+ 196.54- 197.78  Someone's whispering.
+ 199.84- 202.06  Outside? We're moving.
+ 202.72- 204.08  It's right outside.
+ 205.28- 206.66  It's right outside.
+ 207.26- 208.74  That was your voice.
+ 209.12- 210.56  I didn't say anything.
+ 211.84- 213.54  I didn't say anything.
+ 215.44- 217.00  Don't look behind you.
+ 217.22- 218.80  I never said that.
+ 219.34- 220.54  Then don't turn around.
+ 221.26- 223.22  Then don't turn around.
+ 225.26- 226.72  Look at the glass.
+ 227.78- 229.84  There are three reflections.
+ 231.30- 233.28  But there's only two of us.
+ 234.40- 236.64  There's nobody behind us!
+ 238.98- 240.50  Look at that seat.
+ 241.50- 243.34  Something just sat down.
+ 244.88- 246.46  Don't open the doors.
+ 247.34- 248.74  You know what's outside?
+ 251.02- 252.96  I've seen it at the stops.
+ 254.22- 256.56  That clock says 11.59.
+ 257.28- 260.04  But your phone says 12.17.
+ 261.18- 262.54  It's not moving.
+ 265.34- 266.64  I didn't mean to.
+ 267.72- 269.58  It's there! At the stop!
+ 270.36- 271.70  Don't ring it again.
+ 272.46- 273.90  We have to get out.
+ 276.20- 278.22  He said not to open the doors.
+ 278.78- 280.94  Then what do we do? Stay here?
+ 282.12- 283.90  Then I'll try the window.
+ 286.54- 287.80  Don't open that!
+ 289.42- 290.86  Close it! Now!
+ 292.16- 293.28  I'm trying!
+ 296.24- 298.28  It's shut. Look down.
+ 298.86- 300.36  It's still in here.
+ 301.66- 303.32  It's moving by itself.
+ 304.68- 306.34  It's going to that seat.
+ 307.68- 308.78  It stopped.
+ 310.30- 313.58  In 1999, I opened the doors.
+ 314.42- 316.12  What happened after that?
+ 317.36- 319.68  One passenger never came back.
+ 320.82- 322.18  Do you see that?
+ 324.98- 326.14  Who are you?
+ 327.06- 328.52  Don't open the doors.
+ 330.58- 331.90  You rang the bell.
+ 333.08- 334.52  It was an accident.
+ 336.16- 338.42  The bell tells it where to wait.
+ 339.60- 342.52  Nevi? I thought you were gone.
+ 343.06- 344.50  You remember me.
+ 345.72- 346.82  You know her?
+ 349.40- 351.48  She rang the bell that night, too.
+ 352.34- 354.60  at the old East Yard stop.
+ 355.64- 357.40  I thought she'd be safe.
+ 359.86- 361.72  I watched her step outside.
+ 362.60- 364.32  She walked toward the shelter.
+ 365.14- 366.50  And then...
+ 367.20- 368.36  she was gone.
+ 372.88- 374.54  It's moving away from her.
+ 375.70- 377.66  It won't stay away for long.
+ 378.88- 380.72  You two can still leave.
+ 381.74- 383.06  What about the driver?
+ 384.74- 386.34  He's bound to this route.
+ 387.26- 389.02  There's one way off this route.
+ 390.38- 391.00  Where?
+ 392.42- 395.34  The old depot, before the final turn.
+ 396.88- 399.00  Wait, it's marked on the map.
+ 400.26- 401.62  The old depot?
+ 402.40- 404.16  The line still goes there.
+ 406.74- 408.70  What if the bus goes out of service?
+ 410.06- 414.74  Would that take us to the depot? Only if the route lets it.
+ 416.28- 417.98  Then how do we change it?
+ 420.26- 422.30  Only I can set the destination.
+ 422.80- 424.36  Then you have to choose.
+ 425.92- 427.38  Do you see those lights?
+ 429.64- 431.14  Is that the old depot?
+ 432.12- 434.60  Yes. The final turn is close.
+ 435.80- 437.60  The sign is flickering.
+ 440.14- 441.48  Out of service?
+ 442.98- 444.02  He hasn't chosen yet.
+ 445.28- 446.14  He has to switch it.
+ 447.92- 449.46  Before the final turn?
+ 450.62- 451.94  At the depot.
+ 452.32- 453.20  Not before.
+ 455.12- 456.34  Open the doors.
+ 458.32- 459.12  I didn't say that.
+ 461.04- 462.72  It's using your voice.
+ 464.96- 466.82  I can't stop myself.
+ 468.08- 469.50  Don't touch the door!
+ 470.86- 472.66  It only needs one of you.
+ 473.92- 476.78  Let her go. Open the doors.
+ 478.10- 479.54  That wasn't the driver.
+ 480.40- 482.10  It's coming from the fog.
+ 484.62- 486.28  It's coming out of the fog.
+ 488.58- 490.12  That's what was at the stop.
+ 491.08- 492.32  Don't let it touch you.
+ 494.34- 495.72  It's coming closer!
+ 498.06- 499.34  Stay behind me.
+ 500.32- 501.88  How long can you hold it?
+ 503.94- 505.80  I can't hold it much longer.
+ 506.82- 508.32  I'm ending this route.
+ 509.48- 510.54  It's working.
+ 514.50- 515.84  Go. Now.
+ 516.28- 518.38  What about Nevi?
+ 519.34- 521.14  Don't look back.
+ 522.80- 524.60  Is it over?
+ 526.98- 528.66  For you.

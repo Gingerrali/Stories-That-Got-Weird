@@ -1,0 +1,34 @@
+# Stories That Got Weird
+
+Канал с кратки саркастични 3D истории. Има един постоянен герой: белия човечец с голямата кръгла глава (HERO_V1). Всяко видео трае над 9 минути, нарязано на клипове по 10 секунди. Във видеата няма разказвач, а репликите са на английски. Започва се с нещо обикновено, всяко решение тегли следващото, а краят е без хепиенд.
+
+Тук е събрано всичко, направено досега: правилата, начинът на работа, master prompt-ите, промптовете, клиповете, готовите видеа, инструментите и дневникът.
+
+## Папките
+
+| Папка | Какво има |
+| --- | --- |
+| [`how-we-work/`](how-we-work/) | **Как работим.** Правилата, дневната рутина във Flow, как мисли Claude, програмите и наученото от грешките. Започни оттук |
+| [`master-prompts/`](master-prompts/) | Master prompt-ите (`White man prompt.docx` важи за всички нови видеа) и текстът им |
+| [`videos/`](videos/) | По една папка за всяко видео: документ с промптовете, клипове, готови видеа, скриптове |
+| [`ideas/`](ideas/) | Идеи, които чакат ред, и идеи, които вече са предлагани |
+| [`plans/`](plans/) | Планът за 10 видеа на месец: програми, цени, бюджет |
+| [`tools/`](tools/) | `voice-fix/`: еднакъв глас на всеки герой в цялото видео (Whisper, Demucs, Seed-VC) |
+| [`journal/`](journal/) | Дневникът (`notes.md`), хронологията на чатовете (`chat-log.md`) и пълният текст на първите два чата |
+
+## Видеата докъде са
+
+| Видео | Клипове | Състояние |
+| --- | --- | --- |
+| [**World War 3 Could Start Any Minute**](videos/WW3-Any-Minute/) | 55 (9:10) | Всеки ден по 5 клипа във Flow. Готови 1–10 (1:40) |
+| [**He Tried to Live Like Jason for One Weekend**](videos/Jason-Weekend/) | 56 (9:20) | Готови 1–12 (2:00) с GTA HUD. Вторият акаунт има месечни кредити, подновяват се на 11.01 |
+| [They Robbed a Restaurant. The Waiter Brought the Bill.](videos/Restaurant-Bill/) | 5 (0:50) | Готово: видео, Short, кукичка, миниатюра. Клип 4 чака да се генерира наново |
+| [He Missed the Last Bus Home (Route 17)](videos/Route-17/) | 56 | Готово, с оправени гласове. Видеото е 591 MB и не е качено тук (виж `videos/Route-17/README.md`) |
+| [He Rated His Taxi Driver 4 Stars](videos/Taxi-4-Stars/) | 56 | Промптове (важи v3) |
+| [He Sold His Old Teddy Bear for $12](videos/Teddy-Bear/) | 56 | Промптове |
+| [He Returned a Lost Wallet](videos/Wallet/) | 56 | Продукционен пакет |
+| [He Reclined His Seat on the Plane](videos/Recline-War/) | 56 | Промптове |
+| [He Told His Mom He Has a Girlfriend](videos/Mom-Dinner/) | 56 | Промптове |
+| [A Meteorite Crashed Through His Roof](videos/Meteorite-Landlord/) | 62 | Промптове |
+
+Обновено на 23.12.2026.

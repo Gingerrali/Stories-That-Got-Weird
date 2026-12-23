@@ -1,0 +1,4 @@
+- [White-hero prompt workflow](white-hero-prompt-workflow.md) — stage answers, Bulgarian + sarcastic, all-56-in-one Word doc, fixed seats, ideas already used
+- [Next episode: idea 7 "Declared Dead"](next-episode-idea-7-declared-dead.md) — when the prompt doc comes back, offer this idea and remind the user they chose it
+- [GitHub push from Mac](github-push-from-mac.md) — own repo LittleBanker1/Video-Scripts; push via SSH, videos in Git LFS
+- [Daily Flow video engine](daily-flow-video-engine.md) — from 22.12.2026: Claude makes 9+ min videos in Flow, 5 clips/day, hooks first, no happy end, ask for login

@@ -1,0 +1,789 @@
+"""Builds the production document of "World War 3 Could Start Any Minute" (55 clips, 9:10).
+
+Format follows the master prompt `White man prompt.docx` (Stage 3: every clip has a video prompt and, right
+below it, a short starting-frame prompt). Shared blocks are written once and pasted into every clip, so the
+characters, voices and colors are described with exactly the same words in every clip.
+
+The video is made in Google Flow, 5 clips (50 free credits) a day. Every day the next 5 clips are added to CLIPS
+and the PROGRESS table is updated; earlier approved clips are never changed (master prompt, rule H).
+
+Run: python3 make_prompts.py  ->  WW3-Any-Minute-Production.md and .html (.html -> .docx with textutil)
+"""
+import html
+from pathlib import Path
+
+TITLE = "World War 3 Could Start Any Minute"
+N = 55
+HERE = Path(__file__).parent
+STEM = "WW3-Any-Minute-Production"
+
+
+def ts(sec):
+    return f"{sec // 60:02d}:{sec % 60:02d}"
+
+
+OPENING = ("Use the user-supplied starting frame for THIS specific clip as the exact visual frame at 0.0 seconds. "
+           "Match its camera angle, composition, character positions, props, facial expressions, colors and lighting "
+           "BEFORE any motion. Animate naturally FROM THAT FRAME; do not substitute or recreate the previous clip's last frame.")
+FORMAT = ("Create an EXACTLY 10-second smooth horizontal 16:9 cinematic 3D animated clip with {shots} connected timed shots, "
+          "natural spoken English and accurate mouth sync. Do not display instructions, prompt syntax, captions or title words. "
+          "No narrator, background music, sound effects, subtitles, speech bubbles, logos, watermarks or unnecessary written labels.")
+ASK = "ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!"
+CHAR_LOCK = ("MANDATORY CHARACTER / REFERENCE LOCK: Use the uploaded IMG_1611 pure-white hero photo as the single definitive visual "
+             "reference. Create the SAME minimalist adorable soft-3D humanoid: enormous rounded white head, small narrow white torso, "
+             "two naturally attached slim white arms ending in simple white mitten hands, and two short white legs with rounded feet. "
+             "The perfectly smooth opaque matte/satin body material is #FFFFFF on every surface. The face has exactly two spaced tiny "
+             "dark charcoal oval eyes #222222 and one short, flat dark horizontal mouth #222222; no nose, hair, ears, costume or "
+             "accessory. Match the photograph's proportions, calm face and high-quality soft cinematic rendering; do not make him "
+             "colorful, pink, beige, gray, 2D, anime-like, armless, faceless, human-skinned or a glass figurine. All guests are the "
+             "SAME uniformly pure-white species, each with exactly ONE individually identified, permanently consistent white-on-white "
+             "distinctive feature. Render environments as richly textured dimensional cinematic 3D.")
+
+SPECIES = ("the SAME pure-white species and proportions as HERO_V1 (enormous round #FFFFFF head about half of figure height, small "
+           "narrow torso, two slim attached arms with mitten hands, two short legs with rounded feet, two tiny oval eyes #222222 "
+           "and one short flat mouth #222222, mouth interior #252525 only while speaking)")
+
+
+def guest(gid, role, size, marker, persona):
+    return (f"{gid} — {role}: {SPECIES}, {size}; exactly ONE white #FFFFFF marker and nothing else worn or attached: {marker}. "
+            f"{persona}")
+
+
+HERO = ("HERO_V1 — THE WHITE HERO, the only main protagonist, no marker and no accessory: smooth opaque #FFFFFF body; large almost "
+        "circular separate head (about half of total figure height); small tapered torso; exactly two narrow arms with soft rounded "
+        "mitten hands attached at the upper torso; two short sturdy rounded legs with small flat feet; two small spaced oval eyes "
+        "#222222 and one tiny centered flat horizontal mouth #222222 on the head only (optional mouth interior #252525 during "
+        "speech); kind, observant, slightly awkward, takes the daily news completely literally and answers everything with dry, "
+        "deadpan sarcasm, brave when consequences demand it. Signature acting: slightly tilts the giant head, pauses before "
+        "speaking, lifts one small hand, takes short anxious steps. Hands hold objects with the rounded mitten tip or by closing "
+        "around the object; never floating or extra hands. He has no permanent accessory. STORY-PROP EXCEPTION approved by "
+        "the user: later in the story he puts on things he bought or was given (an olive-green military helmet, a gas mask, a "
+        "black police ankle monitor); each is a removable story prop, worn ONLY in the clips whose prompt says so, sits on top of "
+        "his unchanged white body, never changes his head or body shape, and is never added in any other clip.")
+CHARS = {
+    "HERO_V1": HERO,
+    "ANCHOR_G1": guest("ANCHOR_G1", "THE TV NEWS ANCHOR (seen only on TV screens and in the studio)", "same height as the hero",
+                       "one small white clip-on lapel microphone on the upper left of the torso",
+                       "Grave, dramatic, loves the word 'breaking'. Signature acting: sits perfectly upright behind a news desk, "
+                       "leans toward the camera on important words, both mitten hands flat on the desk."),
+    "BOSS_G2": guest("BOSS_G2", "THE BOSS", "about 5% taller than the hero", "one plain white necktie hanging from the neck",
+                     "Relentlessly upbeat corporate optimist who hears nothing but numbers. Signature acting: big open-palm "
+                     "presentation gestures, a frozen smile, blinks twice when confused."),
+    "CASHIER_G3": guest("CASHIER_G3", "THE SUPERMARKET CASHIER", "about 5% shorter than the hero",
+                        "one plain white apron tied at the waist",
+                        "Bored, deadpan, has seen everything. Signature acting: half-closed eyes, slow scanning movements, "
+                        "never surprised."),
+    "SELLER_G4": guest("SELLER_G4", "THE WEAPONS-SHOP SELLER", "about 10% taller and slightly wider than the hero",
+                       "one white sculpted handlebar mustache above the mouth (the mouth always stays fully visible)",
+                       "Friendly, slow, proud salesman who treats the apocalypse like a sports season. Signature acting: leans on "
+                       "the counter with both mitten hands, nods slowly."),
+    "TRAINER_G5": guest("TRAINER_G5", "THE FITNESS INFLUENCER", "about 5% taller than the hero",
+                        "one white sweatband around the head above the eyes",
+                        "Loud, cheerful, films everything for content. Signature acting: holds his phone up in his right mitten "
+                        "hand, bounces on his short legs, double thumbs-up gestures with mitten hands."),
+    "GRANDPA_G6": guest("GRANDPA_G6", "THE OLD NEIGHBOR, A VETERAN OF A REAL WAR LONG AGO", "about 10% shorter than the hero, "
+                        "slightly stooped", "one round white medal on a short white ribbon on the upper left of the torso",
+                        "Quiet, kind, dry humor, has seen what the news only talks about. Signature acting: slow careful steps, "
+                        "one mitten hand often resting on the door frame or a surface."),
+    "DETECTIVE_G7": guest("DETECTIVE_G7", "THE DETECTIVE", "about 10% taller than the hero",
+                          "one white fedora hat on the head",
+                          "Completely serious, tired, never jokes and never laughs; the comedy comes only from the hero. "
+                          "Signature acting: very still, slow deliberate hand movements, leans forward when pressing."),
+    "BUNKERBRO_G8": guest("BUNKERBRO_G8", "THE SURVIVAL-COURSE INFLUENCER", "same height as the hero",
+                          "one white tactical backpack on the back",
+                          "Smooth, intense salesman of fear. Signature acting: points straight at the camera, slow confident "
+                          "nods."),
+    "PRODUCER_G9": guest("PRODUCER_G9", "THE TV PRODUCER", "about 5% shorter than the hero",
+                         "one white sculpted headset (a thin band over the head, one ear cup and a short mic boom)",
+                         "Fast, cheerful, ruthless; thinks only in ratings. Signature acting: walks fast, talks while moving, "
+                         "snaps the mitten fingers-tip toward people."),
+    "OFFICER_G10": guest("OFFICER_G10", "THE UNIFORMED POLICE OFFICER", "about 5% taller than the hero",
+                         "one white peaked police cap on the head",
+                         "Calm, firm, by the book, completely serious. Signature acting: stands straight, short precise movements."),
+}
+
+VOICES = {
+    "HERO_V1": ("HERO_V1 (WHITE HERO) — young-adult masculine mid-range/soft tenor, warm clear slightly breathy timbre, natural "
+                "General American English, measured conversational pace, gentle reflective pauses, a light rising hesitation under "
+                "stress and grounded sincere endings; friendly, subtly awkward and emotionally expressive without cartoon shouting. "
+                "Same exact voice, accent, pitch impression, resonance, articulation and speaking manner in every clip."),
+    "ANCHOR_G1": ("ANCHOR_G1 (voice ANCHOR_V1) — mature masculine polished broadcast tenor-baritone, bright resonant studio timbre, "
+                  "crisp General American English, urgent dramatic emphasis that rises on key words, steady news-reading pace. "
+                  "One-off episode role voice; identical in every clip."),
+    "BOSS_G2": ("BOSS_G2 (voice BOSS_V1) — middle-aged masculine mid-range, slightly nasal, upbeat corporate cadence, General "
+                "American English, quick buzzword rhythm with a forced cheerful lift at the end of every phrase. One-off episode "
+                "role voice; identical in every clip."),
+    "CASHIER_G3": ("CASHIER_G3 (voice CASHIER_V1) — young-adult feminine mid-range, flat bored deadpan with light vocal fry, General "
+                   "American English, slow even pace, no emotion at all. One-off episode role voice; identical in every clip."),
+    "SELLER_G4": ("SELLER_G4 (voice SELLER_V1) — older masculine deep warm bass-baritone, gentle Southern US drawl, slow friendly "
+                  "salesman pace, chuckling warmth. One-off episode role voice; identical in every clip."),
+    "TRAINER_G5": ("TRAINER_G5 (voice TRAINER_V1) — young-adult masculine bright high-energy tenor, slightly raspy, General American "
+                   "English, fast loud hype cadence. One-off episode role voice; identical in every clip."),
+    "GRANDPA_G6": ("GRANDPA_G6 (voice GRANDPA_V1) — elderly masculine soft low register, gentle rasp, General American English, slow "
+                   "warm pace with long thoughtful pauses. One-off episode role voice; identical in every clip."),
+    "DETECTIVE_G7": ("DETECTIVE_G7 (voice DETECTIVE_V1) — mature masculine low gravelly baritone, dry and tired, General American "
+                     "English, slow flat deliberate delivery, never jokes. One-off episode role voice; identical in every clip."),
+    "BUNKERBRO_G8": ("BUNKERBRO_G8 (voice BUNKERBRO_V1) — adult masculine smooth mid-range podcast voice, intense half-whisper, "
+                     "General American English, confident slow sales rhythm. One-off episode role voice; identical in every clip."),
+    "PRODUCER_G9": ("PRODUCER_G9 (voice PRODUCER_V1) — adult feminine bright mid-high register, fast clipped delivery, General "
+                    "American English, cheerful and ruthless. One-off episode role voice; identical in every clip."),
+    "OFFICER_G10": ("OFFICER_G10 (voice OFFICER_V1) — adult feminine firm low-mid register, General American English, short calm "
+                    "commands. One-off episode role voice; identical in every clip."),
+}
+
+COLOR_LOCK = ("MANDATORY COLOR / LIGHTING LOCK: IMG_1611 is the hero identity reference. HERO BODY #FFFFFF; every guest body #FFFFFF; "
+              "every guest's single marker #FFFFFF; eyes and mouths #222222 (optional mouth interior during speech #252525). "
+              "Scene palette, locked exactly: {palette}. Lighting: {light} Keep white balance, exposure, contrast, shadow "
+              "density, highlight warmth and saturation identical from the first to the last frame of this clip and consistent with "
+              "adjoining clips in the same location. Neutral gray shading and mild reflected scene color on the white bodies "
+              "is lighting only, never a recolor. No auto-beautification, no regrading, no tinted body bases, no glossy plastic or "
+              "glass look, no 2D painted style. Keep white markers readable through relief, silhouette and soft shadow, never gray "
+              "or tinted.")
+NO_MORPH = ("NO-MORPHING RULES: every character stays a separate solid non-intersecting body volume with independently attached limbs "
+            "and a stable identity. No fusion, overlap-through-bodies, morphing, swapped markers, clones, invented extras, "
+            "disappearing or teleporting characters, extra arms or floating hands. Camera cuts never relocate or erase offscreen "
+            "characters; they stay where last established until explicitly moved. Every shot's ending positions and prop ownership "
+            "are the next shot's opening state. A prop stays in the identified hand or a clear resting place until a visible transfer. "
+            "Nobody is ever hurt and no weapon is ever aimed at anyone; any weapon appears only as a boxed product, a photo or a "
+            "target-practice object.")
+DIALOGUE_HEAD = ("EXACT SPOKEN DIALOGUE (local timestamps; natural pace, accurate synchronized 3D mouth shapes; a speaker's mouth closes "
+                 "when the line ends; mouth movement belongs only to the correct visible speaker, an offscreen voice produces no mouth "
+                 "shapes on anyone):")
+CLOSING = ("Use Omni 1.2 Flash, 10-second 16:9 animated clip referencing my generated scene visual, 360p using 10 credits only. " + ASK)
+HERO_SHORT_HELMET = ("HERO_V1, identical to the attached IMG_1611 reference (giant round white #FFFFFF head, small white torso, two "
+                     "mitten hands, short legs, tiny #222222 oval eyes and flat #222222 mouth), his only accessory an olive-green "
+                     "military helmet #556B2F sitting slightly too small and tilted on top of his head")
+FRAME_END = ("make the main character absolutely identical in appearance to the one on the reference picture attached "
+             "(you can change position of the body and emotions only)")
+HERO_SHORT = ("HERO_V1, identical to the attached IMG_1611 reference (giant round white #FFFFFF head, small white torso, two mitten "
+              "hands, short legs, tiny #222222 oval eyes and flat #222222 mouth, no accessory)")
+
+# ---------------------------------------------------------------- locations
+INTERROGATION = dict(
+    desc=("realistic dimensional 3D police interrogation room at night: gray-green concrete walls #5E6B63, a brushed-steel table "
+          "#8C9196 in the middle of the room, one cold-white hanging lamp #DDE6EA directly above the table, a large dark one-way "
+          "mirror #1C2226 on one wall, a closed gray steel door #4A4F55, two plain metal chairs. Seats never change: HERO_V1 sits "
+          "on the chair facing the one-way mirror; DETECTIVE_G7 sits on the chair with his back to the one-way mirror."),
+    palette=("concrete walls #5E6B63, steel table #8C9196, lamp light #DDE6EA, one-way mirror #1C2226, steel door #4A4F55, "
+             "bean-can labels orange #E07A2F, crossbow box black #2B2B2B, drone gray #9AA0A6, water-supply map blue #2F6DB5, "
+             "paper cup #F1EFEA"),
+)
+KITCHEN = dict(
+    desc=("realistic dimensional 3D small, cozy city-apartment kitchen on a sunny morning: pale butter-yellow walls #F2E3B3, mint "
+          "cabinets #9CCFB8, a small wooden table #A0703F with two chairs, a window with soft morning sun #FFE7A8 and a potted "
+          "basil plant, a round white wall clock with black hands above the window, a small black TV #1A1A1A standing on the "
+          "counter by the left wall. HERO_V1's place never changes: he sits on the chair at the table facing the TV."),
+    palette=("walls #F2E3B3, cabinets #9CCFB8, table #A0703F, morning sun #FFE7A8, TV frame #1A1A1A, news graphics red #C8102E and "
+             "navy #14213D, cereal bowl blue #3D6FB6, milk #F7F7F2, phone #1E1E24, notification red #E53935, paper napkin "
+             "#FAF8F2, blue pen #2457A6"),
+)
+MEETING = dict(
+    desc=("realistic dimensional 3D modern glass-walled office meeting room in daylight: glass walls #BFD4E0, gray carpet #6E7378, "
+          "a long white meeting table #EDEDED with eight black office chairs #2B2B2B, all empty except HERO_V1's, a projector "
+          "screen at the far end of the table showing a rising blue bar chart #2F80ED with an orange arrow #F2994A and no legible "
+          "text, a city skyline through the window."),
+    palette=("glass #BFD4E0, carpet #6E7378, table #EDEDED, chairs #2B2B2B, chart blue #2F80ED, arrow orange #F2994A, daylight "
+             "#F5F8FA, skyline gray-blue #8FA3B5"),
+)
+BOSS_OFFICE = dict(
+    desc=("realistic dimensional 3D small corner manager's office in daylight: white walls #F4F4F2, a walnut desk #6B4F3A, a black "
+          "office chair behind it, a tall potted fiddle-leaf plant #4A7C3A in the corner, a window with a city skyline. BOSS_G2 "
+          "sits in his chair behind the desk; HERO_V1 stands at the front edge of the desk."),
+    palette=("walls #F4F4F2, desk #6B4F3A, plant #4A7C3A, chair #2B2B2B, lanyard blue #2F80ED, badge card white #FAFAFA with blue "
+             "stripe #2F80ED, tablet #1E1E24, survey stars yellow #F2C94C, daylight #F5F8FA"),
+)
+
+CLIPS = [
+    dict(  # ------------------------------------------------------------ 1
+        beat="Разпит, нощ. Детективът нарежда снимки: боб, арбалет, дрон, картата на водопровода. „I was preparing.“ — „For what?“ — „The news.“",
+        cast=["HERO_V1", "DETECTIVE_G7"],
+        loc=INTERROGATION,
+        state=("THE HOOK. Present day, night: HERO_V1 has been arrested and sits in a police interrogation room. DETECTIVE_G7 "
+               "lays out photos of everything the hero bought. This is the end of the story's first act shown first; the next clip "
+               "jumps back three weeks. State carried in: this is the opening clip; nothing happened before."),
+        props=("DETECTIVE_G7 holds a small stack of four glossy photos in his left mitten hand; his right mitten hand rests flat on "
+               "the table. The photos show, in order: a shopping cart heaped with orange-labeled bean cans #E07A2F; a black boxed "
+               "crossbow #2B2B2B lying in its packaging; a small gray drone #9AA0A6; a blue city water-supply map #2F6DB5 (lines and "
+               "pipes only, no legible text). A paper cup of water #F1EFEA stands in front of HERO_V1, both his mitten hands around it."),
+        light=("one cold-white hanging lamp #DDE6EA directly above the table as hard top key light, dark falloff toward the walls, "
+               "faint reflections in the one-way mirror, low exposure, high contrast, cool-neutral white balance."),
+        staging=("Medium two-shot from the side of the table, camera at seated eye level, perpendicular to the table. DETECTIVE_G7 "
+                 "sits on the chair with his back to the one-way mirror, the photo stack in his left mitten hand, his right mitten "
+                 "hand flat on the steel table, leaning slightly forward; HERO_V1 sits opposite him on the chair facing the one-way "
+                 "mirror, both mitten hands around the paper cup, back straight, calm. ON SCREEN: DETECTIVE_G7 on the left of the "
+                 "screen with the dark mirror behind him, HERO_V1 on the right of the screen, the lamp at top-center. CAMERA AXIS "
+                 "LOCK: every shot is filmed from this same side of the table; DETECTIVE_G7 always stays on the left of the screen "
+                 "and HERO_V1 on the right; nobody changes chairs."),
+        shots=[
+            "SHOT 1 (0.0-4.5s) — HIGH-ANGLE CLOSE-UP on the table from the same side: DETECTIVE_G7's right mitten hand takes the "
+            "photos one by one from his left hand and lays three of them in a row in front of HERO_V1 (beans, crossbow, drone), "
+            "one slap per photo. Visible: DETECTIVE_G7's hands, HERO_V1's hands around the cup.",
+            "SHOT 2 (4.5-6.5s) — MEDIUM on HERO_V1 from the same side: he looks at the photos, then up at the detective, gives a "
+            "tiny shrug and lifts his right mitten hand off the cup. Visible: HERO_V1, DETECTIVE_G7's shoulder at the left edge.",
+            "SHOT 3 (6.5-10.0s) — MEDIUM TWO-SHOT from the same side: DETECTIVE_G7 slowly lays the fourth photo (the blue water "
+            "map) next to the others with his right hand and leans forward; HERO_V1 tilts his giant head and answers calmly. "
+            "Visible: DETECTIVE_G7, HERO_V1.",
+        ],
+        lines=[("0.5-4.2", "DETECTIVE_G7", "flat, slow, heavy", "Four hundred cans of beans. A crossbow. A drone."),
+               ("4.7-5.9", "HERO_V1", "calm, matter-of-fact", "I was preparing."),
+               ("6.7-7.4", "DETECTIVE_G7", "dry, leaning in", "For what?"),
+               ("8.1-9.1", "HERO_V1", "sincere, deadpan", "The news.")],
+        final=("Medium two-shot: DETECTIVE_G7 on the left of the screen leaning over the four photos laid in a row, HERO_V1 on the "
+               "right of the screen looking straight at him, head slightly tilted, one mitten hand open above the cup. End on a "
+               "readable composition held for about half a second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("three weeks earlier, a bright morning: a close-up of the small black TV on the kitchen counter showing "
+                   "ANCHOR_G1 behind a news desk with red and navy news graphics; HERO_V1 soft-focus at the table in the background, "
+                   "a spoon raised halfway to his mouth."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in a police interrogation room at night: concrete walls "
+               "#5E6B63, a steel table #8C9196 under one cold-white lamp #DDE6EA, a dark one-way mirror #1C2226; side view. Left: DETECTIVE_G7, a pure-white #FFFFFF soft-3D figure with ONE white "
+               "fedora, back to the mirror, holding four photos, leaning forward. Right: " + HERO_SHORT + ", seated "
+               "facing him, hands around a paper cup, calm. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 2
+        beat="Три седмици по-рано, слънчева сутрин. По телевизора: „World War 3 could start any minute.“ Лъжицата спира. „Which minute?“",
+        cast=["HERO_V1", "ANCHOR_G1"],
+        loc=KITCHEN,
+        state=("Three weeks earlier, an ordinary sunny morning, before any of it happened: HERO_V1 eats cereal while the morning news "
+               "plays. The bright warm kitchen (after the cold night interrogation room) tells the viewer this is earlier; no "
+               "on-screen text. State carried in: in the present, HERO_V1 is being interrogated about the beans, the crossbow, the "
+               "drone and a water-supply map he bought because of 'the news'. ANCHOR_G1 appears only inside the TV screen."),
+        props=("HERO_V1 holds a spoon in his right mitten hand over a blue cereal bowl #3D6FB6 with milk #F7F7F2 on the table; his "
+               "phone #1E1E24 lies face-down beside the bowl. The small black TV #1A1A1A on the counter shows ANCHOR_G1 from the "
+               "chest up behind a news desk, a navy studio #14213D, red #C8102E news banners and a world map with red arrows, all "
+               "without legible text. The round wall clock above the window shows 7:59."),
+        light=("soft warm morning sun #FFE7A8 from the window as key light, gentle bounce from the yellow walls, cool blue glow from "
+               "the TV screen on the hero's face, bright exposure, low contrast, warm white balance."),
+        staging=("Close-up of the TV screen in the left foreground (sharp focus): ANCHOR_G1 behind his desk inside the screen, facing "
+                 "the viewer; in the soft-focus background HERO_V1 sits at the table on his chair facing the TV, the spoon raised "
+                 "halfway to his mouth, the window and wall clock behind him. ON SCREEN: the TV at screen-left foreground, HERO_V1 "
+                 "at screen-right background."),
+        shots=[
+            "SHOT 1 (0.0-4.0s) — CLOSE-UP on the TV, slow push-in, focus on the screen: ANCHOR_G1 leans toward the camera as the "
+            "red banners slide across the screen. Visible: ANCHOR_G1 (on the TV), HERO_V1 soft-focus behind.",
+            "SHOT 2 (4.0-6.5s) — MEDIUM on HERO_V1 at the table, from the TV's direction: the spoon stops in mid-air, a drop of milk "
+            "falls back into the bowl; his eyes widen and his giant head slowly turns up toward the wall clock. Visible: HERO_V1.",
+            "SHOT 3 (6.5-10.0s) — LOW MEDIUM CLOSE on HERO_V1 from below the table edge, the wall clock above him over his shoulder: "
+            "the minute hand clicks from 7:59 to 8:00; he looks from the clock back to the TV and asks. Visible: HERO_V1.",
+        ],
+        lines=[("0.6-3.7", "ANCHOR_G1", "grave, urgent, rising emphasis", "Experts say World War Three could start any minute."),
+               ("7.2-8.4", "HERO_V1", "quiet, completely serious", "Which minute?")],
+        final=("Low medium close: HERO_V1 at the table, spoon frozen in his right mitten hand, eyes wide, looking toward the TV off "
+               "screen-left; the wall clock above his shoulder reads 8:00. End on a readable composition held for about half a "
+               "second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("an extreme close-up of HERO_V1's phone lying face-up on the wooden kitchen table beside the cereal bowl as it "
+                   "lights up with a stack of red notification cards; HERO_V1's right mitten hand entering the frame from the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in a sunny apartment kitchen in the morning: yellow "
+               "walls #F2E3B3, mint cabinets #9CCFB8, window sun #FFE7A8, a wall clock reading 7:59. Left foreground, sharp: a small black TV #1A1A1A on the counter showing ANCHOR_G1, a pure-white #FFFFFF soft-3D news "
+               "anchor with ONE white lapel microphone, red #C8102E and navy #14213D news graphics. Right "
+               "background, soft focus: " + HERO_SHORT + ", at a wooden table with a blue cereal bowl, spoon raised. "
+               "No legible text, logos or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 3
+        beat="Телефонът избухва: бункери с намаление, йодни таблетки „само 3 останали“, паника в чата на блока. Героят рисува на салфетка: „Okay. Plan.“",
+        cast=["HERO_V1"],
+        loc=KITCHEN,
+        state=("Seconds later. The news panic reaches his phone: every app now sells fear. State carried in: the TV anchor just said "
+               "World War Three could start any minute; HERO_V1 asked 'Which minute?'; the clock reads 8:00; he sits at the kitchen "
+               "table with his cereal."),
+        props=("HERO_V1's phone #1E1E24 lies face-up on the table beside the blue cereal bowl #3D6FB6; its screen keeps stacking "
+               "notification cards with simple icons only and no legible words: a little bunker icon with a red price tag, a pill "
+               "bottle icon with a red counter badge, a chat bubble icon with dozens of red badges #E53935. A white paper napkin "
+               "#FAF8F2 and a blue pen #2457A6 lie on the table. The spoon now rests in the bowl. The TV is still on in the "
+               "background."),
+        light=("soft warm morning sun #FFE7A8 from the window, the phone's cool glow on the hero's face, bright exposure, low "
+               "contrast, warm white balance."),
+        staging=("Extreme close-up of the phone lying face-up on the wooden table in the center of the frame, its screen glowing; "
+                 "the edge of the blue cereal bowl at screen-left; HERO_V1's right mitten hand entering the frame from screen-right "
+                 "toward the phone. HERO_V1 sits on his chair facing the TV, just outside the frame on the right. ON SCREEN: the phone at screen-center, "
+                 "the bowl edge at screen-left, HERO_V1's hand entering from screen-right; in SHOT 2 HERO_V1 sits at "
+                 "screen-center with the window behind him."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — EXTREME CLOSE-UP on the phone, static: notification cards stack faster and faster and the phone "
+            "buzzes, sliding a little on the table; HERO_V1's right mitten hand picks it up. Visible: the phone, HERO_V1's hand.",
+            "SHOT 2 (3.5-7.0s) — MEDIUM on HERO_V1 at the table, phone held in his right mitten hand, the screen's glow on his face: "
+            "he scrolls with the tip of his left mitten hand, his eyes darting, his head tilting further with every card. "
+            "Visible: HERO_V1.",
+            "SHOT 3 (7.0-10.0s) — HIGH-ANGLE CLOSE-UP on the table: he puts the phone down face-up with his right hand, picks up the "
+            "blue pen and draws three simple doodles on the napkin: a can, a crossbow and a helmet. Visible: HERO_V1's hands, "
+            "the napkin, the phone.",
+        ],
+        lines=[("4.0-5.9", "HERO_V1", "reading, alarmed whisper", "Iodine pills? Only three left?"),
+               ("8.3-9.4", "HERO_V1", "decided, deadpan", "Okay. Plan.")],
+        final=("High-angle close-up: the napkin with three blue doodles (a can, a crossbow, a helmet), the blue pen in HERO_V1's right "
+               "mitten hand resting on it, the phone face-up beside it still glowing red badges. End on a readable composition held "
+               "for about half a second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("a wide shot of a glass-walled office meeting room in daylight: BOSS_G2 standing at a projector screen with a "
+                   "rising blue bar chart at the far end of a long white table, HERO_V1 seated alone at the side of the table, his "
+                   "right mitten hand just starting to rise."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, extreme close-up on a wooden kitchen table #A0703F in "
+               "soft morning sun #FFE7A8: a black phone #1E1E24 lying face-up in the center, its screen stacked with icon-only "
+               "notification cards (a bunker, a pill bottle, chat bubbles) and red #E53935 badges; a blue cereal bowl #3D6FB6 at "
+               "the left, a napkin and a blue pen beside it; the mitten hand of " + HERO_SHORT + " entering from the right, reaching for the phone. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 4
+        beat="Офисът, заседание. Шефът: ръст 40% през третото тримесечие. Героят вдига ръка: „Will there be a Q3?“ Тишина.",
+        cast=["HERO_V1", "BOSS_G2"],
+        loc=MEETING,
+        state=("Later that morning at work. HERO_V1 has spent the morning reading war news; now he sits in a planning meeting where "
+               "BOSS_G2 presents next quarter's growth. State carried in: the morning news said World War Three could start any "
+               "minute; HERO_V1 drew a survival plan on a napkin (a can, a crossbow, a helmet)."),
+        props=("BOSS_G2 holds a small black presentation clicker in his right mitten hand; the projector screen shows a rising blue "
+               "bar chart #2F80ED with an orange arrow #F2994A and no legible text. HERO_V1 sits with both mitten hands on the white "
+               "table; the folded napkin with his doodles lies in front of him."),
+        light=("bright soft daylight #F5F8FA from the window wall, cool projector glow on the screen, bright exposure, low contrast, "
+               "neutral white balance."),
+        staging=("Wide shot from the room's corner at standing height: BOSS_G2 stands beside the projector screen at the far end of "
+                 "the long white table, clicker in his right mitten hand, left mitten hand pointing at the chart; HERO_V1 sits alone "
+                 "on the third chair from the screen on the long side of the table, side profile, facing the boss; every other "
+                 "chair is empty. ON SCREEN: BOSS_G2 and the chart at screen-left, HERO_V1 seated at screen-right, facing left. "
+                 "CAMERA AXIS LOCK: BOSS_G2 always stays on the left of the screen and HERO_V1 on the right in every shot."),
+        shots=[
+            "SHOT 1 (0.0-4.0s) — WIDE, static: BOSS_G2 clicks; the last bar of the chart grows taller and the orange arrow shoots "
+            "up; he spreads both mitten arms in a big triumphant gesture. HERO_V1 stays seated, still. Visible: BOSS_G2, HERO_V1.",
+            "SHOT 2 (4.0-7.0s) — MEDIUM on HERO_V1 from the same side: he slowly raises his right mitten hand, his giant head "
+            "slightly tilted, completely serious. Visible: HERO_V1, the empty chairs.",
+            "SHOT 3 (7.0-10.0s) — CLOSE-UP on BOSS_G2 from the same side: his frozen smile, the clicker stopped in mid-air; he "
+            "blinks twice; total silence. Visible: BOSS_G2, the chart behind him.",
+        ],
+        lines=[("0.5-3.6", "BOSS_G2", "triumphant, upbeat", "And in Q3, we grow forty percent!"),
+               ("4.8-6.4", "HERO_V1", "polite, completely serious", "Will there be a Q3?")],
+        final=("Close-up: BOSS_G2 frozen with a fixed smile and the clicker raised, mid-blink, the rising blue chart behind him; "
+               "silence. End on a readable composition held for about half a second; no dissolve, obscuring flash or motion-blurred "
+               "last frame."),
+        next_open=("a low angle across a walnut desk in the boss's small office: in the foreground HERO_V1's right mitten hand "
+                   "placing a blue-lanyard ID badge on the desk, BOSS_G2 seated behind the desk, hands folded."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in a bright glass-walled office meeting room #BFD4E0: a "
+               "long white table #EDEDED, empty black chairs, a projector screen with a rising blue bar chart #2F80ED. Left: BOSS_G2, a pure-white #FFFFFF soft-3D figure with ONE white necktie, "
+               "standing by the screen with a clicker, pointing proudly. Right: " + HERO_SHORT + ", seated alone at the table, "
+               "side profile, right hand starting to rise. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 5
+        beat="Героят оставя служебната карта: „I quit. I need to prepare.“ Шефът: „Exit survey first.“ Героят чете: „…recommend us after the apocalypse?“",
+        cast=["HERO_V1", "BOSS_G2"],
+        loc=BOSS_OFFICE,
+        state=("Right after the meeting, in the boss's office. HERO_V1 quits on the spot. State carried in: in the meeting he asked "
+               "'Will there be a Q3?' and BOSS_G2 froze; the morning news says war could start any minute."),
+        props=("HERO_V1 holds his ID badge on a blue lanyard #2F80ED (white card with a blue stripe, no legible text) in his right "
+               "mitten hand. On the desk in front of BOSS_G2 lies a tablet #1E1E24 showing a row of five yellow stars #F2C94C above "
+               "a short gray text block that is not legible."),
+        light=("bright soft daylight #F5F8FA from the window behind the boss, neutral fill, bright exposure, low contrast, neutral "
+               "white balance."),
+        staging=("Low angle across the walnut desk at desk height: in the right foreground HERO_V1 stands at the front edge of the "
+                 "desk, seen from his side, his right mitten hand lowering the badge onto the desk; BOSS_G2 sits in his chair behind "
+                 "the desk at screen-left, mitten hands folded on the desk, the tablet in front of him, the window behind him. "
+                 "ON SCREEN: BOSS_G2 on the left of the screen behind the desk, HERO_V1 on the right of the screen in front of it. "
+                 "CAMERA AXIS LOCK: BOSS_G2 always stays on the left of the screen and HERO_V1 on the right."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — LOW ANGLE across the desk, static: HERO_V1 sets the badge down on the desk with his right hand, "
+            "lets go of the lanyard and stands straight. Visible: HERO_V1, BOSS_G2.",
+            "SHOT 2 (3.5-6.5s) — MEDIUM on BOSS_G2 from the same side: unbothered, still smiling, he slides the tablet across the "
+            "desk toward HERO_V1 with his right mitten hand. Visible: BOSS_G2, HERO_V1's arm at the right edge.",
+            "SHOT 3 (6.5-10.0s) — CLOSE-UP on HERO_V1 from the same side: he picks up the tablet with both mitten hands, reads the "
+            "screen aloud, then slowly looks up from it at the boss. Visible: HERO_V1.",
+        ],
+        lines=[("0.5-3.0", "HERO_V1", "calm, decided", "I quit. I need to prepare."),
+               ("4.0-5.6", "BOSS_G2", "cheerful, unbothered", "Sure! Exit survey first."),
+               ("6.8-9.6", "HERO_V1", "reading aloud, flat disbelief", "Would you recommend us after the apocalypse?")],
+        final=("Close-up: HERO_V1 holding the tablet in both mitten hands at chest height, its five yellow stars visible, his eyes "
+               "lifted from the screen toward the boss off screen-left, deadpan. End on a readable composition held for about half "
+               "a second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("a low wide shot down a supermarket's canned-goods aisle: HERO_V1 pushing a shopping cart heaped high with "
+                   "orange-labeled bean cans toward the camera, the checkout with CASHIER_G3 at the end of the aisle in the background."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in a small bright corner office: white walls #F4F4F2, a "
+               "walnut desk #6B4F3A, a plant #4A7C3A, a skyline window; low angle across the desk. Left: "
+               "BOSS_G2, a pure-white #FFFFFF soft-3D figure with ONE white necktie, seated behind the desk, hands folded, a tablet "
+               "in front of him. Right foreground: " + HERO_SHORT + ", standing at the desk, placing an ID badge on a blue lanyard "
+               "#2F80ED on it. No legible text or watermarks. " + FRAME_END),
+    ),
+]
+
+# ---------------------------------------------------------------- day 2 (clips 6–10), written 23.12.2026
+HELMET_ON = ("HERO_V1 now WEARS the olive-green military helmet #556B2F he just bought (story prop approved by the user): it sits on "
+             "top of his enormous round white head, slightly too small and a little tilted, chin strap hanging loose; his face, "
+             "eyes and mouth stay fully visible and his head shape does not change.")
+SUPERMARKET = dict(
+    desc=("realistic dimensional 3D bright neighborhood supermarket in the afternoon: white floor tiles #E9E6DF, pale gray metal "
+          "shelves #D7DCE0, a canned-goods aisle full of orange-labeled bean cans #E07A2F, cold fluorescent ceiling light "
+          "#F4F7F9, one checkout counter with a black conveyor belt #2B2B2B, a till screen and a card reader; red shelf price "
+          "tags #D32F2F; no legible signs or words anywhere. Places never change: CASHIER_G3 stands behind the checkout "
+          "counter; HERO_V1 stands at the customer side of the counter with his cart."),
+    palette=("floor #E9E6DF, shelves #D7DCE0, bean-can labels orange #E07A2F, fluorescent light #F4F7F9, conveyor belt #2B2B2B, "
+             "price tags red #D32F2F, cart metal #A9B0B7, LED price digits red #FF3B30, card-reader screen green #34C759, "
+             "phone #1E1E24"),
+)
+WEAPON_SHOP = dict(
+    desc=("realistic dimensional 3D small hunting-and-survival shop in the afternoon: warm wood-paneled walls #7A5533, a long "
+          "wooden counter #5C3D22, wall racks behind the counter with boxed crossbows and archery bows (black #2B2B2B), olive "
+          "camouflage nets #5B6B3A, camping lanterns, warm tungsten light #FFC98A; no firearms, no legible signs or words. Places "
+          "never change: SELLER_G4 stands behind the counter; HERO_V1 stands on the customer side in front of it."),
+    palette=("wood walls #7A5533, counter #5C3D22, boxed crossbows and bows #2B2B2B, camo nets #5B6B3A, tungsten light #FFC98A, "
+             "cardboard bundle box #B88A5A, military helmet olive #556B2F, gas mask black #1E1E1E, paper form cream #F5F1E6"),
+)
+SHOP_STREET = dict(
+    desc=("realistic dimensional 3D quiet city street in the late afternoon: the hunting-and-survival shop front with red-brown "
+          "brick #9C5A3C and a wooden door, a sidewalk #BDB6AA, dark asphalt #3A3A3C, a few parked cars, warm low sun #FFD9A0; "
+          "a police patrol car, white #F2F2F2 with dark blue stripes #1F3A93 and an unlit light bar, no legible words on it, "
+          "left-hand drive with the driver's window open."),
+    palette=("brick #9C5A3C, sidewalk #BDB6AA, asphalt #3A3A3C, low sun #FFD9A0, patrol car white #F2F2F2 and blue #1F3A93, "
+             "helmet olive #556B2F, gas mask black #1E1E1E, notebook dark gray #3B3B3B"),
+)
+
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 6
+        beat="Супермаркет: количка, пълна с боб. „Party?“ — „Apocalypse.“ — „Loyalty card?“",
+        cast=["HERO_V1", "CASHIER_G3"],
+        loc=SUPERMARKET,
+        state=("The same afternoon. Jobless since this morning, HERO_V1 goes shopping for the apocalypse. State carried in: he quit "
+               "his job and his boss handed him an exit survey; the news says war could start any minute; his napkin plan shows a "
+               "can, a crossbow and a helmet."),
+        props=("HERO_V1 pushes a metal shopping cart #A9B0B7 heaped high with about four hundred orange-labeled bean cans #E07A2F, "
+               "both mitten hands on the handle. CASHIER_G3 stands idle behind the checkout counter at the far end of the aisle, "
+               "a handheld barcode scanner resting on the counter."),
+        light=("cold even fluorescent ceiling light #F4F7F9 from above, slight green tint in the shadows, bright exposure, low "
+               "contrast, cool-neutral white balance."),
+        staging=("Low wide shot from floor height straight down the canned-goods aisle: HERO_V1 in the center midground pushing the "
+                 "heaped cart toward the camera; at the far end of the aisle, small in the background, the checkout counter with "
+                 "CASHIER_G3 standing behind it. ON SCREEN: HERO_V1 and the cart at screen-center, CASHIER_G3 in the background "
+                 "slightly right of center. In SHOTS 2 and 3, at the checkout seen from the side: CASHIER_G3 behind the counter on "
+                 "the left of the screen, HERO_V1 with his cart on the right of the screen. CAMERA AXIS LOCK at the checkout: "
+                 "CASHIER_G3 always on the left of the screen, HERO_V1 always on the right."),
+        shots=[
+            "SHOT 1 (0.0-3.0s) — LOW WIDE, slow push-in: HERO_V1 pushes the heavy cart forward with short determined steps; one "
+            "can on top wobbles. Visible: HERO_V1, CASHIER_G3 far in the background.",
+            "SHOT 2 (3.0-6.5s) — MEDIUM TWO-SHOT at the checkout from the side: HERO_V1 stops the cart at the counter; CASHIER_G3 "
+            "looks slowly from the mountain of cans to him with half-closed eyes; he answers calmly. Visible: CASHIER_G3, HERO_V1.",
+            "SHOT 3 (6.5-10.0s) — CLOSE-UP on CASHIER_G3 from the same side: deadpan, she picks up the scanner with her right "
+            "mitten hand and asks; HERO_V1's helmet-less head and shoulder at the right edge. Visible: CASHIER_G3, HERO_V1 (edge).",
+        ],
+        lines=[("3.6-4.3", "CASHIER_G3", "flat, bored", "Party?"),
+               ("4.9-5.9", "HERO_V1", "calm, matter-of-fact", "Apocalypse."),
+               ("7.2-8.5", "CASHIER_G3", "unimpressed, routine", "Loyalty card?")],
+        final=("Close-up: CASHIER_G3 behind the counter on the left of the screen, scanner raised in her right mitten hand, "
+               "half-closed eyes; the edge of HERO_V1 and the heaped cart on the right. End on a readable composition held for "
+               "about half a second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("an extreme close-up of a small rack of bean cans beside the till with a red LED price tag reading $1; HERO_V1's "
+                   "right mitten hand entering from screen-right; CASHIER_G3 soft-focus behind the counter at screen-left."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, low wide shot from floor height down a bright supermarket "
+               "aisle full of orange-labeled bean cans #E07A2F, fluorescent light #F4F7F9, white floor #E9E6DF. Center: " +
+               HERO_SHORT + ", pushing a metal cart heaped high with bean cans toward the camera. Far background: a checkout "
+               "counter with CASHIER_G3, a pure-white #FFFFFF soft-3D figure with ONE white apron. No legible text or watermarks. "
+               + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 7
+        beat="Цената скача от $1 на $3, докато героят посяга. „War pricing.“ — „That was my savings.“",
+        cast=["HERO_V1", "CASHIER_G3"],
+        loc=SUPERMARKET,
+        state=("Seconds later at the checkout. HERO_V1 reaches for a few more cans from the small rack beside the till. State "
+               "carried in: CASHIER_G3 asked 'Party?', he said 'Apocalypse', she asked for his loyalty card; his cart holds about "
+               "four hundred bean cans."),
+        props=("A small rack of bean cans #E07A2F beside the till with a digital red LED price tag #FF3B30 showing $1. CASHIER_G3 "
+               "holds the barcode scanner in her right mitten hand. A card reader with a small screen stands on the counter. "
+               "HERO_V1's phone #1E1E24 is in his left mitten hand; the heaped cart stands behind him."),
+        light=("cold even fluorescent ceiling light #F4F7F9, the red glow of the LED tag on the cans, bright exposure, low contrast, "
+               "cool-neutral white balance."),
+        staging=("Extreme close-up of the can rack: the LED price tag reading $1 at screen-center; HERO_V1's right mitten hand "
+                 "entering from screen-right toward a can; CASHIER_G3 soft-focus behind the counter at screen-left. ON SCREEN and "
+                 "CAMERA AXIS LOCK: CASHIER_G3 always on the left of the screen behind the counter, HERO_V1 always on the right."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — EXTREME CLOSE-UP, static: as HERO_V1's mitten hand reaches the can, the LED tag flips $1, $2, "
+            "$3; the hand freezes in mid-air. Visible: the rack, HERO_V1's hand, CASHIER_G3 blurred.",
+            "SHOT 2 (3.5-6.5s) — MEDIUM TWO-SHOT from the side: CASHIER_G3 (left) gives a tiny shrug without any expression; "
+            "HERO_V1 (right) holds one can and stares at the tag. Visible: CASHIER_G3, HERO_V1.",
+            "SHOT 3 (6.5-10.0s) — CLOSE-UP on HERO_V1 from the same side: he taps his phone on the card reader; the reader screen "
+            "turns green #34C759 with a check mark; his giant head lowers, eyes on the reader. Visible: HERO_V1, the card reader.",
+        ],
+        lines=[("4.0-5.2", "CASHIER_G3", "deadpan, matter-of-fact", "War pricing."),
+               ("7.4-9.0", "HERO_V1", "quiet, flat", "That was my savings.")],
+        final=("Close-up: HERO_V1 on the right of the screen, phone in his left mitten hand above the card reader showing a green "
+               "check, his head lowered. End on a readable composition held for about half a second; no dissolve, obscuring flash "
+               "or motion-blurred last frame."),
+        next_open=("a medium-wide side view of a small hunting-and-survival shop: SELLER_G4 behind a wooden counter on screen-left "
+                   "presenting an open bundle box with a boxed crossbow, an olive-green helmet and a gas mask; HERO_V1 on "
+                   "screen-right in front of the counter, empty-handed."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, extreme close-up at a supermarket checkout: a small rack "
+               "of orange-labeled bean cans #E07A2F with a red LED price tag #FF3B30 reading $1 in the center; the white mitten "
+               "hand of " + HERO_SHORT + " entering from the right, reaching for a can. Soft-focus at the left behind the counter: "
+               "CASHIER_G3, a pure-white #FFFFFF soft-3D figure with ONE white apron, holding a scanner. Fluorescent light. No "
+               "other text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 8
+        beat="Оръжейният магазин: „стартов пакет за апокалипсиса“. Героят слага каската: „Perfect fit.“",
+        cast=["HERO_V1", "SELLER_G4"],
+        loc=WEAPON_SHOP,
+        state=("Later that afternoon. With the beans bought, HERO_V1 moves to the next item on his napkin plan. State carried in: "
+               "he spent his savings on about four hundred cans of beans at 'war pricing'; the napkin plan shows a can, a crossbow "
+               "and a helmet."),
+        props=("On the counter stands an open cardboard bundle box #B88A5A holding a boxed black crossbow #2B2B2B, an olive-green "
+               "military helmet #556B2F and a black gas mask #1E1E1E. SELLER_G4's mitten hands rest on the counter on both sides of "
+               "the box. HERO_V1's hands are empty. Nothing is worn by HERO_V1 at the start; he puts the helmet on in SHOT 2."),
+        light=("warm tungsten light #FFC98A from hanging lamps above the counter, soft wood bounce, medium exposure, medium "
+               "contrast, warm white balance."),
+        staging=("Medium-wide side view along the counter at standing height: SELLER_G4 behind the counter on the left of the screen, "
+                 "leaning on it with both mitten hands, the open bundle box in front of him; HERO_V1 on the customer side on the "
+                 "right of the screen, facing him. ON SCREEN and CAMERA AXIS LOCK: SELLER_G4 always on the left of the screen, "
+                 "HERO_V1 always on the right; nobody changes sides of the counter."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — MEDIUM-WIDE, static: SELLER_G4 spreads both mitten hands proudly over the bundle box and presents "
+            "it. HERO_V1 leans in to look. Visible: SELLER_G4, HERO_V1.",
+            "SHOT 2 (3.5-7.0s) — MEDIUM on HERO_V1 from the same side: he lifts the olive-green helmet out of the box with both "
+            "mitten hands and puts it on top of his enormous round head; it is slightly too small and sits a little tilted, chin "
+            "strap dangling. Visible: HERO_V1, SELLER_G4's hand at the left edge.",
+            "SHOT 3 (7.0-10.0s) — MEDIUM TWO-SHOT from the same side: HERO_V1, helmet on, faces the seller with total seriousness; "
+            "SELLER_G4 nods slowly, his white mustache lifting in a smile. Visible: SELLER_G4, HERO_V1.",
+        ],
+        lines=[("0.5-3.2", "SELLER_G4", "proud, slow, warm", "Starter apocalypse bundle. Most popular this week."),
+               ("7.6-8.8", "HERO_V1", "deadpan, completely serious", "Perfect fit.")],
+        final=("Medium two-shot: SELLER_G4 behind the counter on the left of the screen, nodding; HERO_V1 on the right wearing the "
+               "slightly tilted olive-green helmet, deadpan; the boxed crossbow and gas mask still in the open box. End on a "
+               "readable composition held for about half a second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("a close-up across the counter: SELLER_G4's mitten hand sliding a cream paper form toward the camera, the boxed "
+                   "crossbow behind it; HERO_V1, wearing the helmet, soft-focus on the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, inside a small hunting-and-survival shop with wood-paneled "
+               "walls #7A5533, racks of boxed crossbows and bows, warm tungsten light #FFC98A, no firearms. Side view of a wooden "
+               "counter #5C3D22. Left: SELLER_G4, a pure-white #FFFFFF soft-3D figure with ONE white handlebar mustache, leaning on "
+               "the counter beside an open cardboard box holding a boxed crossbow, an olive-green helmet #556B2F and a black gas "
+               "mask. Right: " + HERO_SHORT + ", empty-handed, curious. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 9
+        beat="„Check takes three days.“ — „War might start in two.“ — „Then you'll get it faster after the war.“",
+        cast=["HERO_V1", "SELLER_G4"],
+        loc=WEAPON_SHOP,
+        state=("Seconds later at the counter. HERO_V1 wants the crossbow too. State carried in: SELLER_G4 presented the 'starter "
+               "apocalypse bundle'; HERO_V1 put on the olive-green helmet and said 'Perfect fit.'"),
+        props=(HELMET_ON + " SELLER_G4 slides a cream paper form #F5F1E6 (printed lines only, no legible text) across the counter "
+               "with his right mitten hand. The boxed crossbow #2B2B2B and the black gas mask #1E1E1E lie on the counter."),
+        light=("warm tungsten light #FFC98A from above the counter, medium exposure, medium contrast, warm white balance."),
+        staging=("Close-up across the counter from the same side as clip 8: SELLER_G4's right mitten hand sliding the paper form "
+                 "toward HERO_V1 in the foreground, the boxed crossbow behind the form; SELLER_G4 behind the counter on the left of "
+                 "the screen; HERO_V1 wearing the helmet soft-focus on the right of the screen. ON SCREEN and CAMERA AXIS LOCK: "
+                 "SELLER_G4 always on the left of the screen, HERO_V1 always on the right."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — CLOSE-UP on the counter, static: the form slides across and stops in front of HERO_V1; SELLER_G4 "
+            "taps it once. Visible: SELLER_G4's hand and face at the left, HERO_V1 soft-focus at the right.",
+            "SHOT 2 (3.5-6.0s) — MEDIUM on HERO_V1 from the same side, helmet on: he looks at the form, then up, completely "
+            "serious. Visible: HERO_V1.",
+            "SHOT 3 (6.0-10.0s) — MEDIUM TWO-SHOT from the same side: SELLER_G4 chuckles warmly and pulls the crossbow box back "
+            "behind the counter with both hands; HERO_V1 picks up the black gas mask from the counter with his left mitten hand "
+            "and holds it. Visible: SELLER_G4, HERO_V1.",
+        ],
+        lines=[("0.5-2.6", "SELLER_G4", "friendly, slow", "Check takes three days."),
+               ("3.9-5.8", "HERO_V1", "dead serious", "War might start in two."),
+               ("6.5-9.4", "SELLER_G4", "chuckling, warm", "Then you'll get it faster after the war.")],
+        final=("Medium two-shot: SELLER_G4 behind the counter on the left holding the crossbow box against his chest; HERO_V1 on "
+               "the right, helmet on, the gas mask in his left mitten hand. End on a readable composition held for about half a "
+               "second; no dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("a wide shot from across a city street in late-afternoon sun: HERO_V1 stepping out of the shop door onto the "
+                   "sidewalk wearing the helmet, gas mask in hand; a white-and-blue police patrol car rolling slowly into the left "
+                   "foreground."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, close-up across a wooden shop counter #5C3D22 in warm "
+               "tungsten light #FFC98A: the white mitten hand of SELLER_G4 (a pure-white #FFFFFF soft-3D figure with ONE white "
+               "handlebar mustache, on the left behind the counter) sliding a cream paper form forward, a boxed crossbow and a "
+               "black gas mask on the counter. Soft-focus on the right: " + HERO_SHORT_HELMET + ". No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 10
+        beat="Улицата: героят излиза с каската; патрулна кола минава бавно, детективът си записва. „Morning, officer! Stay prepared!“",
+        cast=["HERO_V1", "DETECTIVE_G7"],
+        loc=SHOP_STREET,
+        state=("Minutes later, outside the shop. The first time the police notice him. State carried in: HERO_V1 bought the bundle "
+               "except the crossbow, which needs a three-day background check; he wears the olive-green helmet and carries the gas "
+               "mask; it is late afternoon."),
+        props=(HELMET_ON + " He holds the black gas mask #1E1E1E in his left mitten hand. DETECTIVE_G7 sits in the driver's seat "
+               "of the patrol car behind the steering wheel, his white fedora on, a small dark notebook #3B3B3B and a pen in his "
+               "mitten hands; the driver's window is open."),
+        light=("warm low late-afternoon sun #FFD9A0 from screen-right, long soft shadows on the sidewalk, medium-bright exposure, "
+               "medium contrast, warm white balance."),
+        staging=("Wide shot from across the street at standing height: the shop door at the background center; HERO_V1 has just "
+                 "stepped onto the sidewalk in front of it, center of the frame; the patrol car rolls slowly into the left "
+                 "foreground from screen-left toward screen-right, driver's side facing the hero. ON SCREEN: the patrol car in the "
+                 "lower-left foreground, HERO_V1 at center background. DETECTIVE_G7 stays in the driver's seat the whole clip."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — WIDE, static: the patrol car rolls slowly into frame and stops in front of the shop; HERO_V1 "
+            "stands on the sidewalk, helmet on, gas mask in hand. Visible: HERO_V1, the patrol car with DETECTIVE_G7 inside.",
+            "SHOT 2 (3.5-6.5s) — MEDIUM CLOSE through the open driver's window from the passenger side: DETECTIVE_G7 at the wheel "
+            "looks at the hero without any expression and writes slowly in his notebook. Visible: DETECTIVE_G7, HERO_V1 small "
+            "through the window.",
+            "SHOT 3 (6.5-10.0s) — MEDIUM on HERO_V1 from the street: he smiles slightly and waves friendly at the car with his "
+            "right mitten hand, the gas mask still in his left. Visible: HERO_V1, the edge of the patrol car in the foreground.",
+        ],
+        lines=[("7.0-9.0", "HERO_V1", "friendly, sincere", "Morning, officer! Stay prepared!")],
+        final=("Medium: HERO_V1 on the sidewalk waving with his right mitten hand, helmet on, gas mask in his left hand; the white "
+               "patrol car's roof edge in the lower foreground. End on a readable composition held for about half a second; no "
+               "dissolve, obscuring flash or motion-blurred last frame."),
+        next_open=("5 a.m. in a foggy city park: HERO_V1 in his helmet hanging from a metal pull-up bar, feet dangling, a gray dawn "
+                   "sky behind him."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, wide shot from across a quiet city street in warm "
+               "late-afternoon sun #FFD9A0: a brick #9C5A3C hunting shop front with a wooden door; on the sidewalk in front of it "
+               + HERO_SHORT_HELMET + ", holding a black gas mask. Lower-left foreground: "
+               "a white #F2F2F2 police patrol car with dark blue stripes #1F3A93, no words on it, rolling past; inside at the wheel "
+               "DETECTIVE_G7, a pure-white #FFFFFF soft-3D figure with ONE white fedora. No text or watermarks. " + FRAME_END),
+    ),
+]
+
+# ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
+OUTLINE = [
+    "Разпит, нощ. Детективът нарежда снимки: боб, арбалет, дрон, картата на водопровода. „I was preparing.“ — „For what?“ — „The news.“",
+    "Три седмици по-рано, кухнята. Водещият: „World War 3 could start any minute.“ Лъжицата спира. „Which minute?“",
+    "Телефонът избухва: бункери с намаление, йодни таблетки „само 3“, паника в чата. Рисува план на салфетка: „Okay. Plan.“",
+    "Заседание. Шефът: ръст през третото тримесечие. Героят вдига ръка: „Will there be a Q3?“ Тишина.",
+    "Напуска: „I quit. I need to prepare.“ Анкетата при напускане: „…recommend us after the apocalypse?“",
+    "Супермаркет: количка, пълна с боб. „Party?“ — „Apocalypse.“ — „Loyalty card?“",
+    "Етикетът скача от $1 на $3, докато посяга. „War pricing.“ — „That was my savings.“",
+    "Оръжейният магазин: „стартов пакет за апокалипсиса“ (арбалет, каска, противогаз). Героят пробва каската. „Most popular this week.“",
+    "„Background check takes three days.“ — „The war might start in two.“ — „Then you'll get it faster after the war.“",
+    "Улицата: героят излиза с каската на главата; патрулна кола минава бавно, детективът си записва. Героят му маха.",
+    "5 сутринта, парк в мъгла: не може да се набере нито веднъж на лоста.",
+    "Фитнес инфлуенсърът го снима: „Day one of turning a civilian into a soldier!“ Героят пада в пясъка.",
+    "Стрелбището: арбалетът е пристигнал; улучва сламената бала три мишени вдясно.",
+    "Мемът: 2 милиона гледания. „You're content!“ — „I'm a soldier.“",
+    "Участъкът: детективът гледа видеото и закача снимката на героя на дъската: „Him again.“",
+    "Банята става бункер: боб във ваната, фолио на прозореца. „Bunker. Version one.“",
+    "Ветеранът на прага: „Son, what are you doing?“ — „Surviving.“ — „In the bathroom?“",
+    "Реклама: бункер с басейн за $8 милиона. „They get a pool. I get a bathtub with beans.“",
+    "Курс за оцеляване за $499 с NFT на бункер; плаща с последните си пари.",
+    "Урок 1: „Lesson one: buy my second course.“ Бавно затваря лаптопа.",
+    "Балконът: пуска дрон да „разузнае врага“; вятърът го отнася.",
+    "Дронът кръжи над пречиствателната станция. „Come back. Come back!“",
+    "Магазинът за градината: туби бензин „за генератора“ и тор „за градинката на победата“.",
+    "Участъкът, нощ: снимката му светва в червено до иконите на покупките; детективът си слага федората.",
+    "Вратата, нощ: отваря с противогаз на лицето. „Password?“ — „Police.“ — „That's… correct.“ Ветеранът гледа.",
+    "Разпитът: „Explain the map of the water supply.“ — „After the war, I want to know where the water is.“",
+    "Папка с 14 неразкрити случая, най-отгоре откраднато градинско джудже. „The gnome?!“",
+    "„Am I a terrorist?“ — „You're worse. You're unpredictable.“ Полицайката му слага гривна на глезена.",
+    "Пред участъка водещият му бута микрофон: „The man who panicked our city!“ — „You panicked me!“",
+    "Пейка, вечер: арестът е вайръл, банката е закрила сметката. „Now the news is scared of me.“",
+    "Рожденият му ден: единственото известие е от банката. „Happy birthday to me.“",
+    "Емоционален момент 1: свещичка в консерва боб в банята-бункер. Духа я. Тишина.",
+    "Ветеранът с малка торта: „Nobody should be alone in a bunker on his birthday.“",
+    "Емоционален момент 2: „I was in a real war. Nobody was prepared. We were scared kids.“",
+    "„What saved us were people who kept talking.“ — „So the beans won't save me.“ — „Beans helped. A little.“",
+    "Водещият: „Breaking: peace agreement signed.“ Героят замръзва, гривната бипка.",
+    "Супермаркетът: „No returns on apocalypse items.“ Бобът е вече $0.20.",
+    "Оръжейният: „Used once. Slightly embarrassed. Twenty bucks.“",
+    "Офисът: на бюрото му седи фитнес инфлуенсърът. „Meet our new Head of Resilience.“",
+    "Пейката: без пари, без работа, с гривна. Звъни телефонът: „Is this the war guy?“",
+    "Студиото: „Ratings were never higher than when you panicked.“",
+    "„We want you as our war expert.“ — „But there's peace.“ — „Peace doesn't sell. Fear has a subscription.“",
+    "Договорът: $12,000 на месец. „Someone told me: keep people talking.“ — „Exactly. On air.“",
+    "Заповед за изваждане под вратата; подписва договора на коляно: „Morals are expensive.“",
+    "Гримьорната: водещият му стиска ръката: „Welcome to the industry.“",
+    "В ефир чете: „World War 3 could start any minute.“",
+    "Режисьорската: рейтингът скача, в паузата рекламата на курса. „Now sell the bundle.“",
+    "В ефир продава собствените си консерви по $10: „Only three left.“",
+    "Участъкът: детективът маха снимката му: „He's not dangerous anymore. He's on television.“",
+    "Ветеранът го гледа по телевизията, мълчи и изключва телевизора.",
+    "Шоурум за луксозни бункери: „Forty years of payments.“ — „The war will have to wait.“",
+    "Нощ: яде боб пред собственото си предаване и се стряска от собствения си глас: „…any minute.“",
+    "Кухнята на шефа: шефът гледа героя по телевизията; лъжицата спира.",
+    "Супермаркетът: шефът с количка боб. „Party?“ — „Apocalypse.“",
+    "Студиото: „Next week: the asteroid.“ — „I already have the beans.“",
+]
+assert len(OUTLINE) == N
+
+PROGRESS = [  # day, clips, status, notes
+    (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
+]
+PROGRESS[1] = (2, "6–10", "готово (23.12.2026): `clips/clip6–10.mp4`, сглобени с ден 1 в `WW3-progress-day2.mp4` (0:00–1:40)",
+               "Нови персонажи: CASHIER_G3 (Callirrhoe), SELLER_G4 (Algieba). Flow спря безплатните снимки („usage limit“), затова "
+               "началните кадри за 9 и 10 са от Gemini (Nano Banana 3), пренесени с „Copy image“. 5 × 10 кредита. 10 от 10 реплики "
+               "дословни (Whisper). Клип 9: продавачът вади арбалета от кутията и го подава, вместо да го прибере (не е насочен към "
+               "никого). Ден 3 продължава от клип 11.")
+PROGRESS[0] = (1, "1–5", "готово (22.12.2026): `clips/clip1–5.mp4`, сглобени в `WW3-progress-day1.mp4` (0:00–0:50)",
+               "Ingredients: началният кадър + персонажите с гласовете им; 5 × 10 кредита. 13 от 13 реплики дословни (Whisper). "
+               "Гласът на героя звучи еднакво и в петте клипа (потребителят ги изслуша): гласовете на персонажите във Flow работят. "
+               "Клип 2: на телевизора се чете „NEWS“. Клип 5: вратовръзката на шефа е скрита от ръцете му в първите секунди. "
+               "Ден 2 продължава от клип 6.")
+
+CAST_ROWS = [
+    ("HERO_V1", "героят (IMG_1611)", "без белег"),
+    ("ANCHOR_G1", "водещият на новините", "бял микрофон на ревера"),
+    ("BOSS_G2", "шефът", "бяла вратовръзка"),
+    ("CASHIER_G3", "касиерката", "бяла престилка"),
+    ("SELLER_G4", "продавачът на оръжие", "бели мустаци"),
+    ("TRAINER_G5", "фитнес инфлуенсърът", "бяла лента на челото"),
+    ("GRANDPA_G6", "съседът ветеран", "един бял медал"),
+    ("DETECTIVE_G7", "детективът", "бяла федора"),
+    ("BUNKERBRO_G8", "продавачът на курсове за оцеляване", "бяла тактическа раница"),
+    ("PRODUCER_G9", "продуцентката", "бяла слушалка"),
+    ("OFFICER_G10", "униформената полицайка", "бяла фуражка"),
+]
+RULES = [
+    "Claude прави видеото сам във Google Flow: по 5 клипа на ден (50 безплатни кредита, 360p, 10 кредита на клип), докато станат 55 (9:10).",
+    "Всеки ден потребителят влиза в акаунта си сам; Claude не влиза вместо него. Преди да се харчат кредити, Claude пита.",
+    "Един проект във Flow за цялото видео: образците на героите, началните кадри и клиповете остават там за следващия ден.",
+    "Куките са най-важното: истински чувства, сарказъм, модерни теми, дилеми, неравенство, несправедливост.",
+    "Сарказъм и неочаквани обрати; 1–2 емоционални момента; без хепиенд.",
+    "Всеки клип започва с нов кадър под нов ъгъл; последният кадър никога не е начален за следващия клип.",
+    "Героят може да слага каската и противогаза и да носи гривната на глезена (разрешено от потребителя на 22.12.2026, изключение от master prompt-а). Слага ги само в клиповете, в които промптът го казва; иначе е без нищо.",
+    "Flow: проектът „WW3 Could Start Any Minute“ (акаунтът, с който потребителят влиза сам). Героите са запазени там като персонажи (Create character) с образ и глас от Flow: HERO_V1 = Achird, DETECTIVE_G7 = Algenib, ANCHOR_G1 = Charon, BOSS_G2 = Puck (22.12.2026). За следващите: CASHIER_G3 = Callirrhoe, SELLER_G4 = Algieba, TRAINER_G5 = Fenrir, GRANDPA_G6 = Enceladus, BUNKERBRO_G8 = Umbriel, PRODUCER_G9 = Zephyr, OFFICER_G10 = Kore.",
+    "Видео във Flow: Omni 1.2 Flash, 360p, 10 сек, x1 = 10 кредита. Началните кадри: Nano Banana 3, x2, 0 кредита, с персонажите като съставки. Ако гласовете пак се разминават, след всеки ден се уеднаквяват с `voice-fix/` (Seed-VC).",
+    "След всеки ден: клиповете в `WW3-Any-Minute/clips/`, обновена таблица на напредъка и нов Word файл.",
+]
+
+
+def video_prompt(i, c):
+    n = i + 1
+    start, end = i * 10, n * 10
+    speakers = list(dict.fromkeys(w for _, w, _, _ in c["lines"]))
+    nxt = (f"NEXT CLIP (Clip {n + 1}) — INDEPENDENT STARTING-FRAME SPECIFICATION (a freshly composed opening, not a copy of "
+           f"this clip's last image): {c['next_open']}")
+    return [
+        OPENING,
+        FORMAT.format(shots=len(c["shots"])),
+        ASK,
+        f"STORY POSITION: Clip {n} of {N}, timeline {ts(start)}-{ts(end)} of the {N * 10}-second story \"{TITLE}\". "
+        f"Story so far: {c['state']}",
+        CHAR_LOCK,
+        *[CHARS[k] for k in c["cast"]],
+        f"PRESENCE: in the starting still — {', '.join(c['cast'])}"
+        + (" (ANCHOR_G1 only inside the TV screen)" if "ANCHOR_G1" in c["cast"] and n == 2 else "")
+        + ". Nobody else enters or leaves. No other character is visible; no unannounced extra and no second main hero.",
+        "VOICE LOCK (full profile of every audible speaker; do not swap, drift or reuse voices): "
+        + " ".join(VOICES[k] for k in speakers),
+        "SETTING / PROPS / CURRENT STATES: " + c["loc"]["desc"] + " Props and states now: " + c["props"],
+        COLOR_LOCK.format(palette=c["loc"]["palette"], light=c["light"]),
+        "SPATIAL STAGING / NO-MORPHING BLOCK AT 0.0s: " + c["staging"],
+        NO_MORPH,
+        "TIMED SHOTS (exactly 10.0 seconds in total): " + " ".join(c["shots"]),
+        DIALOGUE_HEAD + " " + " ".join(f'{t}s | {w} (voice {w}) | {tone} | "{line}"' for t, w, tone, line in c["lines"]),
+        "FINAL FRAME OF THIS CLIP: " + c["final"],
+        nxt,
+        CLOSING,
+    ]
+
+
+INTRO = ("55 клипа по 10 сек (9:10), 16:9, 3D, реплики на английски, без разказвач, по master prompt-а `White man prompt.docx`. "
+         "Генерира се във Google Flow по 5 клипа на ден. Героят: `references/IMG_1611-hero.jpg`. Планът на клиповете е одобрен на "
+         "22.12.2026; промптовете се пишат по 5 за всеки ден (master prompt-ът: порции по пет), за да се съобразят с истинските "
+         "клипове от предния ден. Одобрените промптове не се променят.")
+
+md = [f"# {TITLE}", "", INTRO, "", "## Правилата за това видео", ""] + [f"- {r}" for r in RULES]
+md += ["", "## Напредък", "", "| Ден | Клипове | Статус | Бележки |", "| --- | --- | --- | --- |"]
+md += [f"| {d} | {c} | {s} | {nt} |" for d, c, s, nt in PROGRESS]
+md += ["", "## Героите", "", "| ID | Кой е | Единствен бял белег | Глас |", "| --- | --- | --- | --- |"]
+md += [f"| {a} | {b} | {m} | {VOICES[a].split(' — ', 1)[1]} |" for a, b, m in CAST_ROWS]
+md += ["", "## Планът на 55-те клипа", "", "| Клип | Време | Какво става |", "| --- | --- | --- |"]
+md += [f"| {i + 1} | {ts(i * 10)}–{ts(i * 10 + 10)} | {b} |" for i, b in enumerate(OUTLINE)]
+md += ["", f"## Промптовете (написани: клипове 1–{len(CLIPS)})", ""]
+for i, c in enumerate(CLIPS):
+    md += [f"### CLIP {i + 1} OF {N} — VIDEO PROMPT ({ts(i * 10)}–{ts(i * 10 + 10)})", "", "```", "\n\n".join(video_prompt(i, c)),
+           "```", "", f"### CLIP {i + 1} — STARTING FRAME PROMPT (EXTERNAL IMAGE TOOL)", "", "```", c["frame"], "```", ""]
+(HERE / f"{STEM}.md").write_text("\n".join(md), encoding="utf-8")
+
+E = html.escape
+h = [f"<html><head><meta charset='utf-8'><title>{E(TITLE)}</title></head><body style='font-family:Calibri'>",
+     f"<h1>{E(TITLE)}</h1>", f"<p>{E(INTRO)}</p>", "<h2>Правилата за това видео</h2><ul>"]
+h += [f"<li>{E(r)}</li>" for r in RULES]
+h.append("</ul><h2>Напредък</h2><table border='1' cellpadding='4'><tr><th>Ден</th><th>Клипове</th><th>Статус</th><th>Бележки</th></tr>")
+h += [f"<tr><td>{d}</td><td>{c}</td><td>{E(s)}</td><td>{E(nt)}</td></tr>" for d, c, s, nt in PROGRESS]
+h.append("</table><h2>Героите</h2><table border='1' cellpadding='4'><tr><th>ID</th><th>Кой е</th><th>Единствен бял белег</th><th>Глас</th></tr>")
+h += [f"<tr><td>{a}</td><td>{E(b)}</td><td>{E(m)}</td><td>{E(VOICES[a].split(' — ', 1)[1])}</td></tr>" for a, b, m in CAST_ROWS]
+h.append("</table><h2>Планът на 55-те клипа</h2><table border='1' cellpadding='4'><tr><th>Клип</th><th>Време</th><th>Какво става</th></tr>")
+h += [f"<tr><td>{i + 1}</td><td>{ts(i * 10)}–{ts(i * 10 + 10)}</td><td>{E(b)}</td></tr>" for i, b in enumerate(OUTLINE)]
+h.append(f"</table><h2>Промптовете (написани: клипове 1–{len(CLIPS)})</h2>")
+for i, c in enumerate(CLIPS):
+    h.append(f"<h2>CLIP {i + 1} OF {N} — VIDEO PROMPT ({ts(i * 10)}–{ts(i * 10 + 10)})</h2>")
+    h += [f"<p>{E(p)}</p>" for p in video_prompt(i, c)]
+    h.append(f"<h3>CLIP {i + 1} — STARTING FRAME PROMPT (EXTERNAL IMAGE TOOL)</h3><p>{E(c['frame'])}</p>")
+h.append("</body></html>")
+(HERE / f"{STEM}.html").write_text("\n".join(h), encoding="utf-8")
+print("written", STEM, "clips:", len(CLIPS))

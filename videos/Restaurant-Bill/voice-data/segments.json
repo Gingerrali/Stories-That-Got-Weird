@@ -1,0 +1,574 @@
+[
+ {
+  "id": "s00",
+  "who": "mila",
+  "start": 0.0,
+  "end": 3.12,
+  "a": 0.0,
+  "b": 3.3,
+  "text": "Nobody move! This is a robbery!",
+  "script": "Nobody move! This is a robbery!",
+  "words": [
+   {
+    "w": "Nobody",
+    "s": 0.0,
+    "e": 1.2
+   },
+   {
+    "w": "move!",
+    "s": 1.2,
+    "e": 1.58
+   },
+   {
+    "w": "This",
+    "s": 1.9,
+    "e": 2.4
+   },
+   {
+    "w": "is",
+    "s": 2.4,
+    "e": 2.54
+   },
+   {
+    "w": "a",
+    "s": 2.54,
+    "e": 2.68
+   },
+   {
+    "w": "robbery!",
+    "s": 2.68,
+    "e": 3.12
+   }
+  ]
+ },
+ {
+  "id": "s01",
+  "who": "hero",
+  "start": 3.8,
+  "end": 6.48,
+  "a": 3.68,
+  "b": 6.66,
+  "text": "Sorry. Yes. A robbery.",
+  "script": "Sorry. Yes. A robbery.",
+  "words": [
+   {
+    "w": "Sorry.",
+    "s": 3.8,
+    "e": 4.4
+   },
+   {
+    "w": "Yes.",
+    "s": 4.78,
+    "e": 5.26
+   },
+   {
+    "w": "A",
+    "s": 5.62,
+    "e": 6.08
+   },
+   {
+    "w": "robbery.",
+    "s": 6.08,
+    "e": 6.48
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "who": "mila",
+  "start": 7.16,
+  "end": 8.82,
+  "a": 7.04,
+  "b": 9.0,
+  "text": "Stop saying sorry.",
+  "script": "Stop saying sorry.",
+  "words": [
+   {
+    "w": "Stop",
+    "s": 7.16,
+    "e": 7.92
+   },
+   {
+    "w": "saying",
+    "s": 7.92,
+    "e": 8.32
+   },
+   {
+    "w": "sorry.",
+    "s": 8.32,
+    "e": 8.82
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "who": "waiter",
+  "start": 10.8,
+  "end": 13.1,
+  "a": 10.68,
+  "b": 13.28,
+  "text": "Good evening. Table for two?",
+  "script": "Good evening. Table for two?",
+  "words": [
+   {
+    "w": "Good",
+    "s": 10.8,
+    "e": 11.58
+   },
+   {
+    "w": "evening.",
+    "s": 11.58,
+    "e": 11.9
+   },
+   {
+    "w": "Table",
+    "s": 12.36,
+    "e": 12.7
+   },
+   {
+    "w": "for",
+    "s": 12.7,
+    "e": 12.9
+   },
+   {
+    "w": "two?",
+    "s": 12.9,
+    "e": 13.1
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "who": "mila",
+  "start": 13.6,
+  "end": 15.4,
+  "a": 13.48,
+  "b": 15.58,
+  "text": "Did you hear the word robbery?",
+  "script": "Did you hear the word robbery?",
+  "words": [
+   {
+    "w": "Did",
+    "s": 13.6,
+    "e": 14.26
+   },
+   {
+    "w": "you",
+    "s": 14.26,
+    "e": 14.38
+   },
+   {
+    "w": "hear",
+    "s": 14.38,
+    "e": 14.56
+   },
+   {
+    "w": "the",
+    "s": 14.56,
+    "e": 14.7
+   },
+   {
+    "w": "word",
+    "s": 14.7,
+    "e": 14.94
+   },
+   {
+    "w": "robbery?",
+    "s": 14.94,
+    "e": 15.4
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "who": "waiter",
+  "start": 17.04,
+  "end": 19.64,
+  "a": 16.92,
+  "b": 19.82,
+  "text": "Every Friday, miss. This way.",
+  "script": "Every Friday, miss. This way.",
+  "words": [
+   {
+    "w": "Every",
+    "s": 17.04,
+    "e": 17.82
+   },
+   {
+    "w": "Friday,",
+    "s": 17.82,
+    "e": 18.22
+   },
+   {
+    "w": "miss.",
+    "s": 18.38,
+    "e": 18.6
+   },
+   {
+    "w": "This",
+    "s": 18.9,
+    "e": 19.42
+   },
+   {
+    "w": "way.",
+    "s": 19.42,
+    "e": 19.64
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "who": "hero",
+  "start": 21.04,
+  "end": 22.8,
+  "a": 20.92,
+  "b": 22.98,
+  "text": "Why are we sitting down?",
+  "script": "Why are we sitting down?",
+  "words": [
+   {
+    "w": "Why",
+    "s": 21.04,
+    "e": 21.82
+   },
+   {
+    "w": "are",
+    "s": 21.82,
+    "e": 22.0
+   },
+   {
+    "w": "we",
+    "s": 22.0,
+    "e": 22.14
+   },
+   {
+    "w": "sitting",
+    "s": 22.14,
+    "e": 22.42
+   },
+   {
+    "w": "down?",
+    "s": 22.42,
+    "e": 22.8
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "who": "mila",
+  "start": 23.46,
+  "end": 25.18,
+  "a": 23.34,
+  "b": 25.36,
+  "text": "Just the cash register.",
+  "script": "Just the cash register.",
+  "words": [
+   {
+    "w": "Just",
+    "s": 23.46,
+    "e": 24.24
+   },
+   {
+    "w": "the",
+    "s": 24.24,
+    "e": 24.4
+   },
+   {
+    "w": "cash",
+    "s": 24.4,
+    "e": 24.7
+   },
+   {
+    "w": "register.",
+    "s": 24.7,
+    "e": 25.18
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "who": "waiter",
+  "start": 26.32,
+  "end": 29.72,
+  "a": 26.2,
+  "b": 29.9,
+  "text": "The register isn't on the menu. Breadsticks are.",
+  "script": "The register isn't on the menu. Breadsticks are.",
+  "words": [
+   {
+    "w": "The",
+    "s": 26.32,
+    "e": 27.1
+   },
+   {
+    "w": "register",
+    "s": 27.1,
+    "e": 27.52
+   },
+   {
+    "w": "isn't",
+    "s": 27.52,
+    "e": 27.86
+   },
+   {
+    "w": "on",
+    "s": 27.86,
+    "e": 27.98
+   },
+   {
+    "w": "the",
+    "s": 27.98,
+    "e": 28.1
+   },
+   {
+    "w": "menu.",
+    "s": 28.1,
+    "e": 28.4
+   },
+   {
+    "w": "Breadsticks",
+    "s": 28.74,
+    "e": 29.4
+   },
+   {
+    "w": "are.",
+    "s": 29.4,
+    "e": 29.72
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "who": "waiter",
+  "start": 31.18,
+  "end": 32.28,
+  "a": 31.06,
+  "b": 32.46,
+  "text": "Your bill.",
+  "script": "Your bill.",
+  "words": [
+   {
+    "w": "Your",
+    "s": 31.18,
+    "e": 31.96
+   },
+   {
+    "w": "bill.",
+    "s": 31.96,
+    "e": 32.28
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "who": "mila",
+  "start": 33.18,
+  "end": 36.42,
+  "a": 33.06,
+  "b": 36.6,
+  "text": "$48.50? We didn't take anything.",
+  "script": "Forty-eight fifty? We didn't take anything!",
+  "words": [
+   {
+    "w": "$48",
+    "s": 33.18,
+    "e": 33.96
+   },
+   {
+    "w": ".50?",
+    "s": 33.96,
+    "e": 34.46
+   },
+   {
+    "w": "We",
+    "s": 34.82,
+    "e": 35.48
+   },
+   {
+    "w": "didn't",
+    "s": 35.48,
+    "e": 35.74
+   },
+   {
+    "w": "take",
+    "s": 35.74,
+    "e": 35.96
+   },
+   {
+    "w": "anything.",
+    "s": 35.96,
+    "e": 36.42
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "who": "waiter",
+  "start": 37.14,
+  "end": 39.2,
+  "a": 37.02,
+  "b": 39.38,
+  "text": "Robbery is table service, miss.",
+  "script": "Robbery is table service, miss.",
+  "words": [
+   {
+    "w": "Robbery",
+    "s": 37.14,
+    "e": 37.92
+   },
+   {
+    "w": "is",
+    "s": 37.92,
+    "e": 38.1
+   },
+   {
+    "w": "table",
+    "s": 38.1,
+    "e": 38.38
+   },
+   {
+    "w": "service,",
+    "s": 38.38,
+    "e": 38.88
+   },
+   {
+    "w": "miss.",
+    "s": 39.02,
+    "e": 39.2
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "who": "hero",
+  "start": 40.26,
+  "end": 43.02,
+  "a": 40.14,
+  "b": 43.2,
+  "text": "We robbed a restaurant and lost $50.",
+  "script": "We robbed a restaurant and lost fifty dollars.",
+  "words": [
+   {
+    "w": "We",
+    "s": 40.26,
+    "e": 41.04
+   },
+   {
+    "w": "robbed",
+    "s": 41.04,
+    "e": 41.36
+   },
+   {
+    "w": "a",
+    "s": 41.36,
+    "e": 41.52
+   },
+   {
+    "w": "restaurant",
+    "s": 41.52,
+    "e": 41.96
+   },
+   {
+    "w": "and",
+    "s": 41.96,
+    "e": 42.28
+   },
+   {
+    "w": "lost",
+    "s": 42.28,
+    "e": 42.6
+   },
+   {
+    "w": "$50.",
+    "s": 42.6,
+    "e": 43.02
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "who": "mila",
+  "start": 43.64,
+  "end": 45.4,
+  "a": 43.52,
+  "b": 45.58,
+  "text": "I tipped him $20, too.",
+  "script": "I tipped him twenty, too.",
+  "words": [
+   {
+    "w": "I",
+    "s": 43.64,
+    "e": 44.3
+   },
+   {
+    "w": "tipped",
+    "s": 44.3,
+    "e": 44.58
+   },
+   {
+    "w": "him",
+    "s": 44.58,
+    "e": 44.72
+   },
+   {
+    "w": "$20,",
+    "s": 44.72,
+    "e": 45.06
+   },
+   {
+    "w": "too.",
+    "s": 45.1,
+    "e": 45.4
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "who": "hero",
+  "start": 45.92,
+  "end": 46.48,
+  "a": 45.8,
+  "b": 46.66,
+  "text": "Why?",
+  "script": "Why?!",
+  "words": [
+   {
+    "w": "Why?",
+    "s": 45.92,
+    "e": 46.48
+   }
+  ]
+ },
+ {
+  "id": "s15",
+  "who": "mila",
+  "start": 46.94,
+  "end": 48.8,
+  "a": 46.82,
+  "b": 48.98,
+  "text": "The service was amazing.",
+  "script": "The service was amazing.",
+  "words": [
+   {
+    "w": "The",
+    "s": 46.94,
+    "e": 47.68
+   },
+   {
+    "w": "service",
+    "s": 47.68,
+    "e": 48.02
+   },
+   {
+    "w": "was",
+    "s": 48.02,
+    "e": 48.28
+   },
+   {
+    "w": "amazing.",
+    "s": 48.28,
+    "e": 48.8
+   }
+  ]
+ }
+]

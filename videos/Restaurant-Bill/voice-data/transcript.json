@@ -1,0 +1,845 @@
+{
+ "text": " Nobody move! This is a robbery! Sorry. Yes. A robbery. Stop saying sorry. Good evening. Table for two? Did you hear the word robbery? Every Friday, miss. This way. Why are we sitting down? Just the cash register. The register isn't on the menu. Breadsticks are. Your bill. $48.50? We didn't take anything. Robbery is table service, miss. We robbed a restaurant and lost $50. I tipped him $20, too. Why? The service was amazing.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 3.12,
+   "text": " Nobody move! This is a robbery!",
+   "tokens": [
+    50385,
+    9297,
+    1286,
+    0,
+    639,
+    307,
+    257,
+    37418,
+    0,
+    50521
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Nobody",
+     "start": 0.0,
+     "end": 1.2,
+     "probability": 0.9462890625
+    },
+    {
+     "word": " move!",
+     "start": 1.2,
+     "end": 1.58,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " This",
+     "start": 1.9,
+     "end": 2.4,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " is",
+     "start": 2.4,
+     "end": 2.54,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " a",
+     "start": 2.54,
+     "end": 2.68,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " robbery!",
+     "start": 2.68,
+     "end": 3.12,
+     "probability": 0.9990234375
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 3.8,
+   "end": 6.48,
+   "text": " Sorry. Yes. A robbery.",
+   "tokens": [
+    50558,
+    4919,
+    13,
+    1079,
+    13,
+    316,
+    37418,
+    13,
+    50689
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Sorry.",
+     "start": 3.8,
+     "end": 4.4,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " Yes.",
+     "start": 4.78,
+     "end": 5.26,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " A",
+     "start": 5.62,
+     "end": 6.08,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " robbery.",
+     "start": 6.08,
+     "end": 6.48,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 7.16,
+   "end": 8.82,
+   "text": " Stop saying sorry.",
+   "tokens": [
+    50726,
+    5535,
+    1566,
+    2597,
+    13,
+    50811
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Stop",
+     "start": 7.16,
+     "end": 7.92,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " saying",
+     "start": 7.92,
+     "end": 8.32,
+     "probability": 1.0
+    },
+    {
+     "word": " sorry.",
+     "start": 8.32,
+     "end": 8.82,
+     "probability": 0.92236328125
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 10.8,
+   "end": 13.1,
+   "text": " Good evening. Table for two?",
+   "tokens": [
+    50907,
+    2205,
+    5634,
+    13,
+    25535,
+    337,
+    732,
+    30,
+    51023
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Good",
+     "start": 10.8,
+     "end": 11.58,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " evening.",
+     "start": 11.58,
+     "end": 11.9,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " Table",
+     "start": 12.36,
+     "end": 12.7,
+     "probability": 0.99658203125
+    },
+    {
+     "word": " for",
+     "start": 12.7,
+     "end": 12.9,
+     "probability": 1.0
+    },
+    {
+     "word": " two?",
+     "start": 12.9,
+     "end": 13.1,
+     "probability": 0.9912109375
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 13.6,
+   "end": 15.4,
+   "text": " Did you hear the word robbery?",
+   "tokens": [
+    51057,
+    2589,
+    291,
+    1568,
+    264,
+    1349,
+    37418,
+    30,
+    51135
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Did",
+     "start": 13.6,
+     "end": 14.26,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " you",
+     "start": 14.26,
+     "end": 14.38,
+     "probability": 1.0
+    },
+    {
+     "word": " hear",
+     "start": 14.38,
+     "end": 14.56,
+     "probability": 1.0
+    },
+    {
+     "word": " the",
+     "start": 14.56,
+     "end": 14.7,
+     "probability": 1.0
+    },
+    {
+     "word": " word",
+     "start": 14.7,
+     "end": 14.94,
+     "probability": 1.0
+    },
+    {
+     "word": " robbery?",
+     "start": 14.94,
+     "end": 15.4,
+     "probability": 0.974609375
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 17.040000000000003,
+   "end": 19.64,
+   "text": " Every Friday, miss. This way.",
+   "tokens": [
+    51219,
+    2048,
+    6984,
+    11,
+    1713,
+    13,
+    639,
+    636,
+    13,
+    51350
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Every",
+     "start": 17.040000000000003,
+     "end": 17.82,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " Friday,",
+     "start": 17.82,
+     "end": 18.22,
+     "probability": 0.998046875
+    },
+    {
+     "word": " miss.",
+     "start": 18.38,
+     "end": 18.6,
+     "probability": 0.8798828125
+    },
+    {
+     "word": " This",
+     "start": 18.9,
+     "end": 19.42,
+     "probability": 1.0
+    },
+    {
+     "word": " way.",
+     "start": 19.42,
+     "end": 19.64,
+     "probability": 1.0
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 21.040000000000003,
+   "end": 22.8,
+   "text": " Why are we sitting down?",
+   "tokens": [
+    51420,
+    1545,
+    366,
+    321,
+    3798,
+    760,
+    30,
+    51508
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Why",
+     "start": 21.040000000000003,
+     "end": 21.82,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " are",
+     "start": 21.82,
+     "end": 22.0,
+     "probability": 1.0
+    },
+    {
+     "word": " we",
+     "start": 22.0,
+     "end": 22.14,
+     "probability": 1.0
+    },
+    {
+     "word": " sitting",
+     "start": 22.14,
+     "end": 22.42,
+     "probability": 1.0
+    },
+    {
+     "word": " down?",
+     "start": 22.42,
+     "end": 22.8,
+     "probability": 1.0
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 23.46,
+   "end": 25.18,
+   "text": " Just the cash register.",
+   "tokens": [
+    51542,
+    1449,
+    264,
+    6388,
+    7280,
+    13,
+    51625
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " Just",
+     "start": 23.46,
+     "end": 24.24,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " the",
+     "start": 24.24,
+     "end": 24.4,
+     "probability": 1.0
+    },
+    {
+     "word": " cash",
+     "start": 24.4,
+     "end": 24.7,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " register.",
+     "start": 24.7,
+     "end": 25.18,
+     "probability": 1.0
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 26.320000000000004,
+   "end": 29.72,
+   "text": " The register isn't on the menu. Breadsticks are.",
+   "tokens": [
+    51685,
+    440,
+    7280,
+    1943,
+    380,
+    322,
+    264,
+    6510,
+    13,
+    35357,
+    22789,
+    366,
+    13,
+    51852
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.26171118954578076,
+   "compression_ratio": 1.3882978723404256,
+   "no_speech_prob": 8.965776255101532e-13,
+   "words": [
+    {
+     "word": " The",
+     "start": 26.320000000000004,
+     "end": 27.1,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " register",
+     "start": 27.1,
+     "end": 27.52,
+     "probability": 1.0
+    },
+    {
+     "word": " isn't",
+     "start": 27.52,
+     "end": 27.86,
+     "probability": 1.0
+    },
+    {
+     "word": " on",
+     "start": 27.86,
+     "end": 27.98,
+     "probability": 1.0
+    },
+    {
+     "word": " the",
+     "start": 27.98,
+     "end": 28.1,
+     "probability": 1.0
+    },
+    {
+     "word": " menu.",
+     "start": 28.1,
+     "end": 28.4,
+     "probability": 1.0
+    },
+    {
+     "word": " Breadsticks",
+     "start": 28.74,
+     "end": 29.4,
+     "probability": 0.95458984375
+    },
+    {
+     "word": " are.",
+     "start": 29.4,
+     "end": 29.72,
+     "probability": 1.0
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "seek": 3000,
+   "start": 31.18,
+   "end": 32.28,
+   "text": " Your bill.",
+   "tokens": [
+    50365,
+    2260,
+    2961,
+    13,
+    50480
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " Your",
+     "start": 31.18,
+     "end": 31.96,
+     "probability": 0.94921875
+    },
+    {
+     "word": " bill.",
+     "start": 31.96,
+     "end": 32.28,
+     "probability": 0.98681640625
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "seek": 3000,
+   "start": 33.18,
+   "end": 36.42,
+   "text": " $48.50? We didn't take anything.",
+   "tokens": [
+    50534,
+    1848,
+    13318,
+    13,
+    2803,
+    30,
+    492,
+    994,
+    380,
+    747,
+    1340,
+    13,
+    50690
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " $48",
+     "start": 33.18,
+     "end": 33.96,
+     "probability": 0.818359375
+    },
+    {
+     "word": ".50?",
+     "start": 33.96,
+     "end": 34.46,
+     "probability": 0.9931640625
+    },
+    {
+     "word": " We",
+     "start": 34.82,
+     "end": 35.48,
+     "probability": 0.998046875
+    },
+    {
+     "word": " didn't",
+     "start": 35.48,
+     "end": 35.74,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " take",
+     "start": 35.74,
+     "end": 35.96,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " anything.",
+     "start": 35.96,
+     "end": 36.42,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "seek": 3000,
+   "start": 37.14,
+   "end": 39.2,
+   "text": " Robbery is table service, miss.",
+   "tokens": [
+    50732,
+    5424,
+    26736,
+    307,
+    3199,
+    2643,
+    11,
+    1713,
+    13,
+    50826
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " Robbery",
+     "start": 37.14,
+     "end": 37.92,
+     "probability": 0.9931640625
+    },
+    {
+     "word": " is",
+     "start": 37.92,
+     "end": 38.1,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " table",
+     "start": 38.1,
+     "end": 38.38,
+     "probability": 0.99755859375
+    },
+    {
+     "word": " service,",
+     "start": 38.38,
+     "end": 38.88,
+     "probability": 1.0
+    },
+    {
+     "word": " miss.",
+     "start": 39.02,
+     "end": 39.2,
+     "probability": 0.81689453125
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "seek": 3000,
+   "start": 40.26,
+   "end": 43.02,
+   "text": " We robbed a restaurant and lost $50.",
+   "tokens": [
+    50881,
+    492,
+    35772,
+    257,
+    6383,
+    293,
+    2731,
+    1848,
+    2803,
+    13,
+    51016
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " We",
+     "start": 40.26,
+     "end": 41.04,
+     "probability": 0.99658203125
+    },
+    {
+     "word": " robbed",
+     "start": 41.04,
+     "end": 41.36,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " a",
+     "start": 41.36,
+     "end": 41.52,
+     "probability": 1.0
+    },
+    {
+     "word": " restaurant",
+     "start": 41.52,
+     "end": 41.96,
+     "probability": 1.0
+    },
+    {
+     "word": " and",
+     "start": 41.96,
+     "end": 42.28,
+     "probability": 0.998046875
+    },
+    {
+     "word": " lost",
+     "start": 42.28,
+     "end": 42.6,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " $50.",
+     "start": 42.6,
+     "end": 43.02,
+     "probability": 0.9970703125
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "seek": 3000,
+   "start": 43.64,
+   "end": 45.4,
+   "text": " I tipped him $20, too.",
+   "tokens": [
+    51050,
+    286,
+    256,
+    5529,
+    796,
+    1848,
+    2009,
+    11,
+    886,
+    13,
+    51137
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " I",
+     "start": 43.64,
+     "end": 44.3,
+     "probability": 0.98974609375
+    },
+    {
+     "word": " tipped",
+     "start": 44.3,
+     "end": 44.58,
+     "probability": 0.9990234375
+    },
+    {
+     "word": " him",
+     "start": 44.58,
+     "end": 44.72,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " $20,",
+     "start": 44.72,
+     "end": 45.06,
+     "probability": 0.927734375
+    },
+    {
+     "word": " too.",
+     "start": 45.1,
+     "end": 45.4,
+     "probability": 0.99951171875
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "seek": 3000,
+   "start": 45.92,
+   "end": 46.48,
+   "text": " Why?",
+   "tokens": [
+    51164,
+    1545,
+    30,
+    51191
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " Why?",
+     "start": 45.92,
+     "end": 46.48,
+     "probability": 0.99853515625
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "seek": 3000,
+   "start": 46.94,
+   "end": 48.8,
+   "text": " The service was amazing.",
+   "tokens": [
+    51227,
+    440,
+    2643,
+    390,
+    2243,
+    13,
+    51304
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.3038734620617282,
+   "compression_ratio": 1.1956521739130435,
+   "no_speech_prob": 1.882967306382488e-12,
+   "words": [
+    {
+     "word": " The",
+     "start": 46.94,
+     "end": 47.68,
+     "probability": 0.99853515625
+    },
+    {
+     "word": " service",
+     "start": 47.68,
+     "end": 48.02,
+     "probability": 0.99951171875
+    },
+    {
+     "word": " was",
+     "start": 48.02,
+     "end": 48.28,
+     "probability": 1.0
+    },
+    {
+     "word": " amazing.",
+     "start": 48.28,
+     "end": 48.8,
+     "probability": 1.0
+    }
+   ]
+  }
+ ],
+ "language": "en"
+}
