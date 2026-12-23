@@ -13,6 +13,7 @@ The clip is upscaled to 1920x1080; audio is copied. Per-clip state is in SPEC be
 Jason-Weekend-Production.docx); add clips there day by day.
 """
 import math
+import os
 import subprocess
 import sys
 
@@ -25,7 +26,8 @@ except ImportError:  # pragma: no cover
     FF = "ffmpeg"
 
 W, H, FPS = 1920, 1080, 25
-FD = "/System/Library/Fonts/Supplemental/"
+# the fonts of the Mac; on another computer copy the four files somewhere and set JASON_FONTS to that folder
+FD = os.environ.get("JASON_FONTS", "/System/Library/Fonts/Supplemental").rstrip("/") + "/"
 F_DIN = ImageFont.truetype(FD + "DIN Alternate Bold.ttf", 64)
 F_OBJ = ImageFont.truetype(FD + "Arial Bold.ttf", 44)
 F_SMALL = ImageFont.truetype(FD + "Arial Narrow Bold.ttf", 24)
@@ -69,6 +71,20 @@ SPEC = {
              objective=("Get ", "away", ".", YELLOW_K),
              events=[(5.0, dict(stars=1, flash=True, heat=0.10, objective=("Lose the ", "cops", ".", BLUE_K)))],
              screens=[(5.0, 6.6, "wanted", "WANTED", "")]),
+    13: dict(stars=1, flash=True, heat=0.12, health=1.0, armor=0.0, money="$38",
+             objective=("Lose the ", "cops", ".", BLUE_K)),
+    # the hero is not in 14: his arrow waits in the corner of the map, a search cone turns around the kiosk
+    14: dict(stars=1, flash=True, heat=0.20, health=1.0, armor=0.0, money="$38", cone=True,
+             objective=("Lose the ", "cops", ".", BLUE_K)),
+    15: dict(stars=1, flash=True, heat=0.20, health=1.0, armor=0.0, money="$38",
+             objective=("", "Hide", ".", YELLOW_K),
+             events=[(8.0, dict(flash=False))]),
+    16: dict(stars=1, flash=False, heat=0.20, health=1.0, armor=0.0, money="$38",
+             objective=("Stay under the ", "radar", ".", YELLOW_K),
+             events=[(0.8, dict(stars=0)), (6.6, dict(money="$23", loss="-$14.99"))],
+             screens=[(0.8, 2.3, "cleared", "WANTED LEVEL CLEARED", "")]),
+    17: dict(stars=0, flash=False, heat=0.20, health=1.0, armor=0.0, money="$23",
+             objective=("Stay under the ", "radar", ".", YELLOW_K)),
 }
 
 
@@ -93,7 +109,7 @@ def state_at(spec, t):
     return st
 
 
-def minimap(t, flashing, chase_tick):
+def minimap(t, flashing, chase_tick, cone=False):
     mw, mh = 380, 220
     mm = Image.new("RGBA", (mw, mh), (40, 52, 60, 235))
     md = ImageDraw.Draw(mm)
@@ -106,13 +122,18 @@ def minimap(t, flashing, chase_tick):
         y2 = yy + (off * 0.6) % 55 - 27
         md.line([(0, y2), (mw, y2 - 12)], fill=(150, 160, 168, 255), width=6)
     md.line([(mw * 0.55, 64), (mw * 0.40, mh)], fill=(190, 120, 220, 255), width=8)
+    if cone:
+        kx, ky, a0 = mw * 0.5, mh * 0.55, 40 * math.sin(t * 0.9) - 90
+        over = Image.new("RGBA", (mw, mh), (0, 0, 0, 0))
+        ImageDraw.Draw(over).pieslice([kx - 130, ky - 130, kx + 130, ky + 130], a0 - 28, a0 + 28, fill=(150, 205, 255, 120))
+        mm.alpha_composite(over)
     if flashing:
-        for i, (bx, by) in enumerate([(70, 120), (300, 170), (250, 90)]):
+        for i, (bx, by) in enumerate(([(mw * 0.5, mh * 0.55)] if cone else [(70, 120), (300, 170), (250, 90)])):
             c = (255, 60, 60, 255) if (i + chase_tick) % 2 == 0 else (80, 140, 255, 255)
             md.ellipse([bx - 9, by - 9, bx + 9, by + 9], fill=c, outline=(255, 255, 255, 255), width=2)
         md.rectangle([0, 0, mw - 1, mh - 1],
                      outline=(255, 60, 60, 255) if chase_tick % 2 == 0 else (80, 140, 255, 255), width=6)
-    cx, cy = mw / 2, mh * 0.62
+    cx, cy = (mw - 34, mh - 34) if cone else (mw / 2, mh * 0.62)
     md.polygon([(cx, cy - 18), (cx + 12, cy + 14), (cx, cy + 6), (cx - 12, cy + 14)],
                fill=(255, 255, 255, 255), outline=(0, 0, 0, 255))
     mask = Image.new("L", (mw, mh), 0)
@@ -140,6 +161,9 @@ def draw_frame(spec, t):
 
     # top-right money + stars + heat
     text(d, (W - 60 + dx, 50), st["money"], F_DIN, GREEN, w=5, anchor="ra")
+    if st.get("loss"):
+        w_m = d.textlength(st["money"], font=F_DIN)
+        text(d, (W - 60 + dx - w_m - 34, 62), st["loss"], F_OBJ, RED, w=4, anchor="ra")
     r, gap = 26, 62
     x0 = W - 60 - r - 5 * gap + dx
     for i in range(6):
@@ -162,7 +186,7 @@ def draw_frame(spec, t):
 
     # bottom-left minimap + bars
     mx, my, mw, mh = 50 - dx, H - 300, 380, 220
-    mm, mask = minimap(t, st["flash"] and st["stars"] > 0, tick)
+    mm, mask = minimap(t, st["flash"] and st["stars"] > 0, tick, st.get("cone", False))
     layer.paste(mm, (mx, my), mask)
     d.rounded_rectangle([mx, my, mx + mw, my + mh], 14, outline=(0, 0, 0, 200), width=3)
     bw = (mw - 8) / 2
@@ -176,7 +200,7 @@ def draw_frame(spec, t):
     # objective
     ob = st.get("objective")
     screens = [s for s in spec.get("screens", []) if s[0] <= t < s[1]]
-    if ob and not any(s[2] in ("band", "busted") for s in screens):
+    if ob and not any(s[2] in ("band", "busted", "cleared") for s in screens):
         b, k, a, kc = ob
         parts = [(b, (255, 255, 255, 255)), (k, kc), (a, (255, 255, 255, 255))]
         total = sum(d.textlength(p, font=F_OBJ) for p, _ in parts)
@@ -203,7 +227,7 @@ def draw_frame(spec, t):
         band = Image.new("RGBA", (W, 250), (0, 0, 0, int(150 * k)))
         hud.alpha_composite(band, (0, cy - 125))
         dd = ImageDraw.Draw(hud)
-        colour = RED if kind == "busted" else GOLD
+        colour = {"busted": RED, "cleared": (255, 255, 255, 255)}.get(kind, GOLD)
         size = int(170 * (1.25 - 0.25 * k))
         font = ImageFont.truetype(FD + "Impact.ttf", size)
         text(dd, (W / 2, cy - (20 if sub else 0)), title, font, colour, w=6, anchor="mm")
