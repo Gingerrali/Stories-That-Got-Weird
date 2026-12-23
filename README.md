@@ -25,7 +25,7 @@
 | [**World War 3 Could Start Any Minute**](videos/WW3-Any-Minute/) | 55 (9:10) | Всеки ден по 5 клипа във Flow. Готови 1–10 (1:40) |
 | [**He Tried to Live Like Jason for One Weekend**](videos/Jason-Weekend/) | 56 (9:20) | Готови 1–12 (2:00) с GTA HUD. Вторият акаунт има месечни кредити, подновяват се на 11.01 |
 | [They Robbed a Restaurant. The Waiter Brought the Bill.](videos/Restaurant-Bill/) | 5 (0:50) | Готово: видео, Short, кукичка, миниатюра. Клип 4 чака да се генерира наново |
-| [He Missed the Last Bus Home (Route 17)](videos/Route-17/) | 56 | Готово, с оправени гласове. Видеото е 591 MB и не е качено тук (виж `videos/Route-17/README.md`) |
+| [He Missed the Last Bus Home (Route 17)](videos/Route-17/) | 56 | Готово, с оправени гласове (видеото е през Git LFS, 591 MB) |
 | [He Rated His Taxi Driver 4 Stars](videos/Taxi-4-Stars/) | 56 | Промптове (важи v3) |
 | [He Sold His Old Teddy Bear for $12](videos/Teddy-Bear/) | 56 | Промптове |
 | [He Returned a Lost Wallet](videos/Wallet/) | 56 | Продукционен пакет |
