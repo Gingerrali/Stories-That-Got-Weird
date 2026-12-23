@@ -17,4 +17,4 @@ description: Start a new Stories That Got Weird video — idea or the user's own
    Спри и чакай „одобрявам“.
 4. **План на всички клипове** (по изречение на клип) в `videos/<име>/<Име>-Outline.md`. Спри и чакай одобрение.
 5. Направи `videos/<име>/make_prompts.py` по образеца на `videos/WW3-Any-Minute/make_prompts.py`. Той пише `.md` и `.html`, а `textutil -convert docx` прави Word файла. Съдържа: правилата, таблица на напредъка, героите и гласовете, плана, промптовете за първия ден.
-6. Пусни умението `check-prompts`. Запиши в `journal/notes.md` и `ideas/ideas.md`.
+6. Пусни умението `check-prompts`. Направи `videos/<име>/NOTES.md` и `README.md`, добави краткото име в `CLAUDE.md` и `journal/notes.md`, и запиши идеята в `ideas/ideas.md`.

@@ -10,3 +10,5 @@
 - `WW3-progress-day1.mp4` (0:50), `WW3-progress-day2.mp4` (1:40): видеото до момента
 
 Flow: проектът „WW3 Could Start Any Minute“ в отделен безплатен акаунт (50 кредита на ден).
+
+**Докъде сме и дневникът на проекта:** [`NOTES.md`](NOTES.md)

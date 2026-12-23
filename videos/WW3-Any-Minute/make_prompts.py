@@ -619,6 +619,214 @@ CLIPS += [
     ),
 ]
 
+# ---------------------------------------------------------------- day 3 (clips 11–15), written 23.12.2026
+HELMET_STILL_ON = ("HERO_V1 WEARS the olive-green military helmet #556B2F (story prop approved by the user): it sits on top of his "
+                   "enormous round white head, slightly too small and a little tilted, chin strap hanging loose; his face, eyes "
+                   "and mouth stay fully visible and his head shape does not change. He wears nothing else.")
+END_HOLD = (" End on a readable composition held for about half a second; no dissolve, obscuring flash or motion-blurred last frame.")
+FOG_PARK = dict(
+    desc=("realistic dimensional 3D small outdoor training corner in a foggy city park just before sunrise: one tall dark steel "
+          "pull-up bar #4B5055 on two posts standing over a square pit of pale sand #D8C7A0, wet grass #6F8262 around it, bare leafless trees fading into gray-blue fog #B9C3CC, one park lamp with a warm glow #FFD08A in the distance; no legible signs or "
+          "words anywhere. Places never change: the pull-up bar stands over the middle of the sand pit."),
+    palette=("fog #B9C3CC, steel bar #4B5055, sand #D8C7A0, wet grass #6F8262, tree trunks #5A5048, lamp glow #FFD08A, helmet olive "
+             "#556B2F, phone #1E1E24"),
+)
+ARCHERY_RANGE = dict(
+    desc=("realistic dimensional 3D outdoor target-archery range on a clear afternoon: a mown green lawn #7FA35A, a white chalk "
+          "shooting line #F2F2EE, and at the far end of the lawn a single row of four round straw target bales #D9B25F on wooden "
+          "stands, each with a plain paper target face of red #D64545 and cream #F5EBD0 rings, a tall earth bank #8A6B47 and pine "
+          "trees #4F6B45 behind them, one wooden bench #9A6B42 behind the shooting line; no people near the targets, no legible "
+          "signs or words anywhere. Places never change: HERO_V1's own target is the last bale on the right of the row, straight ahead of him."),
+    palette=("lawn #7FA35A, chalk line #F2F2EE, straw bales #D9B25F, target rings red #D64545 and cream #F5EBD0, earth bank #8A6B47, "
+             "pines #4F6B45, bench wood #9A6B42, sky #A9CBE3, helmet olive #556B2F, sport crossbow #2B2B2B, phone #1E1E24"),
+)
+STATION = dict(
+    desc=("realistic dimensional 3D police detective's office corner at night: blue-gray walls #56626E, a worn wooden desk #6E5138 "
+          "with a computer monitor #1C1C1E, a black metal desk lamp #2B2B2B with warm light #FFCF8F at the right of the desk, a paper coffee cup #F1EFEA, "
+          "and on the wall behind the desk a large cork board #B98A56 with a few blank paper notes and red pins #D32F2F; dark window "
+          "blinds #3A424A; no legible signs or words anywhere. Places never change: the monitor stands on the desk at the left of "
+          "the screen, the cork board hangs on the wall at the right of the screen."),
+    palette=("walls #56626E, desk #6E5138, monitor #1C1C1E, lamp metal #2B2B2B, lamp light #FFCF8F, cork #B98A56, pins and string red "
+             "#D32F2F, blinds #3A424A, coffee cup #F1EFEA, helmet olive in the photos #556B2F"),
+)
+
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 11
+        beat="5 сутринта, парк в мъгла: виси на лоста и не може да се набере нито веднъж. „One…“ — „Let's call it half.“",
+        cast=["HERO_V1"],
+        loc=FOG_PARK,
+        state=("The next morning at 5 a.m. HERO_V1 begins his military training alone. State carried in: he bought the beans, the "
+               "olive-green helmet and the gas mask; the crossbow is still waiting for its three-day background check; a detective "
+               "in a patrol car wrote something down about him."),
+        props=(HELMET_STILL_ON + " Both his mitten hands are closed around the steel pull-up bar; his feet dangle about half a "
+               "meter above the sand. The gas mask is not in this scene."),
+        light=("soft diffuse pre-sunrise light through gray-blue fog #B9C3CC, one faint warm lamp glow #FFD08A far behind, low "
+               "exposure, low contrast, cool white balance."),
+        staging=("Low wide shot from sand level looking up: the steel bar crosses the upper third of the frame; HERO_V1 hangs from it "
+                 "with straight arms, both mitten hands on the bar shoulder-width apart, body still, short legs dangling, facing the "
+                 "camera. ON SCREEN: HERO_V1 at screen-center, one bar post at each side of the screen, the glowing lamp small in "
+                 "the fog at screen-right background."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — LOW WIDE, static: HERO_V1 hangs motionless, then pulls with all his strength; his whole body trembles, "
+            "his legs kick a little, but he does not rise at all. Visible: HERO_V1.",
+            "SHOT 2 (3.5-6.5s) — CLOSE-UP on HERO_V1's face from the front, the bar just above his helmet: his eyes squeeze "
+            "narrow with effort, the helmet slides slightly forward; his chin stays far below the bar. Visible: HERO_V1.",
+            "SHOT 3 (6.5-10.0s) — MEDIUM from the front: he stops trying and simply hangs there like laundry, swaying gently, calm and "
+            "dignified, both hands still on the bar. Visible: HERO_V1.",
+        ],
+        lines=[("1.0-2.2", "HERO_V1", "strained, determined", "One..."),
+               ("7.2-8.9", "HERO_V1", "calm, dignified, deadpan", "Let's call it half.")],
+        final=("Medium front view: HERO_V1 hanging still from the bar with straight arms, helmet slightly forward, calm face, fog "
+               "behind him." + END_HOLD),
+        next_open=("a close over-the-shoulder view: TRAINER_G5's phone held up in the left foreground, filming; beyond it HERO_V1 "
+                   "still hanging from the pull-up bar over the sand on screen-right in brighter morning fog."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, low wide shot from sand level in a foggy city park before "
+               "sunrise: gray-blue fog #B9C3CC, bare trees, one distant warm lamp #FFD08A. Center: " + HERO_SHORT_HELMET + ", "
+               "hanging with straight arms from a tall dark steel pull-up bar #4B5055, both mitten hands on the bar, short legs "
+               "dangling above a pit of pale sand #D8C7A0, facing the camera. Nobody else. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 12
+        beat="Фитнес инфлуенсърът го снима: „Day one of turning a civilian into a soldier!“ Героят пада в пясъка: „I meant to do that.“",
+        cast=["HERO_V1", "TRAINER_G5"],
+        loc=FOG_PARK,
+        state=("A few minutes later at the same bar, the fog slightly brighter. A fitness influencer has found him and films him for "
+               "content. State carried in: HERO_V1 has not managed a single pull-up and is still hanging from the bar over the sand."),
+        props=(HELMET_STILL_ON + " Both his mitten hands are on the steel bar at the start. TRAINER_G5 holds his phone #1E1E24 upright "
+               "in his right mitten hand, filming; his left hand is free. The phone screen shows a small live picture of HERO_V1 on "
+               "the bar, no text, no interface words."),
+        light=("soft brighter morning light through gray-blue fog #B9C3CC, gentle warm rim #FFD08A from behind, medium-low exposure, low "
+               "contrast, cool-neutral white balance."),
+        staging=("Close over-the-shoulder view from behind TRAINER_G5: his raised right mitten hand with the phone is sharp in the left "
+                 "foreground, the edge of his head with the white sweatband at the far left; beyond the phone HERO_V1 hangs from the bar "
+                 "over the sand pit, facing them. ON SCREEN and CAMERA AXIS LOCK: TRAINER_G5 always on the left of the screen, "
+                 "HERO_V1 always on the right of the screen."),
+        shots=[
+            "SHOT 1 (0.0-2.0s) — OVER-THE-SHOULDER CLOSE-UP on the phone, static: the live picture shows HERO_V1 dangling. "
+            "Visible: TRAINER_G5's hand, phone and head edge; HERO_V1 beyond.",
+            "SHOT 2 (2.0-6.3s) — MEDIUM TWO-SHOT from the side of the pit: TRAINER_G5 (left, standing on the grass) bounces on his short "
+            "legs and shouts to his phone, turned so his face is visible; HERO_V1 (right) hangs behind him, one mitten hand "
+            "slowly slipping. Visible: TRAINER_G5, HERO_V1.",
+            "SHOT 3 (6.3-10.0s) — LOW MEDIUM at sand level from the same side: HERO_V1 lets go and drops softly, landing seated in "
+            "the sand with a small puff of dust, unhurt, helmet over his forehead but eyes visible; he looks up calmly; TRAINER_G5's "
+            "legs and phone at the left edge. Visible: HERO_V1, TRAINER_G5 (edge).",
+        ],
+        lines=[("2.3-5.9", "TRAINER_G5", "loud, hyped", "Day one of turning a civilian into a soldier!"),
+               ("7.9-9.3", "HERO_V1", "calm, deadpan", "I meant to do that.")],
+        final=("Low medium: HERO_V1 sitting upright in the sand on the right of the screen, helmet low on his forehead, calm and "
+               "unhurt; TRAINER_G5's phone still filming at the left edge." + END_HOLD),
+        next_open=("three days later, a clear afternoon at an outdoor archery range: a wide view from behind the shooting line, HERO_V1 "
+                   "in his helmet seen from behind at the line, his crossbow pointing at the first straw target of a row of four; "
+                   "TRAINER_G5 filming at screen-left."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, over-the-shoulder close-up in a foggy morning park #B9C3CC. "
+               "Left foreground: TRAINER_G5, a pure-white #FFFFFF soft-3D figure with ONE white sweatband around the head, seen from "
+               "behind, holding up a dark phone in his right mitten hand, filming. Right, beyond the phone: " + HERO_SHORT_HELMET +
+               ", hanging from a steel pull-up bar #4B5055 over pale sand #D8C7A0, facing the camera. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 13
+        beat="Стрелбището: арбалетът е пристигнал; улучва сламената бала три мишени вляво. „That's someone else's target!“ — „Element of surprise.“",
+        cast=["HERO_V1", "TRAINER_G5"],
+        loc=ARCHERY_RANGE,
+        state=("Three days later. The background check is finished and the crossbow has arrived; HERO_V1 tries it at a proper sport "
+               "range while the influencer films day four. State carried in: TRAINER_G5 filmed him falling off the pull-up bar into "
+               "the sand."),
+        props=(HELMET_STILL_ON + " HERO_V1 holds a black sport target crossbow #2B2B2B in both mitten hands, pointed only down the empty "
+               "lawn at the straw bales. TRAINER_G5 stands behind the shooting line with his phone #1E1E24 in his right mitten hand, "
+               "filming. Nobody stands on the lawn or near the targets."),
+        light=("clear natural afternoon sun from high screen-right, soft shadows on the lawn, bright exposure, medium contrast, neutral "
+               "white balance."),
+        staging=("Wide shot from behind the shooting line at standing height: HERO_V1 stands at the white chalk line with his back to "
+                 "the camera, crossbow level, facing the last bale on the right of the row, straight ahead of him; TRAINER_G5 stands two steps behind the line "
+                 "in profile, phone up. The four bales are in a row at the far end of the lawn. ON SCREEN and CAMERA AXIS LOCK: "
+                 "TRAINER_G5 always on the left of the screen, HERO_V1 always on the right of him; the four targets stand in a row in the background between them, HERO_V1's own target being the last one on the right, partly hidden behind him. The camera always stays behind the shooting line; no reverse angle."),
+        shots=[
+            "SHOT 1 (0.0-3.0s) — WIDE from behind, static: HERO_V1 steadies himself and releases; a small bolt flies away "
+            "down the lawn. Visible: HERO_V1 from behind, TRAINER_G5 in profile, the four targets.",
+            "SHOT 2 (3.0-4.8s) — TELEPHOTO MEDIUM on the row of four straw bales: the last bale on the right stays untouched; the bolt sticks with a thump exactly in the center of the first bale on the left, three targets away. Visible: only the targets.",
+            "SHOT 3 (4.8-10.0s) — MEDIUM TWO-SHOT from the same side behind the line: both have turned around to face the camera, the targets far behind them; TRAINER_G5 (left) lowers his phone a little, amazed; HERO_V1 (right) holds the crossbow pointing down at the grass and nods with complete confidence. Visible: "
+            "TRAINER_G5, HERO_V1.",
+        ],
+        lines=[("5.0-7.0", "TRAINER_G5", "loud, amazed", "Bro! That's someone else's target!"),
+               ("7.8-9.2", "HERO_V1", "calm, professional, deadpan", "Element of surprise.")],
+        final=("Medium two-shot: TRAINER_G5 on the left of the screen with the phone at chest height; HERO_V1 on the right, helmet on, "
+               "the crossbow lowered toward the grass, nodding." + END_HOLD),
+        next_open=("that evening on the wooden bench at the range: an extreme close-up of TRAINER_G5's phone playing a video of HERO_V1 "
+                   "dropping into the sand, a big white view counter reading 1M, two white faces soft-focus behind it."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, wide shot from behind the white chalk line of an outdoor "
+               "archery range on a sunny afternoon: green lawn #7FA35A, a far row of four round straw targets #D9B25F with red and cream "
+               "rings, an earth bank behind, nobody near them. Left: TRAINER_G5, a pure-white #FFFFFF soft-3D figure with ONE white "
+               "sweatband, in profile, filming with a phone. Right of him at the line, seen from behind: " + HERO_SHORT_HELMET +
+               ", holding a black sport crossbow in front of his chest, pointing straight ahead down the empty lawn, away from everyone. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 14
+        beat="Мемът: 2 милиона гледания. „Two million views, bro! You're content!“ — „I'm a soldier.“",
+        cast=["HERO_V1", "TRAINER_G5"],
+        loc=dict(ARCHERY_RANGE, desc=ARCHERY_RANGE["desc"].replace("on a clear afternoon", "at golden hour in the evening")),
+        state=("The same evening on the bench behind the shooting line. The video of HERO_V1 has gone viral. State carried in: "
+               "TRAINER_G5 filmed him falling off the bar and hitting the wrong target; HERO_V1 believes his training is going well."),
+        props=(HELMET_STILL_ON + " HERO_V1 sits on the bench with both mitten hands on his knees; the crossbow is not in this scene. TRAINER_G5 sits next to him, holding his large phone #1E1E24 upright between them with his left mitten hand. The phone plays a silent loop of HERO_V1 in his helmet dropping into the sand; a large white counter on it "
+               "reads 1M and changes to 2M; no other text or interface words."),
+        light=("warm low golden-hour sun #FFC27A from screen-right, long soft shadows, medium exposure, medium contrast, warm white "
+               "balance, cool glow of the phone on both faces."),
+        staging=("Frontal medium two-shot: both sit side by side on the wooden bench facing the camera, only green lawn behind them; the large phone stands upright at screen-center between them, its screen toward the camera, held at its edge by TRAINER_G5's left mitten hand, the counter reading 1M. ON "
+                 "SCREEN and CAMERA AXIS LOCK: TRAINER_G5 always on the left of the screen, HERO_V1 always on the right; nobody changes "
+                 "seats."),
+        shots=[
+            "SHOT 1 (0.0-2.5s) — PUSH-IN from the two-shot to a CLOSE-UP on the phone screen: on it a tiny HERO_V1 drops into the sand again and again in the loop; the "
+            "counter flips from 1M to 2M. Visible: the phone, TRAINER_G5's mitten hand, both characters at the sides.",
+            "SHOT 2 (2.5-6.8s) — MEDIUM TWO-SHOT from the front: TRAINER_G5 (left) bounces on the bench with joy and shows the phone to "
+            "HERO_V1 (right), who looks at it without moving. Visible: TRAINER_G5, HERO_V1.",
+            "SHOT 3 (6.8-10.0s) — SLOW PUSH-IN CLOSE-UP on HERO_V1 from the front: he turns his giant head from the phone to the "
+            "horizon, proud and completely serious, and the helmet slides down a little over one eye. Visible: HERO_V1.",
+        ],
+        lines=[("2.8-6.3", "TRAINER_G5", "ecstatic, fast", "Two million views, bro! You're content!"),
+               ("7.6-8.9", "HERO_V1", "quiet, proud, deadpan", "I'm a soldier.")],
+        final=("Close-up: HERO_V1 on the right half of the screen looking at the horizon in golden light, helmet crooked, "
+               "serious." + END_HOLD),
+        next_open=("night in the police station: a view over DETECTIVE_G7's shoulder and white fedora at a desk monitor that shows the same "
+                   "paused video of HERO_V1 in his helmet; a cork board on the wall at screen-right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, frontal medium two-shot with a large dark phone #1E1E24 standing upright in the center, held at its edge by the simple mitten hand of the left character, its screen showing a small white figure in a green helmet dropping into sand and a "
+               "large white counter reading 1M. On both sides of it, side by side on a wooden bench at golden hour #FFC27A: left "
+               "TRAINER_G5, a pure-white #FFFFFF soft-3D figure with ONE white sweatband; right " + HERO_SHORT_HELMET + ". Green "
+               "lawn behind. No other text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 15
+        beat="Участъкът: детективът гледа видеото и закача снимката на героя на дъската. „The helmet guy.“ — „Him again.“",
+        cast=["HERO_V1", "DETECTIVE_G7"],
+        presence=("in the starting still — DETECTIVE_G7 is the only person physically in the room. HERO_V1 appears ONLY as a picture: in "
+                  "the paused video on the monitor and in two printed photos; he never enters the room and never speaks. Nobody else "
+                  "enters or leaves. No unannounced extra and no second main hero."),
+        loc=STATION,
+        state=("Later the same night at the police station. The detective meets HERO_V1's face for the second time. State carried in: he "
+               "saw HERO_V1 outside the weapons shop and took notes; now HERO_V1's training video has two million views."),
+        props=("The monitor shows a paused video frame of HERO_V1 in his olive-green helmet #556B2F sitting in the sand, no text or "
+               "interface words. One photo of HERO_V1 waving in front of the brick shop in his helmet is already pinned on the cork "
+               "board. A second glossy photo, HERO_V1 in his helmet at the archery range, lies on the desk among the papers under DETECTIVE_G7's right mitten hand; a red pin #D32F2F lies beside it."),
+        light=("one warm desk lamp #FFCF8F from the right of the desk, cool blue-gray glow of the monitor on the detective, dark corners, low "
+               "exposure, high contrast, cool-neutral white balance."),
+        staging=("Over-the-shoulder medium shot from behind DETECTIVE_G7, who sits at the desk with his back to the camera, white fedora on, at screen-center; the monitor with the paused video in front of him at screen-left, the cork board with one "
+                 "pinned photo on the wall at screen-right. ON SCREEN and CAMERA AXIS LOCK: the monitor always at the left of "
+                 "the screen, the cork board always at the right of the screen."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — OVER-THE-SHOULDER MEDIUM, static: DETECTIVE_G7 sits completely still in front of the paused video, then "
+            "leans slowly toward the monitor. Visible: DETECTIVE_G7 from behind, HERO_V1 on the monitor.",
+            "SHOT 2 (3.5-6.0s) — CLOSE-UP on DETECTIVE_G7's face from beside the monitor, lit by its glow: no expression, eyes narrow a "
+            "little. Visible: DETECTIVE_G7.",
+            "SHOT 3 (6.0-10.0s) — MEDIUM at the cork board from the side: DETECTIVE_G7, now standing in front of it in profile, holds the second photo in his right mitten hand and presses it onto the cork next to the first one, and pins it with the red pin, then keeps "
+            "his hand on it. Visible: DETECTIVE_G7, HERO_V1 in the two photos.",
+        ],
+        lines=[("3.9-5.1", "DETECTIVE_G7", "low, flat, tired", "The helmet guy."),
+               ("7.9-8.9", "DETECTIVE_G7", "dry, heavy", "Him again.")],
+        final=("Medium: DETECTIVE_G7 in profile at the cork board, right mitten hand on the freshly pinned photo; two photos of HERO_V1 "
+               "in his helmet side by side." + END_HOLD),
+        next_open=("a high-angle view straight down into a white bathtub filled to the edge with orange-labeled bean cans in a small "
+                   "tiled bathroom, HERO_V1's two mitten hands placing one last can on top."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, over-the-shoulder shot in a dark police office at night, "
+               "blue-gray walls #56626E, warm desk lamp #FFCF8F. Center, from behind, seated at a wooden desk: DETECTIVE_G7, a "
+               "pure-white #FFFFFF soft-3D figure with ONE white fedora. On the monitor in front of him at the left, only as a paused "
+               "picture: " + HERO_SHORT_HELMET + ", sitting in sand. Right: a cork board #B98A56 with one pinned photo of the same hero waving in the same green helmet in front of a brick shop. No text or watermarks. " + FRAME_END),
+    ),
+]
+
 # ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
 OUTLINE = [
     "Разпит, нощ. Детективът нарежда снимки: боб, арбалет, дрон, картата на водопровода. „I was preparing.“ — „For what?“ — „The news.“",
@@ -633,7 +841,7 @@ OUTLINE = [
     "Улицата: героят излиза с каската на главата; патрулна кола минава бавно, детективът си записва. Героят му маха.",
     "5 сутринта, парк в мъгла: не може да се набере нито веднъж на лоста.",
     "Фитнес инфлуенсърът го снима: „Day one of turning a civilian into a soldier!“ Героят пада в пясъка.",
-    "Стрелбището: арбалетът е пристигнал; улучва сламената бала три мишени вдясно.",
+    "Стрелбището: арбалетът е пристигнал; улучва сламената бала три мишени вляво.",
     "Мемът: 2 милиона гледания. „You're content!“ — „I'm a soldier.“",
     "Участъкът: детективът гледа видеото и закача снимката на героя на дъската: „Him again.“",
     "Банята става бункер: боб във ваната, фолио на прозореца. „Bunker. Version one.“",
@@ -641,7 +849,7 @@ OUTLINE = [
     "Реклама: бункер с басейн за $8 милиона. „They get a pool. I get a bathtub with beans.“",
     "Курс за оцеляване за $499 с NFT на бункер; плаща с последните си пари.",
     "Урок 1: „Lesson one: buy my second course.“ Бавно затваря лаптопа.",
-    "Балконът: пуска дрон да „разузнае врага“; вятърът го отнася.",
+    "Балконът: разгърната карта на водопровода на парапета; пуска дрон да „разузнае врага“; вятърът го отнася.",
     "Дронът кръжи над пречиствателната станция. „Come back. Come back!“",
     "Магазинът за градината: туби бензин „за генератора“ и тор „за градинката на победата“.",
     "Участъкът, нощ: снимката му светва в червено до иконите на покупките; детективът си слага федората.",
@@ -682,6 +890,7 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
+PROGRESS[2] = (3, "11–15", "генерирани във Flow (23.12.2026), чакат сваляне и проверка", "Нов персонаж: TRAINER_G5 (Fenrir). 5 × 10 кредита. Кадри 12–15 са поправени с редакция в Nano Banana 3 (0 кредита).")
 PROGRESS[1] = (2, "6–10", "готово (23.12.2026): `clips/clip6–10.mp4`, сглобени с ден 1 в `WW3-progress-day2.mp4` (0:00–1:40)",
                "Нови персонажи: CASHIER_G3 (Callirrhoe), SELLER_G4 (Algieba). Flow спря безплатните снимки („usage limit“), затова "
                "началните кадри за 9 и 10 са от Gemini (Nano Banana 3), пренесени с „Copy image“. 5 × 10 кредита. 10 от 10 реплики "
@@ -715,8 +924,8 @@ RULES = [
     "Всеки клип започва с нов кадър под нов ъгъл; последният кадър никога не е начален за следващия клип.",
     "Героят може да слага каската и противогаза и да носи гривната на глезена (разрешено от потребителя на 22.12.2026, изключение от master prompt-а). Слага ги само в клиповете, в които промптът го казва; иначе е без нищо.",
     "Flow: проектът „WW3 Could Start Any Minute“ (акаунтът, с който потребителят влиза сам). Героите са запазени там като персонажи (Create character) с образ и глас от Flow: HERO_V1 = Achird, DETECTIVE_G7 = Algenib, ANCHOR_G1 = Charon, BOSS_G2 = Puck (22.12.2026). За следващите: CASHIER_G3 = Callirrhoe, SELLER_G4 = Algieba, TRAINER_G5 = Fenrir, GRANDPA_G6 = Enceladus, BUNKERBRO_G8 = Umbriel, PRODUCER_G9 = Zephyr, OFFICER_G10 = Kore.",
-    "Видео във Flow: Omni 1.2 Flash, 360p, 10 сек, x1 = 10 кредита. Началните кадри: Nano Banana 3, x2, 0 кредита, с персонажите като съставки. Ако гласовете пак се разминават, след всеки ден се уеднаквяват с `voice-fix/` (Seed-VC).",
-    "След всеки ден: клиповете в `WW3-Any-Minute/clips/`, обновена таблица на напредъка и нов Word файл.",
+    "Видео във Flow: Omni 1.2 Flash, 360p, 10 сек, x1 = 10 кредита. Началните кадри: Nano Banana 3, x1, 0 кредита, с персонажите като съставки. Ако гласовете пак се разминават, след всеки ден се уеднаквяват с `voice-fix/` (Seed-VC).",
+    "След всеки ден: новите клипове се добавят към пълния клип `WW3-FULL.mp4`, обновена таблица на напредъка и нов Word файл.",
 ]
 
 
@@ -734,6 +943,7 @@ def video_prompt(i, c):
         f"Story so far: {c['state']}",
         CHAR_LOCK,
         *[CHARS[k] for k in c["cast"]],
+        "PRESENCE: " + c["presence"] if "presence" in c else
         f"PRESENCE: in the starting still — {', '.join(c['cast'])}"
         + (" (ANCHOR_G1 only inside the TV screen)" if "ANCHOR_G1" in c["cast"] and n == 2 else "")
         + ". Nobody else enters or leaves. No other character is visible; no unannounced extra and no second main hero.",
