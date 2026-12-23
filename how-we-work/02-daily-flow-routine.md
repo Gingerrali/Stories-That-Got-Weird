@@ -7,10 +7,24 @@
 2. Героят и всеки гост се правят като **персонаж** (Add media → Create character):
    - образ: снимката на героя или картинка от Nano Banana 3 със снимката като образец;
    - име: ID-то от документа (HERO_V1, DETECTIVE_G7…);
-   - **Body**: лист с четири изгледа (отпред, полупрофил, профил, гръб) на гладък герой, без опашка и гънки; прави се в полето Create body с Nano Banana 3 (0 кредита);
+   - **Body (тяло), задължително за всеки герой**, виж по-долу;
    - **глас от Flow**;
    - кратко описание на характера.
 3. Гласовете в WW3: HERO_V1 = Achird, DETECTIVE_G7 = Algenib, ANCHOR_G1 = Charon, BOSS_G2 = Puck, CASHIER_G3 = Callirrhoe, SELLER_G4 = Algieba. Предвидени: TRAINER_G5 = Fenrir, GRANDPA_G6 = Enceladus, BUNKERBRO_G8 = Umbriel, PRODUCER_G9 = Zephyr, OFFICER_G10 = Kore. В Jason героят също е Achird.
+
+## Всеки герой се прави с тяло (задължително от 23.12.2026)
+Само със снимка отпред Flow си измисля гърба: така инфлуенсърът в WW3 получи опашка. Затова всеки нов герой, главен или гост, се прави с **двете** неща, преди да влезе в клип:
+
+1. **Portrait:** образът отпред.
+2. **Body:** отвори персонажа → **Create body** → Nano Banana 3 (0 кредита), с Portrait-а като образец. Един лист с четири изгледа: отпред, полупрофил, профил и гръб.
+
+Образец за текста (сменя се само белегът):
+
+> Character turnaround sheet of exactly the same character as the reference portrait. One row of four full-body standing views at the same height and scale, left to right: front, three-quarter, side profile, back. Same huge round head, same smooth matte #FFFFFF body and same proportions in every view, with only this one white marker: [MARKER, or "no marker"]. Relaxed neutral pose, arms at the sides, plain light-grey background, soft even light. The back is completely smooth: no tail, no bump, no seam, no folds, no extra limb, no face on the back of the head. No clothes other than the marker, no props, no text, no labels, no watermark.
+
+3. **Проверка на листа:** четири изгледа, еднаква глава и тяло, белегът е на място, гърбът е гладък. Ако нещо не е наред, листът се прави пак (0 кредита).
+4. Във всеки видео промпт има **BACK VIEW RULE** (текстът е `BACK_RULE` в `videos/WW3-Any-Minute/make_prompts.py`). В ново видео важи от клип 1.
+5. Ако герой няма Body, клип с него не се пуска.
 
 ## Всеки ден
 1. **Потребителят влиза сам** във Flow в браузъра на приложението.
