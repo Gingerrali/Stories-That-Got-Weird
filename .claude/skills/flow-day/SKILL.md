@@ -1,0 +1,16 @@
+---
+name: flow-day
+description: Run one production day in Google Flow for a Stories That Got Weird video — user logs in, write the day's 5 prompts, characters with voices, starting frames, 5 clips at 10 credits each, user saves them, check and assemble. Use when the user says to continue a video, that credits are available, or "продължи".
+---
+
+# Един ден във Flow
+
+Пълното описание е в `how-we-work/02-daily-flow-routine.md`, а капаните в `05-lessons-learned.md`. Накратко:
+
+1. **Вход:** помоли потребителя да влезе сам във Flow в браузъра на приложението. Никога не продължавай с акаунт, който браузърът помни. Провери, че акаунтът и проектът са на това видео, и колко кредита има.
+2. **Промптове:** допиши 5-те клипа за деня в `make_prompts.py` (одобрените не се пипат), съобрази ги с истинските клипове от вчера, пусни `check-prompts`.
+3. **Персонажи:** всеки нов герой → Add media → Create character (образ с Nano Banana 3 и снимката на героя като съставка, име = ID, глас от Flow, описание).
+4. **Начални кадри:** Image, Nano Banana 3, **x1**, 0 кредита, с персонажите като съставки. При „usage limit“ ги прави в Gemini (Create images, 16:9, снимката на героя като образец). Потребителят ги прехвърля с десен бутон → Copy image.
+5. **Клипове:** Video → **Ingredients**, Omni 1.2 Flash, 16:9, **360p, 10s, x1**. Преди всяко пускане трябва да пише **„10 credits“**. Съставки: кадър + персонажите (общо до 4). Въведи целия промпт.
+6. Помоли потребителя да **запише клиповете в Downloads** (десен бутон → Download). Премести ги в `videos/<име>/clips/clipN.mp4`.
+7. Пусни `assemble-progress`. Обнови таблицата на напредъка и `journal/notes.md`, прати видеото и документа. Попитай дали гласовете звучат еднакво.

@@ -7,6 +7,7 @@
 Отговаряй на **български**. Промптовете и репликите във видеата са на **английски**.
 
 ## Прочети първо
+0. [`START-HERE.md`](START-HERE.md): за нов човек и нов компютър; уменията са в `.claude/skills/`
 1. [`how-we-work/01-rules.md`](how-we-work/01-rules.md): правилата на потребителя (куки, сарказъм, без хепиенд, кратки заглавия, вход в акаунта, отделен акаунт за всяко видео)
 2. [`how-we-work/02-daily-flow-routine.md`](how-we-work/02-daily-flow-routine.md): един ден във Flow
 3. [`how-we-work/03-how-claude-thinks.md`](how-we-work/03-how-claude-thinks.md): как се пише и проверява

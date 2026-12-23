@@ -1,0 +1,15 @@
+---
+name: check-prompts
+description: Check a Stories That Got Weird prompt document against the master prompt — counts, new angle per clip, all mandatory blocks, full voice profiles, verbatim dialogue, consistent characters and ON SCREEN seats. Use after writing or changing any prompts and before generating.
+---
+
+# Проверката
+
+За всеки видео промпт в `.md` на документа провери с кратък Python скрипт (образец: проверката в историята на `videos/WW3-Any-Minute/`):
+
+1. Броят на видео промптовете и промптовете за начален кадър съвпада, номерата са подред.
+2. Задължителните части са налице: `Use the user-supplied starting frame`, `ALWAYS ASK FOR PERMISSION`, `STORY POSITION`, `MANDATORY CHARACTER / REFERENCE LOCK`, `PRESENCE`, `VOICE LOCK`, `SETTING / PROPS`, `MANDATORY COLOR / LIGHTING LOCK`, `SPATIAL STAGING`, `ON SCREEN`, `NO-MORPHING RULES`, `TIMED SHOTS`, `EXACT SPOKEN DIALOGUE`, `FINAL FRAME`, `NEXT CLIP (Clip`, `Use Omni 1.2 Flash`. В промпта за кадър трябва да има `make the main character absolutely identical`.
+3. Всеки говорещ има **пълен** профил на гласа във VOICE LOCK.
+4. Репликите са 8–18 думи на клип.
+5. Всеки клип започва от нов ъгъл. Местата се казват спрямо предмета, ляво и дясно само с ON SCREEN. При двама на маса или тезгях има CAMERA AXIS LOCK.
+6. Кажи честно какво не е проверено (Claude не вижда клипа, преди да е генериран).

@@ -1,0 +1,20 @@
+---
+name: new-video
+description: Start a new Stories That Got Weird video — idea or the user's own concept, hooks summary, approval, clip-by-clip outline, approval, then the production document. Use when the user brings a new idea, sends the master prompt, or asks for a new video.
+---
+
+# Ново видео
+
+1. Прочети `how-we-work/01-rules.md`, `03-how-claude-thinks.md`, `ideas/ideas.md` и master prompt-а (`master-prompts/White man prompt.txt`).
+2. Ако потребителят няма идея: предложи нови (по master prompt-а: 10), без повторения от `ideas/ideas.md`. Напомни за идеята, която чака ред.
+3. **Концепция за одобрение** (на български, заглавията на английски):
+   - 2–3 кратки, напрегнати заглавия (до около 40 знака, без „BREAKING“);
+   - историята накратко с края (без хепиенд);
+   - героите: ID, един бял белег, глас от Flow;
+   - **таблица с куките и секундата на всяка**;
+   - 1–2 емоционални момента;
+   - разбивка по дни (по 5 клипа).
+   Спри и чакай „одобрявам“.
+4. **План на всички клипове** (по изречение на клип) в `videos/<име>/<Име>-Outline.md`. Спри и чакай одобрение.
+5. Направи `videos/<име>/make_prompts.py` по образеца на `videos/WW3-Any-Minute/make_prompts.py`. Той пише `.md` и `.html`, а `textutil -convert docx` прави Word файла. Съдържа: правилата, таблица на напредъка, героите и гласовете, плана, промптовете за първия ден.
+6. Пусни умението `check-prompts`. Запиши в `journal/notes.md` и `ideas/ideas.md`.
