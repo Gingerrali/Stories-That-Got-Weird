@@ -7,6 +7,7 @@
 2. Героят и всеки гост се правят като **персонаж** (Add media → Create character):
    - образ: снимката на героя или картинка от Nano Banana 3 със снимката като образец;
    - име: ID-то от документа (HERO_V1, DETECTIVE_G7…);
+   - **Body**: лист с четири изгледа (отпред, полупрофил, профил, гръб) на гладък герой, без опашка и гънки; прави се в полето Create body с Nano Banana 3 (0 кредита);
    - **глас от Flow**;
    - кратко описание на характера.
 3. Гласовете в WW3: HERO_V1 = Achird, DETECTIVE_G7 = Algenib, ANCHOR_G1 = Charon, BOSS_G2 = Puck, CASHIER_G3 = Callirrhoe, SELLER_G4 = Algieba. Предвидени: TRAINER_G5 = Fenrir, GRANDPA_G6 = Enceladus, BUNKERBRO_G8 = Umbriel, PRODUCER_G9 = Zephyr, OFFICER_G10 = Kore. В Jason героят също е Achird.

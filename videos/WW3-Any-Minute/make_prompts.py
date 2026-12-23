@@ -890,13 +890,13 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
-PROGRESS[2] = (3, "11–15", "генерирани във Flow (23.12.2026), чакат сваляне и проверка", "Нов персонаж: TRAINER_G5 (Fenrir). 5 × 10 кредита. Кадри 12–15 са поправени с редакция в Nano Banana 3 (0 кредита).")
-PROGRESS[1] = (2, "6–10", "готово (23.12.2026): `clips/clip6–10.mp4`, сглобени с ден 1 в `WW3-progress-day2.mp4` (0:00–1:40)",
+PROGRESS[2] = (3, "11–15", "готово (23.12.2026): в `WW3-FULL.mp4`, 1:40–2:30", "Нов персонаж: TRAINER_G5 (Fenrir). 5 × 10 кредита. Кадри 12–15 са поправени с редакция в Nano Banana 3 (0 кредита).")
+PROGRESS[1] = (2, "6–10", "готово (23.12.2026): в `WW3-FULL.mp4`, 0:50–1:40",
                "Нови персонажи: CASHIER_G3 (Callirrhoe), SELLER_G4 (Algieba). Flow спря безплатните снимки („usage limit“), затова "
                "началните кадри за 9 и 10 са от Gemini (Nano Banana 3), пренесени с „Copy image“. 5 × 10 кредита. 10 от 10 реплики "
                "дословни (Whisper). Клип 9: продавачът вади арбалета от кутията и го подава, вместо да го прибере (не е насочен към "
                "никого). Ден 3 продължава от клип 11.")
-PROGRESS[0] = (1, "1–5", "готово (22.12.2026): `clips/clip1–5.mp4`, сглобени в `WW3-progress-day1.mp4` (0:00–0:50)",
+PROGRESS[0] = (1, "1–5", "готово (22.12.2026): в `WW3-FULL.mp4`, 0:00–0:50",
                "Ingredients: началният кадър + персонажите с гласовете им; 5 × 10 кредита. 13 от 13 реплики дословни (Whisper). "
                "Гласът на героя звучи еднакво и в петте клипа (потребителят ги изслуша): гласовете на персонажите във Flow работят. "
                "Клип 2: на телевизора се чете „NEWS“. Клип 5: вратовръзката на шефа е скрита от ръцете му в първите секунди. "
@@ -929,6 +929,13 @@ RULES = [
 ]
 
 
+# From clip 16 on (23.12.2026): the trainer grew a small tail for a moment in clip 12. Clips 1-15 keep their approved text.
+BACK_RULE = (" BACK VIEW RULE: seen from behind, every character has a completely smooth plain white back of the head and one smooth "
+             "simplified back flowing straight into the two short legs: no tail, no bump, no extra limb, no seam, no face on the back "
+             "of the head; only the character's one approved marker or story prop may be visible from behind. Follow the turnaround "
+             "sheet saved with each character.")
+
+
 def video_prompt(i, c):
     n = i + 1
     start, end = i * 10, n * 10
@@ -952,7 +959,7 @@ def video_prompt(i, c):
         "SETTING / PROPS / CURRENT STATES: " + c["loc"]["desc"] + " Props and states now: " + c["props"],
         COLOR_LOCK.format(palette=c["loc"]["palette"], light=c["light"]),
         "SPATIAL STAGING / NO-MORPHING BLOCK AT 0.0s: " + c["staging"],
-        NO_MORPH,
+        NO_MORPH + (BACK_RULE if n >= 16 else ""),
         "TIMED SHOTS (exactly 10.0 seconds in total): " + " ".join(c["shots"]),
         DIALOGUE_HEAD + " " + " ".join(f'{t}s | {w} (voice {w}) | {tone} | "{line}"' for t, w, tone, line in c["lines"]),
         "FINAL FRAME OF THIS CLIP: " + c["final"],
