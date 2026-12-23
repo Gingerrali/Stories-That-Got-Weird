@@ -5,8 +5,8 @@ description: Start a new Stories That Got Weird video — idea or the user's own
 
 # Ново видео
 
-1. Прочети `how-we-work/01-rules.md`, `03-how-claude-thinks.md`, `ideas/ideas.md` и master prompt-а (`master-prompts/White man prompt.txt`).
-2. Ако потребителят няма идея: предложи нови (по master prompt-а: 10), без повторения от `ideas/ideas.md`. Напомни за идеята, която чака ред.
+1. Прочети `how-we-work/01-rules.md`, `03-how-claude-thinks.md`, `05-lessons-learned.md`, `ideas/ideas.md` и master prompt-а (`master-prompts/White man prompt.txt`).
+2. Попитай дали потребителят има своя идея и дали праща master prompt за този проект (иначе важи този в репото). Ако няма идея: предложи нови (по master prompt-а: 10), без повторения от `ideas/ideas.md`. Напомни за идеята, която чака ред.
 3. **Концепция за одобрение** (на български, заглавията на английски):
    - 2–3 кратки, напрегнати заглавия (до около 40 знака, без „BREAKING“);
    - историята накратко с края (без хепиенд);
