@@ -27,7 +27,7 @@ Master prompt-ът (`master-prompts/White man prompt.docx`) е над всичк
 
 ## Един проект = една папка (23.12.2026)
 - Всяко видео е отделен проект в `videos/<име>/`. Там е всичко за него: идеята и планът, промптовете, героите и гласовете, кадрите, видеото до момента, готовото видео и `NOTES.md` (докъде сме, решенията, дневникът).
-- Когато потребителят каже кратко име, работи **само** в тази папка и не отваряй другите видеа: „WW3“ → `videos/WW3-Any-Minute/`, „Jason“ → `videos/Jason-Weekend/`, „Restaurant“ → `videos/Restaurant-Bill/`, „Route 17“ → `videos/Route-17/`, „Taxi“ → `videos/Taxi-4-Stars/`, „Teddy“ → `videos/Teddy-Bear/`, „Wallet“ → `videos/Wallet/`, „Recline“ → `videos/Recline-War/`, „Mom“ → `videos/Mom-Dinner/`, „Meteorite“ → `videos/Meteorite-Landlord/`.
+- Когато потребителят каже кратко име, работи **само** в тази папка и не отваряй другите видеа: „WW3“ → `videos/WW3-Any-Minute/`, „Jason“ → `videos/Jason-Weekend/`, „Restaurant“ → `videos/Restaurant-Bill/`, „Route 17“ → `videos/Route-17/`, „Taxi“ → `videos/Taxi-4-Stars/`, „Teddy“ → `videos/Teddy-Bear/`, „Wallet“ → `videos/Wallet/`, „Recline“ → `videos/Recline-War/`, „Mom“ → `videos/Mom-Dinner/`, „Meteorite“ → `videos/Meteorite-Landlord/`, „Fox“ → `videos/Fox-Every-Day/`.
 - Общото за всички видеа стои отвън и важи за всеки проект: `how-we-work/` (правилата), `master-prompts/` (master prompt-ът и снимката на героя), `tools/`, `ideas/`, `.claude/skills/`. Ако се промени правило, инструмент или настройка, обнови общите файлове веднага, в същата задача.
 - Решение само за едно видео се пише в неговия `NOTES.md`, не в общите файлове.
 - Единият проект не се смесва с друг: нито акаунтът във Flow, нито проектът във Flow, нито файловете.

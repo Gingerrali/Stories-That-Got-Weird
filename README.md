@@ -32,5 +32,6 @@
 | [He Reclined His Seat on the Plane](videos/Recline-War/) | 56 | Промптове |
 | [He Told His Mom He Has a Girlfriend](videos/Mom-Dinner/) | 56 | Промптове |
 | [A Meteorite Crashed Through His Roof](videos/Meteorite-Landlord/) | 62 | Промптове |
+| [Only the Fox Came](videos/Fox-Every-Day/) | 55 | Концепцията е одобрена, следва планът на клиповете |
 
-Обновено на 23.12.2026.
+Обновено на 24.12.2026.
