@@ -32,6 +32,6 @@
 | [He Reclined His Seat on the Plane](videos/Recline-War/) | 56 | Промптове |
 | [He Told His Mom He Has a Girlfriend](videos/Mom-Dinner/) | 56 | Промптове |
 | [A Meteorite Crashed Through His Roof](videos/Meteorite-Landlord/) | 62 | Промптове |
-| [Only the Fox Came](videos/Fox-Every-Day/) | 55 | Концепцията е одобрена, следва планът на клиповете |
+| [Grandpa's Last Guest](videos/Fox-Every-Day/) | 55 | Ден 1 във Flow: клип 1 е приет, останалите четири се поправят |
 
 Обновено на 24.12.2026.
