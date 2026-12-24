@@ -5,7 +5,7 @@ description: Start a new Stories That Got Weird video — idea or the user's own
 
 # Ново видео
 
-1. Прочети `how-we-work/01-rules.md`, `03-how-claude-thinks.md`, `05-lessons-learned.md`, `ideas/ideas.md` и master prompt-а (`master-prompts/White man prompt.txt`).
+1. Прочети `how-we-work/01-rules.md`, `03-how-claude-thinks.md`, `05-lessons-learned.md`, `07-channel-lessons.md` (какво показаха зрителите), `ideas/ideas.md` и master prompt-а (`master-prompts/White man prompt.txt`).
 2. Попитай дали потребителят има своя идея и дали праща master prompt за този проект (иначе важи този в репото). Ако няма идея: предложи нови (по master prompt-а: 10), без повторения от `ideas/ideas.md`. Напомни за идеята, която чака ред.
 3. **Концепция за одобрение** (на български, заглавията на английски):
    - 3 кратки, напрегнати заглавия **до 30 знака** (най-добре 15–25), с броя знаци на всяко, по правилата в `how-we-work/01-rules.md`;
@@ -13,6 +13,7 @@ description: Start a new Stories That Got Weird video — idea or the user's own
    - героите: ID, един бял белег, глас от Flow. Всеки се прави във Flow с Portrait **и Body** (лист от всички страни), преди първия си клип;
    - **таблица с куките и секундата на всяка**;
    - 1–2 емоционални момента;
+   - кои уроци от `07-channel-lessons.md` са приложени и къде (ако вече има уроци);
    - разбивка по дни (по 5 клипа).
    Спри и чакай „одобрявам“.
 4. **План на всички клипове** (по изречение на клип) в `videos/<име>/<Име>-Outline.md`. Спри и чакай одобрение.

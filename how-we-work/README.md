@@ -10,5 +10,6 @@
 | [`04-tools-and-programs.md`](04-tools-and-programs.md) | Програмите и сайтовете, които се ползват, и колко струват |
 | [`05-lessons-learned.md`](05-lessons-learned.md) | Какво се обърка и как се оправя |
 | [`06-fix-scenes.md`](06-fix-scenes.md) | Как се маха дребна грешка от готов клип без Flow и без кредити |
+| [`07-channel-lessons.md`](07-channel-lessons.md) | Какво показаха истинските зрители в YouTube и какво правим заради това |
 | [`claude-memory/`](claude-memory/) | Паметта на Claude за проекта: бележки, които той сам чете във всеки нов чат |
 | [`CLAUDE-Video-Scripts.md`](CLAUDE-Video-Scripts.md) | Инструкциите от първото репо (`Video-Scripts`): командите „обнови чат“ и „актуализирай и качи“ и проверката на промптовете |
