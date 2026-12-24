@@ -25,6 +25,7 @@
 | **GitHub Desktop** или `git` | За да имаш репото на компютъра | desktop.github.com → Sign in → Clone `Gingerrali/Stories-That-Got-Weird` |
 | **Google акаунт за Flow** | Видеото се генерира във Google Flow (flow.google.com) | Безплатният акаунт дава 50 кредита на ден, т.е. 5 клипа. **Всяко видео в свой акаунт** |
 | **Python 3** | За скриптовете, които пишат документите, сглобяват видеото и проверяват репликите | Mac: вече е там. Windows: python.org |
+| **ffmpeg и Whisper** | Задължителни: през тях минава всеки клип във всеки проект | Claude ги инсталира сам, веднъж на компютър ([как](how-we-work/04-tools-and-programs.md)) |
 
 ## 2. Отвори репото в Claude
 1. Клонирай репото. Mac: `~/Projects/Stories-That-Got-Weird`, Windows: `D:\Projects\Stories-That-Got-Weird`.

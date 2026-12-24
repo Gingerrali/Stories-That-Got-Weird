@@ -18,6 +18,13 @@
 
 Master prompt-ът (`master-prompts/White man prompt.docx`) е над всичко. Изключение са решенията на потребителя, записани в `01-rules.md`.
 
+## Главно изискване: всеки клип минава през ffmpeg и Whisper (24.12.2026)
+Решение на Ralitsa. Важи за **всеки клип във всеки проект**, и за стар клип, който се сменя или поправя.
+1. Преди първата работа с клип провери дали ги има: `~/.stories-tools/venv/bin/python -c "import imageio_ffmpeg, mlx_whisper"`. Ако ги няма, инсталирай ги по [`how-we-work/04-tools-and-programs.md`](how-we-work/04-tools-and-programs.md). Ralitsa е разрешила, не питай пак.
+2. Пусни `tools/check_clips.py`: **Whisper** сравнява репликите със сценария, а **ffmpeg** прави контактен лист, който се разглежда.
+3. Клип влиза в `<име>-FULL.mp4` чак след тази проверка. Резултатът се пише в `NOTES.md` на проекта.
+4. Ако някъде проверката не може да се направи, кажи го на Ralitsa и не пиши, че клипът е проверен.
+
 ## Един проект = една папка (23.12.2026)
 - Всяко видео е отделен проект в `videos/<име>/`. Там е всичко за него: идеята и планът, промптовете, героите и гласовете, кадрите, видеото до момента, готовото видео и `NOTES.md` (докъде сме, решенията, дневникът).
 - Когато потребителят каже кратко име, работи **само** в тази папка и не отваряй другите видеа: „WW3“ → `videos/WW3-Any-Minute/`, „Jason“ → `videos/Jason-Weekend/`, „Restaurant“ → `videos/Restaurant-Bill/`, „Route 17“ → `videos/Route-17/`, „Taxi“ → `videos/Taxi-4-Stars/`, „Teddy“ → `videos/Teddy-Bear/`, „Wallet“ → `videos/Wallet/`, „Recline“ → `videos/Recline-War/`, „Mom“ → `videos/Mom-Dinner/`, „Meteorite“ → `videos/Meteorite-Landlord/`.
@@ -65,4 +72,4 @@ Master prompt-ът (`master-prompts/White man prompt.docx`) е над всичк
 - **Всичко нужно се пази само в тази папка** (и в GitHub). Downloads е временно и Ralitsa може да го трие по всяко време, затова новите клипове се прибират тук веднага. Подробно: `how-we-work/01-rules.md`.
 - Преди да се харчат кредити, Claude пита. „Продължи“ за деня е разрешение за дневните кредити.
 - Потребителят влиза в акаунтите сам. Claude не продължава с акаунт, който браузърът помни.
-- На Mac-а на Ralitsa репото е в `~/Documents/Stories-That-Got-Weird` (отваря се в Code → Local). На другия Mac е в `~/Projects/Stories-That-Got-Weird`. Качва се през SSH ключа на профила `LittleBanker1`, който има права в репото. На Windows може да се клонира в `D:\Projects\Stories-That-Got-Weird`.
+- На Mac-а на Ralitsa репото е в `~/Documents/Stories-That-Got-Weird` (отваря се в Code → Local) и се качва с ключ само за това репо (deploy key `~/.ssh/stories_that_got_weird`, вече е настроен: `git push origin main` работи направо). На другия Mac е в `~/Projects/Stories-That-Got-Weird` и се качва през SSH ключа на профила `LittleBanker1`, който има права в репото. На Windows може да се клонира в `D:\Projects\Stories-That-Got-Weird`.
