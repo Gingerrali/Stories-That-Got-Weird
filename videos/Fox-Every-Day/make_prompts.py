@@ -24,6 +24,14 @@ def ts(sec):
 OPENING = ("Use the user-supplied starting frame for THIS specific clip as the exact visual frame at 0.0 seconds. "
            "Match its camera angle, composition, character positions, props, facial expressions, colors and lighting "
            "BEFORE any motion. Animate naturally FROM THAT FRAME; do not substitute or recreate the previous clip's last frame.")
+# в режим Ingredients кадърът е само образец: на прага (клип 7) Flow смени стените от охра на сиво. Затова стаята има и втора картинка, без хора.
+SET_LOCK = ("SET LOCK, as important as the characters: two of the attached pictures show this room. The picture with the characters at the table or in the room is the "
+            "starting frame. The picture of the EMPTY room shows the SAME room and is used only for the set: copy its warm ochre plaster walls #B98F5E, dark timber "
+            "beams, plank door, black wall telephone, small window, wooden rocking chair with the blanket, black stove with the gray tiles and the green cabinet. "
+            "The walls stay warm ochre plaster in every frame, never gray, never bare stone, never white. Nothing in the room is redesigned, replaced, moved or added: no "
+            "new door, window, clock, lamp or picture. The cold daylight of the empty-room picture is NOT used; the light is the evening light of the starting frame. "
+            "HEAD ANGLE: the head of GRANDPA_G1 is always seen from the front or in three-quarter view with both eyes visible; he never turns into a side "
+            "profile. His mustache is one wide, flat, combed brush of hair in every frame, never a round lump.")
 FORMAT = ("Create an EXACTLY 10-second smooth horizontal 16:9 cinematic 3D animated clip with {shots} connected timed shots, "
           "natural spoken English and accurate mouth sync. TIME OF DAY AND LIGHT: {time} Do not display instructions, prompt "
           "syntax, captions or title words. No narrator, background music, sound effects, subtitles, speech bubbles, logos, "
@@ -71,11 +79,16 @@ ELDER_LOCK = ("MOST IMPORTANT RULE OF THIS CLIP: {who} the same smooth pure-whit
               "all. All characters in this clip are made of the same white material.")
 
 
+FOX_RULE = ("The FOX is the only exception in this clip: a real four-legged wild fox with real orange fur, never white, never a toy, never standing on two "
+            "legs; and nothing of the fox (fur, orange color, ears, muzzle, tail) ever passes to {them}.")
+
+
 def elder_lock(cast):
     e = [k for k in cast if k in ("GRANDPA_G1", "GRANDMA_G4")]
     if len(e) == 2:
         return ELDER_LOCK.format(who="GRANDPA_G1 and GRANDMA_G4 are", fig="figures", pic="pictures", them="them")
-    return ELDER_LOCK.format(who=f"{e[0]} is", fig="figure", pic="picture", them={"GRANDPA_G1": "him", "GRANDMA_G4": "her"}[e[0]])
+    lock = ELDER_LOCK if "FOX" not in cast else ELDER_LOCK.replace("All characters in this clip are made of the same white material.", FOX_RULE)
+    return lock.format(who=f"{e[0]} is", fig="figure", pic="picture", them={"GRANDPA_G1": "him", "GRANDMA_G4": "her"}[e[0]])
 
 
 CHARS = {
@@ -207,6 +220,19 @@ ROOM_THEN = dict(desc=ROOM + " Twenty years earlier: the room is lived-in, warm 
 ROOM_NOW = dict(desc=ROOM + " Present day: everything is clean but still and quiet; a folded gray-blue knitted blanket #5D7A99 lies on the "
                 "seat of Grandma's empty armchair.",
                 palette=ROOM_PAL + ", cold morning light #A9C3DD, weak stove glow #C9713A")
+ROOM_REAL = (ROOM.replace("stands against the opposite wall; beside the stove stands Grandma's wooden armchair",
+                          "stands at the right, in front of a few gray wall tiles, next to a green kitchen cabinet; beside the stove stands Grandma's wooden rocking chair")
+             .replace("a paper wall calendar with a plain empty grid and no letters or numbers", "a completely blank white paper calendar"))
+ROOM_EVE = dict(desc=ROOM_REAL + " Present day, a winter EVENING: one small warm lamp hangs above the table, dark blue night behind the frosted windows; a folded "
+                "gray-blue knitted blanket #5D7A99 lies on the seat of Grandma's empty rocking chair.",
+                palette=ROOM_PAL.replace("armchair #6B4A2E", "rocking chair #6B4A2E") + ", plates cream #E9DFCF, linen tablecloth faded blue #5F7896, lamp light #FFC98A, night window blue #1E2E4C, weak stove glow #C9713A")
+YARD_NOW = dict(
+    desc=("the SAME small farmyard in the mountain village, present day, on a snowy winter night: the low old stone-and-timber cottage with ochre walls "
+          "#B98F5E and a dark roof #4A3B32; single stones set in the plaster and dark timber beams; in its front wall the dark-brown front door #6E4428 of rough vertical planks with two iron strap hinges and an iron handle, one low flat stone step in front of it, one glowing window #FFC46B to the left of the door, a snowy woodpile #7A5236 at the far left; the open snowy yard in front, a low "
+          "wooden fence #5C4634, the dark pine forest #14202E beyond it. No other people, no other animals, no vehicles."),
+    palette=("night sky #16233F, snow in blue shadow #6F8DB3, forest #14202E, cottage walls #B98F5E, roof #4A3B32, door #6E4428, doorway and window light "
+             "#FFC46B, woodpile #7A5236, linen tablecloth faded blue #5F7896, fox orange #D9712B, fox cream #F3E3CB"),
+)
 CALL = dict(
     desc=("two separate places joined by a phone call. PLACE A: " + ROOM_NOW["desc"] + " PLACE B: realistic dimensional 3D quiet office "
           "coffee corner in the city, far away: slate-blue wall #4C6378, gray carpet #6E7378, a dark coffee machine #2E3338 on a light-oak "
@@ -412,6 +438,166 @@ CLIPS = [
                "visible, the coiled cord running to the telephone, the other arm straight at his side, hopeful. He is alone, no child, nobody else. "
                "No text, no letters, no numbers, no watermarks. " + FRAME_END),
     ),
+    dict(  # -------------------------------------------------------- 6
+        cast=["GRANDPA_G1"], voices=["DAUGHTER_G3", "GRANDPA_G1"], loc=ROOM_EVE,
+        time="indoors on a dark blue winter EVENING, one small warm lamp above the table; no sunset, no golden hour, no daylight.",
+        presence=("in the starting still — GRANDPA_G1 only, and he stays the only visible character for the whole clip. DAUGHTER_G3 is far away in the city: "
+                  "she is ONLY A SMALL VOICE from the telephone receiver and is NEVER visible, not even partly, not as a reflection or a picture. "
+                  "Nobody sits on the other chairs; no unannounced extra and no duplicate character."),
+        state=("The evening of the same day. GRANDPA_G1 has set the table for five because his daughter's family was coming to dinner. State "
+               "carried in: in the morning his grandson had no time for him."),
+        props=("a faded blue linen tablecloth #5F7896 covers the table; on it exactly FIVE identical plain cream plates #E9DFCF, each with one spoon: "
+               "GRANDPA_G1's own plate directly in front of him, two plates on the left side, two plates on the right side. There are exactly five plates "
+               "in every moment of the clip, never more and never fewer. The black receiver #1E1E24 of the wall telephone LIES ON THE TABLECLOTH beside his own plate, "
+               "its long coiled cord runs over the far edge of the table; the body of the wall telephone hangs on the wall left of the door with an empty hook; nobody holds the receiver."),
+        light=("the small warm lamp #FFC98A above the table is the key light on the plates and on GRANDPA_G1, the rest of the room falls into soft dark "
+               "brown shadow with a little blue from the window, low exposure, gentle contrast."),
+        staging=("Shot from a little above the front edge of the long table, looking along the blue tablecloth at GRANDPA_G1 behind it, two empty wooden chairs on each side. He stands behind the far side of "
+                 "the table, seen from cap to waist, facing the camera, his whole old face visible under the cap. ON SCREEN: GRANDPA_G1 at the "
+                 "top center, his own plate below him in the center, two plates at screen-left, two plates at screen-right, the black receiver on the cloth "
+                 "just right of his own plate. The camera always stays on the same side of the table."),
+        shots=[
+            "SHOT 1 (0.0-5.6s) — SLIGHTLY HIGH ANGLE, very slow push-in: GRANDPA_G1 proudly lays the last spoon beside a plate; the small voice speaks from the "
+            "receiver on the table; his hand stops on the spoon; he bends a little toward the receiver, nods bravely and answers with a small smile. "
+            "Visible: GRANDPA_G1, the five plates.",
+            "SHOT 2 (5.6-10.0s) — STRAIGHT TOP-DOWN CLOSE on the tablecloth, locked camera: three plates already stand stacked at screen-left; two white mitten "
+            "hands slowly lift the fourth plate and set it on top of the stack; one single plate is left alone in the middle of the big empty blue cloth; the hands "
+            "smooth the cloth beside it and lie still. Visible: the two white mitten hands and forearms of GRANDPA_G1, the stack of plates, the one single plate.",
+        ],
+        lines=[("1.0-2.8", "DAUGHTER_G3", "small voice from the receiver on the table, hurried, apologetic", "Next week, Dad. Promise."),
+               ("3.4-5.2", "GRANDPA_G1", "cheerful at once, hiding the disappointment", "Next week is even better.")],
+        final=("Top-down: the stack of four plates at screen-left, one single plate alone in the center of the empty blue tablecloth, two white mitten hands resting "
+               "still beside it." + END_HOLD),
+        next_open=("the snowy yard at night, looking at the open, brightly lit front door: GRANDPA_G1 in the doorway with the gathered blue tablecloth in his "
+                   "hands, and a wild fox sitting in the snow in front of the stone step."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, inside the SAME old cottage room as on the attached room picture (ochre plaster walls "
+               "#B98F5E, dark timber beams #5A3D28), on a dark blue winter evening, lit by one small warm lamp #FFC98A above the table. View from a little above the front edge of a long wooden table covered with a faded blue linen tablecloth #5F7896. On the cloth exactly FIVE identical empty plain cream "
+               "plates #E9DFCF, each with one spoon: two at the left, two at the right, one at the far side in the center; two empty wooden chairs on each side. On the cloth beside the center plate lies only a single black old telephone receiver #1E1E24 (just the handset, no base, no dial) with a coiled cord running over the far edge of the table; on the wall left of the wooden door hang the same small black rotary wall telephone as on the room picture, with an empty hook, and a completely blank white paper. Behind the far side of the table, at the top "
+               "center, stands " + GRANDPA_S + ", seen from cap to waist, facing the camera, his whole face visible under the cap, laying the last spoon in place with one white "
+               "mitten hand, hopeful and proud. He is alone, nobody else, no pictures of people. No food, no text, no letters, no watermarks. " + FRAME_END),
+    ),
+    dict(  # -------------------------------------------------------- 7
+        cast=["GRANDPA_G1", "FOX"], voices=["GRANDPA_G1"], loc=YARD_NOW,
+        time="deep blue snowy NIGHT outdoors, light snowfall, the only warm light comes from the open door and one window; no sunset, no golden hour, no daylight.",
+        presence=("in the starting still — GRANDPA_G1 in the open doorway and exactly ONE FOX sitting in the snow in front of the stone step. Nobody else enters or leaves; "
+                  "no second fox, no other animal, no unannounced extra and no duplicate character."),
+        state=("The turning point: the guest who really comes. A few minutes after the call GRANDPA_G1 opens the door to shake out the tablecloth, and somebody is sitting "
+               "there. State carried in: his family has cancelled dinner again and four plates are stacked away."),
+        props=("GRANDPA_G1 holds the faded blue linen tablecloth #5F7896, loosely gathered, in both mitten hands in front of his belly; he keeps it for the whole clip. The dark plank front door stands wide open to the right and stays open. The FOX carries nothing."),
+        light=("strong warm light #FFC46B from the room behind GRANDPA_G1 falls through the doorway onto the stone step and the snow around the fox, a soft warm bounce from the snow lights "
+               "his face so that it is clearly readable, cool blue night ambient around, low exposure, high contrast."),
+        staging=("Wide shot from the yard at the fox's height, looking straight at the open front door. ON SCREEN: GRANDPA_G1 full-figure in the doorway right of the center, turned three-quarters to the camera, his white body outlined against the warm light behind him, the open plank door at screen-right; the FOX sits in the snow in front of the step at screen-left of him in side view, its muzzle raised toward him, the bushy tail on the snow behind it; the glowing window behind the fox at screen-left, the woodpile at the far left edge. The camera always stays on the yard side."),
+        shots=[
+            "SHOT 1 (0.0-3.8s) — WIDE, locked camera: GRANDPA_G1 has just come out to shake the tablecloth and stops in the middle of the movement; the fox sits "
+            "completely still and looks up at him; the two look at each other in silence while light snow falls. Visible: GRANDPA_G1, FOX.",
+            "SHOT 2 (3.8-7.0s) — the SAME VIEW, slow push-in to a medium shot: GRANDPA_G1 looks over the fox at the empty yard, left and right, as if somebody else might "
+            "still come, looks down at the fox again, gives a tiny nod and speaks to it like to a guest. Visible: GRANDPA_G1, FOX.",
+            "SHOT 3 (7.0-10.0s) — the SAME VIEW, camera stops: GRANDPA_G1 takes one careful step to the side and leaves the doorway free; the fox stands up on its four legs, steps onto the stone step and calmly walks past him into the warm light. Visible: GRANDPA_G1, FOX.",
+        ],
+        lines=[("4.8-6.8", "GRANDPA_G1", "dry, gently strict, as if to a guest he has been waiting for", "You're late. Sit down.")],
+        final=("From the yard: GRANDPA_G1 stands beside the free doorway with the gathered tablecloth, looking after the fox; the fox is just inside the door in the warm "
+               "light, its bushy tail toward the camera." + END_HOLD),
+        next_open=("table height inside the warm room: the fox already sitting on a wooden chair at screen-right with one paw on the table, GRANDPA_G1 sitting across from it at screen-left."),
+        frame=("16:9 cinematic still, a frozen instant before any motion: a deep blue snowy winter night in front of the SAME old cottage as on the attached house picture: ochre plaster "
+               "wall #B98F5E with single stones set in it and dark timber beams, the same dark-brown front door of rough vertical planks with two iron strap hinges and an iron handle standing "
+               "wide open to the right, the same low flat stone step, the glowing window at the left, a snowy woodpile at the far left, light snowfall. View from the yard at the height of a fox, "
+               "straight at the open doorway; strong warm light #FFC46B falls out of it onto the stone step and the snow. In the doorway stands, full figure from cap to feet, facing the camera, " + GRANDPA_S +
+               ", holding a loosely gathered faded blue linen tablecloth #5F7896 in both mitten hands, stopped in the middle of a movement, surprised, looking down at the fox; his face is softly lit "
+               "and clearly readable. In the snow right in front of the stone step, lower left, sits ONE real wild fox exactly as on the attached fox picture: orange fur #D9712B, cream chest, dark "
+               "lower legs, bushy tail with a cream tip around its paws, small notch in the left ear, seen in side view from its right side, its natural pointed muzzle raised toward him. The fox "
+               "reaches about to his waist. Only one grandfather, only one fox, no grandmother, no child, no lantern, nobody else. No text, no watermarks. " + FRAME_END),
+    ),
+    dict(  # -------------------------------------------------------- 8
+        cast=["GRANDPA_G1", "FOX"], voices=["GRANDPA_G1"], loc=ROOM_EVE, set_lock=True,
+        time="indoors on a dark blue winter EVENING, one small warm lamp above the table and the stove glow; no sunset, no golden hour, no daylight.",
+        presence=("in the starting still — GRANDPA_G1 on his chair and exactly ONE FOX already sitting on the chair across from him. Nobody else enters or leaves; no second fox, no unannounced "
+                  "extra and no duplicate character. Grandma's rocking chair in the background stays empty."),
+        state=("A minute later. The table that was set for five has a guest after all, and the guest has chosen the son-in-law's chair. State carried in: GRANDPA_G1 let "
+               "the fox in with the words that will return at the end of the film."),
+        props=("the tablecloth is gone, the long table is bare wood #8A5A35; in front of GRANDPA_G1 stands one cream plate #E9DFCF with one brown sausage #7A3E22 and "
+               "mashed potatoes, in front of the chair at screen-right one identical plate with the same food; three empty plates stand stacked in the out-of-focus foreground at the lower-left edge. "
+               "GRANDPA_G1 holds a fork in his right mitten hand. No knives."),
+        light=("the small warm lamp #FFC98A above the table is the key light on both of them, a weak orange stove glow in the background, dark brown soft shadows, low-medium "
+               "exposure, cozy and calm."),
+        staging=("Medium shot at table height, looking across the corner of the table toward the stove wall. ON SCREEN: GRANDPA_G1 sits at screen-left behind the table, turned three-quarters to the camera, seen "
+                 "from cap to belly; at screen-right the FOX sits on the wooden chair like a dog on a bench, one dark front paw resting on the edge of the table; Grandma's empty rocking chair with the blue-gray blanket and the frosted window stand between them in the background, the black stove behind the fox, the wall telephone at the far left. CAMERA AXIS LOCK: GRANDPA_G1 always at screen-left, the "
+                 "FOX always at screen-right; no reverse angle."),
+        shots=[
+            "SHOT 1 (0.0-4.2s) — MEDIUM, locked camera: the fox has taken a seat on the chair all by itself, shifts a little until it sits comfortably, and sniffs toward the plate; GRANDPA_G1 watches it with raised eyebrows, points at the chair with his fork and speaks. Visible: GRANDPA_G1, FOX.",
+            "SHOT 2 (4.2-10.0s) — the SAME VIEW, very slow push-in: the fox looks straight at him and does not move; GRANDPA_G1 gives up with a small shrug, softly pushes the "
+            "plate a little closer to it with his left mitten hand and speaks; the fox lowers its head and eats calmly from the plate; he smiles under the mustache. Visible: GRANDPA_G1, FOX.",
+        ],
+        lines=[("1.8-4.0", "GRANDPA_G1", "correcting a guest, politely", "That's my son-in-law's chair."),
+               ("5.0-7.4", "GRANDPA_G1", "a short pause after the first word, then secretly pleased", "Fine. He never liked it.")],
+        final=("Medium at table height: GRANDPA_G1 smiling at screen-left, the fox sitting on the chair at screen-right and eating from the plate, Grandma's empty rocking chair between them in the background." + END_HOLD),
+        next_open=("the snowy yard outside, close to the glowing frosted window: behind the glass GRANDPA_G1 at screen-left tells a story with both hands, the fox at "
+                   "screen-right listens."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, inside the SAME old cottage room as on the attached room picture (ochre plaster walls #B98F5E, dark timber beams "
+               "#5A3D28, plank floor #7B5636), on a dark winter evening, lit by one small warm lamp #FFC98A above the table. View at table height across a long bare wooden table #8A5A35 toward a black iron stove "
+               "with a weak orange glow and the wooden rocking chair with the gray-blue blanket from the room picture, both in the background in the middle, the rocking chair is empty. At the left, behind the "
+               "table, sits " + GRANDPA_S + ", seen from cap to belly, turned three-quarters to the camera, a fork in one white mitten hand, eyebrows raised in friendly surprise, looking at the fox. At the right "
+               "ONE real wild fox exactly as on the attached fox picture (orange fur #D9712B, cream chest, dark lower legs, small notch in the left ear) stands with its front paws on the seat of a wooden chair, its head just "
+               "above the table edge, looking at a plate. Two cream plates with one brown sausage and mashed potatoes, one in front of him and one in front of the fox's chair; three stacked empty plates out of focus in the lower-left foreground. Only one grandfather, only one fox, nobody else. No text, no watermarks. " + FRAME_END),
+    ),
+    dict(  # -------------------------------------------------------- 9
+        cast=["GRANDPA_G1", "FOX"], voices=["GRANDPA_G1"], loc=dict(
+            desc=("seen from OUTSIDE through one window. " + YARD_NOW["desc"] + " Behind the window lies the warm main room of the cottage: the long wooden table with the small lamp above it, the black "
+                  "iron stove and Grandma's empty rocking chair in the background."),
+            palette=YARD_NOW["palette"] + ", room walls #B98F5E, table #8A5A35, lamp light #FFC98A, plates cream #E9DFCF, window frame #5A3D28, frost #B9CCE0"),
+        time="deep blue snowy NIGHT outdoors, warm lamp light only behind the window; no sunset, no golden hour, no daylight.",
+        presence=("in the starting still — GRANDPA_G1 and exactly ONE FOX, both inside the room behind the window. Nobody is outside in the snow. Nobody else enters or leaves; no second fox, no "
+                  "unannounced extra, no duplicate character and no reflection of a person in the glass."),
+        state=("Later the same evening. The house has not heard so many words for months, and GRANDPA_G1 notices it only when he stops. State carried in: the fox ate dinner on the son-in-law's chair."),
+        props=("two empty cream plates #E9DFCF on the bare wooden table between them; GRANDPA_G1's hands are empty. The window is closed; the glass is frosted at the edges and clear in the middle."),
+        light=("the warm lamp #FFC98A inside is the key light on GRANDPA_G1 and the fox and glows through the glass onto the falling snow; cold blue night outside, low exposure, high contrast; both "
+               "faces stay clearly readable."),
+        staging=("Medium shot from the yard at the height of the window, looking straight through the glass into the room. The dark timber window frame fills the edges of the picture, one vertical window bar stands exactly between the two of them, snow lies on the sill. ON SCREEN: behind the glass GRANDPA_G1 sits at the table at screen-left, seen from cap to belly, turned three-quarters to the camera, both mitten hands raised in the middle of a story; the FOX sits on the chair at screen-right, seen from head to chest, one front paw on the edge of the table, looking at him. The camera stays outside for the whole clip."),
+        shots=[
+            "SHOT 1 (0.0-4.8s) — MEDIUM through the window, slow push-in toward the glass: GRANDPA_G1 tells the fox a long funny story with big slow gestures, showing how "
+            "small something was and then how big; through the closed window not a single word of the story can be heard, only the quiet of the snow; the fox listens with its "
+            "head tilted. Visible: GRANDPA_G1, FOX.",
+            "SHOT 2 (4.8-10.0s) — the SAME continuous view, now close to the glass: in the middle of a gesture he suddenly stops, his mouth closes, both hands stay in the air; he slowly "
+            "lowers them onto the table, surprised by the silence, and says one quiet sentence to the fox, now clearly heard; then he looks down with a small shy smile. Visible: GRANDPA_G1, FOX.",
+        ],
+        lines=[("6.4-8.8", "GRANDPA_G1", "quiet, surprised by his own voice, a little shy", "I haven't talked this much since October.")],
+        final=("Close to the frosted glass: GRANDPA_G1 at screen-left with both hands on the table, looking down with a small smile, the fox at screen-right still looking at him, snow falling "
+               "in front of the window." + END_HOLD),
+        next_open=("floor level inside, beside the front door: the two red slippers large in the foreground on the straw mat, the fox lowering its nose to them, GRANDPA_G1 holding the "
+                   "door open behind it."),
+        frame=("16:9 cinematic still, a frozen instant before any motion: a deep blue snowy winter night, view from OUTSIDE through one closed old cottage window with a dark timber frame #5A3D28, frost at the "
+               "edges of the glass, clear glass in the middle, snow on the sill, light snow falling in front of it. Behind the glass the SAME warm room as on the attached room picture, lit by a small lamp #FFC98A: at the left, at the same wooden table with two empty cream plates, sits " + GRANDPA_S + ", seen from cap to belly, turned three-quarters to the camera, both white mitten hands raised in the middle of telling a story, happy and lively. At the right, on a "
+               "wooden chair across from him, sits ONE real wild fox exactly as on the attached fox picture (orange fur #D9712B, cream chest, small notch in the left ear), listening with a tilted head. In the background a black stove and an empty wooden rocking chair. Both faces clearly readable, no window bar crosses a face. Nobody outside, only one grandfather, only one fox, nobody else, no reflections of people. No text, no watermarks. " + FRAME_END),
+    ),
+    dict(  # -------------------------------------------------------- 10
+        cast=["GRANDPA_G1", "FOX"], voices=["GRANDPA_G1"], set_lock=True, loc=ROOM_EVE,
+        time="indoors late on a dark blue winter EVENING, warm lamp light in the room, blue snowy night behind the open door; no sunset, no golden hour, no daylight.",
+        presence=("in the starting still — GRANDPA_G1 at the open front door and exactly ONE FOX beside the straw mat. The FOX leaves through the open door in SHOT 2 and does not come back in this clip. "
+                  "Nobody else enters or leaves; no second fox, no unannounced extra and no duplicate character."),
+        state=("The end of the first evening: the guest takes something with it. The slipper it steals is the last thing GRANDMA_G4 made for the child, and it comes back only at the end of the film. State "
+               "carried in: GRANDPA_G1 has talked to the fox all evening and now politely sees it to the door."),
+        props=("the two small red knitted slippers #C0392B stand side by side on the round straw mat; there are exactly TWO slippers in the whole clip. The FOX takes ONE of them carefully in its mouth and "
+               "carries it out; the other ONE stays, and GRANDPA_G1 picks it up in SHOT 3. The front door is open inward. GRANDPA_G1's right mitten hand lies on the handle of the open door, his left hand is empty."),
+        light=("warm lamp light #FFC98A from the room behind the camera on the slippers, the fox and GRANDPA_G1, cold blue night light from the open door behind them, low-medium exposure, high contrast."),
+        staging=("Low shot at floor level inside the room, looking toward the front wall. ON SCREEN: the two red slippers on the straw mat large in the foreground at screen-right; right behind them the FOX stands on four "
+                 "legs in side view, its nose lowered to the slippers; in the background at screen-left GRANDPA_G1 stands full-figure beside the open front door, facing the camera, dark blue night and snow visible through the doorway at his side; the blank calendar and the wall telephone hang on the wall left of the door; the stove with its small fire and the arm of Grandma's empty rocking chair with the blanket at the right edge. The camera always stays inside the room."),
+        shots=[
+            "SHOT 1 (0.0-3.4s) — LOW, locked camera at floor level: GRANDPA_G1 holds the door open for his guest; the fox sniffs the slippers, gently takes ONE slipper in its mouth and lifts its head; his "
+            "smile disappears. Visible: GRANDPA_G1, FOX, the two slippers.",
+            "SHOT 2 (3.4-6.8s) — the SAME LOW VIEW: the fox trots past him with the red slipper in its mouth and disappears through the open door into the dark; GRANDPA_G1 stretches one mitten hand after it, too slow, and "
+            "calls. Visible: GRANDPA_G1, FOX leaving, the one remaining slipper on the mat.",
+            "SHOT 3 (6.8-10.0s) — the SAME VIEW, slow push-in to a medium shot: GRANDPA_G1 stands alone on the threshold with the ONE remaining red slipper held against his chest in both "
+            "mitten hands, turned three-quarters to the camera, and looks out into the falling snow. Visible: GRANDPA_G1.",
+        ],
+        lines=[("3.8-6.6", "GRANDPA_G1", "alarmed, then the second sentence almost breaks", "Not that one! She made those!")],
+        final=("Medium from inside: GRANDPA_G1 alone on the threshold at screen-left, one red slipper held against his chest, dark blue snowy night behind him, the straw mat at screen-right "
+               "empty." + END_HOLD),
+        next_open=("the next evening, from behind GRANDPA_G1's back: he sits at the table with two plates and pretends not to watch the closed front door."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, low camera at floor level inside the SAME old cottage room as on the attached room picture (ochre plaster walls #B98F5E, dark timber beams "
+               "#5A3D28, plank floor #7B5636), late on a winter evening, warm lamp light in the room. Large in the right foreground two small red hand-knitted slippers #C0392B side by side on a round woven straw mat "
+               "#B89B6A. Right behind them ONE real wild fox exactly as on the attached fox picture (orange fur #D9712B, cream chest, dark lower legs, bushy tail with a cream tip, small notch in the left ear) "
+               "stands on four legs in side view and lowers its nose to the slippers. In the background at the left the wooden front door #6E4428 from the room picture stands open to a dark blue snowy night, and beside it stands, full figure from cap to "
+               "feet, facing the camera, " + GRANDPA_S + ", one white mitten hand on the edge of the door, politely seeing his guest out, smiling. The blank paper calendar and the old black wall telephone from the room picture hang on the wall at the far left. Exactly two slippers, only one grandfather, only one fox, nobody else. No text, no letters, no numbers, no watermarks. " + FRAME_END),
+    ),
 ]
 
 # ---------------------------------------------------------------- персонажите във Flow (0 кредита)
@@ -479,7 +665,8 @@ RULES = [
     "Всеки готов клип минава през tools/check_clips.py (ffmpeg и Whisper), преди да влезе в Fox-FULL.mp4.",
 ]
 PROGRESS = [(d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)]
-PROGRESS[0] = (1, "1–5", "клип 1 е приет; 2 се прави наново целият, а в 3 (бабата), 4 (краят) и 5 (дядо) само сгрешените части (Ralitsa, 24.12.2026)", "образците и кадрите са изчистени от нос и уши; звукът още не е проверен")
+PROGRESS[0] = (1, "1–5", "готови и приети от Ralitsa (24.12.2026)", "сглобени в Fox-FULL.mp4, 0:00–0:50; репликите са дословни")
+PROGRESS[1] = (2, "6–10", "клипове 7 и 8 са приети; 6 чака нови гласове (25.12.2026)", "сглобени в Fox-FULL.mp4, 0:50–1:20, репликите са дословни; 6 е направен без Flow, гласовете му се сменят с такива от Flow; 9 и 10 чакат кредити")
 
 OUTLINE = [m for m in re.findall(r"^\| (\d+) \| [\d:]+ \| .*? \| (.*?) \| (.*?) \| .*? \|$",
                                  (HERE / "Fox-Every-Day-Outline.md").read_text(encoding="utf-8"), re.M)]
@@ -493,6 +680,7 @@ def video_prompt(i, c):
         return used.read_text(encoding="utf-8").split("\n\n")
     return [
         OPENING,
+        *([SET_LOCK] if c.get("set_lock") else []),
         FORMAT.format(shots=len(c["shots"]), time=c["time"]),
         *([elder_lock(c["cast"])] if {"GRANDPA_G1", "GRANDMA_G4"} & set(c["cast"]) else []),
         ASK,
@@ -565,6 +753,28 @@ FIXES = [
               "glides slowly and smoothly back to a wide of the silent room: he keeps kneeling, small by the door, and Grandma's empty wooden armchair with the "
               "folded gray-blue blanket #5D7A99 comes into view large in the right foreground. He does not turn toward the camera.",
         lines=[("1.4-2.9", "GRANDPA_G1", "gentle, as if to two old friends", "Good morning, you two.")]),
+    dict(
+        name="CLIP 2 (криеницата), играта: 7 секунди (7 кредита)", sec=7, cast="GRANDPA_G1", also=["PEANUT_CHILD"],
+        loc=dict(palette=YARD["palette"], desc="realistic dimensional 3D snowy farmyard of an old mountain cottage at night, exactly as in the starting frame. In the "
+                 "middle stands one tall stacked woodpile #7A5236 seen from its narrow end, like a wall, clearly taller than the crouching child, snow and the lit brass "
+                 "lantern #B08D57 on its top. The corner of the old stone-and-timber cottage with one glowing window #FFC46B is at the far right; a low wooden fence "
+                 "#5C4634 and the dark pine forest #14202E are behind. No other people, no animals, no vehicles."),
+        how="Заради бележката на Ralitsa, че не личи криеница: малкият вече е клекнал зад дървата. Съставки: кадърът „Grandfather and child playing hi…“ "
+            "(`frames/clip2-hide-v3.jpg`), GRANDPA_G1 и PEANUT_CHILD. Влиза на мястото на новата криеница от 0 до около 6.4 сек; сцената с бабата на прага "
+            "(от 6.4 сек до края) остава.",
+        time="the same deep blue snowy NIGHT, only a few light snowflakes, warm lantern light; no sunset, no golden hour, no daylight.",
+        staging="this is a game of HIDE-AND-SEEK and it must be understood at first glance: the child HIDES, the grandfather SEARCHES. Exactly the composition of the "
+                "starting frame, low side view. PEANUT_CHILD squats very low in the snow at screen-left, back pressed against the logs, fully hidden from his "
+                "grandfather by the woodpile, both mitten hands over his mouth. GRANDPA_G1 is at screen-right on the other side of the woodpile, bent over the "
+                "upside-down zinc bucket #8D979E. The woodpile stays between them until SHOT 2. " + SLIPPERS_ON,
+        shots="SHOT 1 (0.0-3.4s) — WIDE SIDE VIEW, static camera: GRANDPA_G1 lifts the edge of the bucket with one mitten hand, peeks under it very seriously, says his "
+              "line to the bucket and sets it down again. All this time PEANUT_CHILD stays squatting low behind the woodpile, never stands up, never looks over it, "
+              "and his shoulders shake with a silent giggle behind his mitten hands. SHOT 2 (3.4-7.0s) — MEDIUM from the same side, closer to the child and at his "
+              "height: PEANUT_CHILD still squats at screen-left with his hands over his mouth; GRANDPA_G1 slowly leans in around the near end of the woodpile from "
+              "screen-right, sees him, and his whole old face lights up as he says his line. PEANUT_CHILD throws both arms up in happy surprise, still squatting; "
+              "GRANDPA_G1 lays one mitten hand softly on the top of the child's round head and keeps it there. PEANUT_CHILD does not speak.",
+        lines=[("0.8-2.4", "GRANDPA_G1", "very serious, playing along", "Is he under the bucket?"),
+               ("4.6-6.0", "GRANDPA_G1", "delighted, tender", "Found you, Peanut!")]),
 ]
 
 
@@ -574,7 +784,7 @@ def fix_prompt(f):
         OPENING,
         f"Create an EXACTLY {f['sec']}-second smooth horizontal 16:9 cinematic 3D animated clip, natural spoken English and accurate mouth sync. TIME OF DAY AND "
         f"LIGHT: {f['time']} No narrator, background music, subtitles, captions, title words, logos or watermarks.",
-        elder_lock([who]), ASK, CHARS[who], "VOICE LOCK: " + VOICES[who], "SETTING: " + f["loc"]["desc"],
+        elder_lock([who]), ASK, CHARS[who], *[CHARS[x] for x in f.get("also", [])], "VOICE LOCK: " + VOICES[who], "SETTING: " + f["loc"]["desc"],
         "Scene palette, locked exactly: " + f["loc"]["palette"] + ". " + KEEP_LIGHT,
         "STAGING: " + f["staging"], NO_MORPH,
         f"ACTION (exactly {f['sec']}.0 seconds): " + f["shots"],
@@ -602,7 +812,7 @@ for i, c in enumerate(CLIPS):
                ("h3", f"CLIP {i + 1} — STARTING FRAME PROMPT (EXTERNAL IMAGE TOOL)"), ("code", [c["frame"]])]
 
 blocks += [("h2", "Поправки на ден 1"), ("p", "Вместо целия клип се прави наново само сгрешената част като кратко ново видео от чист кадър (1 кредит на секунда), "
-            "а ffmpeg я залепва за добрата. Клип 2 се прави наново целият: промптът му по-горе е новият, кадърът е `frames/clip2-start-v2.jpg`.")]
+            "а ffmpeg я залепва за добрата. Клип 2 е пуснат наново целият с промпта по-горе (кадър `frames/clip2-start-v2.jpg`); от него остава краят с бабата, а играта се прави още веднъж, защото не личеше криеница.")]
 for f in FIXES:
     blocks += [("h3", f["name"]), ("p", f["how"]), ("code", fix_prompt(f))]
 

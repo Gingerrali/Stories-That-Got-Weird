@@ -12,7 +12,8 @@ What changes for the daily Flow run (approved by the user on 22.12.2026):
   * front matter: progress ledger, daily Flow rules, post-production HUD and game-screen plan.
 
 Run:  python3 -I make_production.py   (needs python-docx)
-Out:  Jason-Weekend-Production.docx and Jason-Weekend-Production.md next to this file.
+Out:  Jason-Weekend-Production-v2.docx and .md next to this file (v2, 25.12.2026: clips 18-56 follow the no-nose / no-ears rule,
+      clips 18-20 and 22 have no face close-ups after a cut, clip 18 is 18 words, clip 19 is dusk everywhere).
 """
 import copy
 import re
@@ -24,8 +25,8 @@ from docx.shared import Pt
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Jason-Weekend-56-Clip-Prompts.docx"
-OUT = HERE / "Jason-Weekend-Production.docx"
-OUT_MD = HERE / "Jason-Weekend-Production.md"
+OUT = HERE / "Jason-Weekend-Production-v2.docx"
+OUT_MD = HERE / "Jason-Weekend-Production-v2.md"
 
 TV_ONLY = {1, 2, 3, 4, 5, 52, 56}  # the HUD exists only inside the TV picture
 
@@ -300,6 +301,10 @@ SHOT_TIMES = {
 RETIME = [
     (16, "MARCO", "You stole a fourteen-ninety-nine cap, then paid fourteen-ninety-nine to hide it.", "6.6", "9.8", "6.8", "9.6",
      "You stole a cap. The car wash cost the same."),
+    (18, "HERO", "Are you a heist? Because I've been planning you all weekend.", "0.6", "4.0", "0.6", "3.8",
+     "Are you a heist? I've been planning you all weekend."),
+    (18, "DETECTIVE", "That's the cap video.", "4.4", "5.4", "4.4", "5.8", None),
+    (18, "DETECTIVE", "If you're planning anything else, don't.", "7.4", "9.6", "7.4", "9.4", "Planning anything else? Don't."),
     (24, "DISPATCH", "Vehicle moving without an authorized driver.", "0.6", "2.8", "0.3", "2.9", None),
     (26, "LOUDSPEAKER", "Driver of the convertible, pull over and turn off the engine.", "4.0", "7.0", "3.2", "6.8", None),
     (26, "HERO", "Helicopter! That's three stars!", "7.4", "8.6", "7.2", "8.7", None),
@@ -314,6 +319,9 @@ RETIME = [
 ]
 BACK_RULE = (" BACK VIEW RULE: seen from behind or from the side every character has a plain smooth round back of the head and "
              "a smooth flat back and bottom: no tail, no bump, no bulge, no spine, no crease; only his or her one marker, if any.")
+# general rule of 24.12.2026 (how-we-work/02-daily-flow-routine.md): said at the top of the video prompt and in the frame prompt
+HEAD_RULE = ("Every character's head is smooth and empty like an egg: only two dot eyes and one flat mouth slit; the space between the "
+             "eyes and the mouth is completely flat and both sides of the head are plain and round. No nose, no ears, no human skin.")
 # learned from clip 16 (23.12.2026): Flow drew the whole front-passenger DOOR open instead of only its window
 DOOR_CLIPS = {13, 15, 16, 19, 21, 22, 23, 24, 25, 26, 27, 29, 30}
 DOOR_RULE = (" CAR DOOR RULE: on Marco's hatchback only the GLASS of the front-passenger window is down; the front-passenger door itself is shut "
@@ -485,6 +493,17 @@ PROMPT_FIXES = [
      "white balance, crisp contact shadows.",
      "Lighting: dusk, pink-orange sky #FF9E5E to #FF7AA8, low warm light from screen-left, first magenta and cyan neon glow, medium contrast, soft "
      "long shadows."),
+    ((19,), "Scene palette, locked exactly: sky #7FD3F7,", "Scene palette, locked exactly: sky #FF9E5E / #FF7AA8,"),
+    ((19,), "Setting and light: sunny neon-Florida boardwalk,", "Setting and light: neon-Florida boardwalk at dusk, low warm light from the left, "
+     "first magenta and cyan neon glow, long soft shadows,"),
+    ((19,), "planks #B88A5A, sky #7FD3F7.", "planks #B88A5A, sky #FF9E5E to #FF7AA8."),
+    # --- no face close-up after a cut without a close frame as an ingredient: Flow invents a new face there (rule of 24.12.2026)
+    ((18,), "Close-up on DETECTIVE_G2: she raises", "Medium shot from the same side of the bar, a little closer to DETECTIVE_G2: she raises"),
+    ((19,), "Cut to MARCO_G1 in close-up, deadpan, then back to the hero's slowly drooping hand.",
+     "The same two-shot, a little closer: MARCO_G1 speaks, deadpan, while the hero's hand with the card slowly droops beside him."),
+    ((20,), "Close-up on DETECTIVE_G2's profile, flat and calm,", "Medium shot of DETECTIVE_G2 from the same side as the starting frame, flat and calm,"),
+    ((20,), "DETECTIVE_G2 in close-up profile in front of the corkboard", "DETECTIVE_G2 in a medium side view in front of the corkboard"),
+    ((22,), "Close-up in the driver's seat: HERO_V1 grips", "Medium shot of the open convertible from the front-left: HERO_V1 in the driver's seat grips"),
     # --- 20: after dusk
     ((20,), "detective office by day:", "detective office in the evening:"),
     ((20,), "State carried in: Saturday afternoon.", "State carried in: Saturday evening, right after the beach bar."),
@@ -758,7 +777,7 @@ def main():
     ps = doc.paragraphs
     heads = [(i, int(m.group(1)), m.group(2)) for i, p in enumerate(ps)
              if (m := re.match(r"CLIP (\d+) — (VIDEO PROMPT|STARTING FRAME PROMPT)", p.text))]
-    hits, hits2, hits3, shots_done, must_done, door_done = {}, {}, {}, set(), set(), set()
+    hits, hits2, hits3, shots_done, must_done, door_done, head_done = {}, {}, {}, set(), set(), set(), set()
     for k, (i, n, kind) in enumerate(heads):
         end = heads[k + 1][0] if k + 1 < len(heads) else len(ps)
         block = [p for p in ps[i + 1:end] if p.text.strip() and p.style.name.startswith("Normal")]
@@ -820,6 +839,9 @@ def main():
                         new = new.replace(a, b)
                 if nl:
                     new = new.replace(line, nl)
+            if lab == "FORMAT: " and n >= 18:
+                new = new.rstrip() + " HEAD RULE: " + HEAD_RULE
+                head_done.add((n, "video"))
             if lab == "FORMAT: " and n in MUST_MATCH:
                 new = new.rstrip() + " MUST MATCH THE STARTING FRAME: " + MUST_MATCH[n].strip()
                 must_done.add(n)
@@ -827,6 +849,9 @@ def main():
                 new += BACK_RULE + (DOOR_RULE if n in DOOR_CLIPS else "")
                 door_done.add(n)
             if n >= 13 and kind.startswith("STARTING"):
+                if n >= 18:
+                    new = new.replace("make the main character absolutely identical", HEAD_RULE + " make the main character absolutely identical")
+                    head_done.add((n, "frame"))
                 new = new.replace("make the main character absolutely identical", "Every back and bottom is plain and smooth: no tail, no "
                                   "bump. " + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS else "")
                                   + "make the main character absolutely identical")
@@ -860,6 +885,7 @@ def main():
                 for p in sp:
                     for r in p.runs:
                         r.text = r.text.replace(line, nl)
+    bad2 += [("head rule", n, w) for n in range(18, 57) for w in ("video", "frame") if (n, w) not in head_done]
     bad2 += [("door rule", n) for n in DOOR_CLIPS if n not in door_done]
     # every later clip repeats its own light at the top of the prompt: at the bottom alone Flow ignored it (clip 13)
     for k, (i, n, kind) in enumerate(heads):
