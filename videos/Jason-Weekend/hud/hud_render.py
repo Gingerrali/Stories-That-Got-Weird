@@ -85,6 +85,19 @@ SPEC = {
              screens=[(0.8, 2.3, "cleared", "WANTED LEVEL CLEARED", "")]),
     17: dict(stars=0, flash=False, heat=0.20, health=1.0, armor=0.0, money="$23",
              objective=("Stay under the ", "radar", ".", YELLOW_K)),
+    18: dict(stars=0, flash=False, heat=0.20, health=1.0, armor=0.0, money="$23",
+             objective=("Charm the ", "detective", ".", BLUE_K),
+             events=[(7.0, dict(heat=0.25))]),
+    19: dict(stars=0, flash=False, heat=0.30, health=1.0, armor=0.0, money="$23",
+             objective=("Mission 2: ", "A Real Wheel", "", YELLOW_K)),
+    # the hero is not in 20: only the HEAT creeps up while the detective works
+    20: dict(stars=0, flash=False, heat=0.35, health=1.0, armor=0.0, money="$23",
+             events=[(3.5, dict(heat=0.38)), (5.2, dict(heat=0.42)), (7.0, dict(heat=0.45))]),
+    21: dict(stars=0, flash=False, heat=0.45, health=1.0, armor=0.0, money="$23",
+             objective=("Steal the ", "convertible", ".", YELLOW_K)),
+    22: dict(stars=0, flash=False, heat=0.45, health=1.0, armor=0.0, money="$23",
+             objective=("Steal the ", "convertible", ".", YELLOW_K),
+             events=[(7.0, dict(objective=("", "Get in", ".", YELLOW_K)))]),
 }
 
 

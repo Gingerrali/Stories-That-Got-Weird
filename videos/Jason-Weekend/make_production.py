@@ -569,6 +569,62 @@ PROMPT_FIXES = [
      "the laptop screen: the paused chase video,"),
     ((45,), "Close-up on the screen: the email slides in with an envelope icon; his eyes scan it.",
      "Static, the view of the starting frame: the email slides in on the laptop screen with an envelope icon; his eyes scan it."),
+    # --- 18-22: matched to the finished starting frames of 25.12.2026 (which hand holds what, who stands where)
+    ((18,), "with a paper cup #D8342B in her left mitten hand and her phone #1E1E24 in her right;",
+     "with a red paper cup #D8342B on the bar in her right mitten hand, her left mitten hand resting on her lap; her phone #1E1E24 lies out of view beside her;"),
+    ((18,), "she raises her phone in her right mitten hand and takes a photo of him;",
+     "she raises her phone in her left mitten hand and takes a photo of him;"),
+    ((18,), "at right holding a paper cup, the small hero standing at left with both hands on the bar, a pink-orange sunset behind them.",
+     "at right holding a red paper cup, the small hero standing at left with both hands on the bar, a pink-orange sunset behind them. Both are "
+     "CUSTOMERS on the same outer beach side of the bar; the camera looks at them across the counter from the bartender's place, the sea is behind "
+     "them, the low sun is at screen-left, string lights hang under the thatched roof. Nobody stands behind the counter."),
+    ((19,), "The detective's small card #F0E9D6 in the hero's right mitten hand;", "The detective's small card #F0E9D6 in the hero's left mitten hand;"),
+    ((19,), "holding a small card up toward the pink-orange sky,", "holding a small card up in his left mitten hand toward the pink-orange sky,"),
+    ((19,), "neon signs starting to glow behind them.", "neon signs starting to glow behind them. The car is empty, license plate LEONIDA; the attached street "
+     "picture is the reference only for the car and the street, not for its daylight."),
+    ((20,), "a red marker #D93A3A in the detective's right mitten hand.", "a red marker #D93A3A in the detective's left mitten hand."),
+    ((20,), "her back half to the camera, pinning a printed still to the board with her left mitten hand, the red marker in her right;",
+     "seen in three-quarter view and facing the board, pinning a printed still to the board with her right mitten hand, the red marker in her lowered left;"),
+    ((20,), "DETECTIVE_G2 pins the printed still to the board with her left mitten hand,", "DETECTIVE_G2 pins the printed still to the board with her right mitten hand,"),
+    ((20,), "red string connecting photos, a monitor on a steel desk at left.",
+     "red string connecting photos, a monitor on a steel desk at left. She stands at screen-right facing the board, a red marker in her other lowered hand. "
+     "One big white note on the board reads LARGE ROUND HEAD; all other papers have only thin scribble lines, no other readable words."),
+    ((21,), "HERO_V1 slowly lifts his right mitten hand and points at it.", "HERO_V1 keeps pointing at it with his left mitten hand and leans a little forward."),
+    ((21,), "the tall friend beside him with arms crossed.",
+     "the tall friend beside him with arms crossed. Both faces are visible in three-quarter view. The convertible has its roof down, cream seats, nobody in it, "
+     "license plate LEONIDA; the podium with the brass bowl and a cardboard clock sign stands at screen-right. No other cars and no other people."),
+    ((22,), "MARCO_G1 stands at far screen-left at the curb with his left mitten hand over his face.",
+     "MARCO_G1 stands at far screen-left near the hotel wall with his left mitten hand over his face; the convertible faces the camera at the curb."),
+    ((22,), "Marco small at the curb behind him.", "Marco small on the sidewalk behind him."),
+    ((22,), "covering his face with his left hand, magenta neon above.",
+     "covering one eye with his left hand, one smooth mitten without separate fingers, magenta neon above. The camera stands on the hotel's own sidewalk close to the "
+     "podium and looks ALONG the sidewalk: the pink hotel wall and entrance at left, the curb and the wet street at right, the convertible with its roof down "
+     "parked at the curb with its front toward the camera, empty. A cardboard clock sign leans on the podium. The attached frame of clip 21 is the reference only "
+     "for the look of the hotel, the podium and the car; do NOT copy its camera angle."),
+    ((18,), "string lights #FFD27A, neon palm-tree icon #19E3E0, pastel Art Deco hotel behind, palms, orange-pink sunset sky #FF9E5E to #FF7AA8, a small "
+     "café table #A9835A with a paperback book.",
+     "string lights #FFD27A, behind them only the sand, the sea, palms and the orange-pink sunset sky #FF9E5E to #FF7AA8."),
+    ((18,), "sky #FF9E5E / #FF7AA8, neon cyan #19E3E0.", "sky #FF9E5E / #FF7AA8."),
+    ((19,), "pastel lifeguard towers #F78FB3, neon-sign icons (a flamingo, a cocktail glass, a wave) in magenta #FF2E93 and cyan #19E3E0 with no "
+     "legible words, a yellow #F2C94C gator-crossing sign with a green gator icon near the marina, a chrome-wheeled lowrider #E6338A and a cruiser "
+     "motorcycle parked at the curb, jet-ski racks on the sand;",
+     "thin neon lines in magenta #FF2E93 and cyan #19E3E0 on the hotels, no other cars and no other people;"),
+    ((19,), "beside them at the curb with the cap on the dashboard;", "beside them, empty, parked and not moving;"),
+    ((19,), ", hatchback #8FA3B3, lowrider #E6338A, gator sign #F2C94C.", ", hatchback #8FA3B3."),
+    ((20,), "a gray filing cabinet #6E7781, a wall clock, cold fluorescent light.", "gray filing cabinets #6E7781, a dark window with blinds, cold fluorescent light."),
+    ((20,), "a monitor on the steel desk #9AA3AD playing the shaky vertical video;", "a monitor on the steel desk #9AA3AD showing a plain document;"),
+    ((20,), "the string connects the kiosk, the plate and the video.", "the red string connects the pinned photos around it."),
+    ((20,), "the marker squeak, the fluorescent hum, the tiny sound of the viral video from the monitor.", "the marker squeak at 5.0s, the fluorescent hum."),
+    # the hatchback is out of view in 21 and 22: with the car door rule in the text Flow would draw it
+    ((21,), "; Marco's gray-blue #8FA3B3 hatchback (front-passenger window jammed open) parked across the street.", "; no other cars and no other people."),
+    ((21,), " with a sign showing a clock icon; Marco's hatchback #8FA3B3 parked across the street.", " with a cardboard sign showing a clock icon."),
+    ((21,), "asphalt #23252E, hatchback #8FA3B3.", "asphalt #23252E."),
+    ((22,), "; Marco's gray-blue #8FA3B3 hatchback (front-passenger window jammed open) parked across the street.", "; no other cars and no other people."),
+    ((22,), "asphalt #23252E, hatchback #8FA3B3.", "asphalt #23252E."),
+    # clip 21 came out with a modern roadster and cyan neon; clip 22 follows the finished clip, not the old frame
+    ((22,), "a pink #F7A8C8 Art Deco facade lit from below, a magenta #FF2E93 neon flamingo icon above the entrance,", "a cream-pink Art Deco facade with cyan neon bands, the glowing sign PALM GRAND and small pink #FF2E93 neon flamingos,"),
+    ((22,), "and a cardboard sign with a clock icon (no legible words), a low sleek", "and a small cardboard card with a clock icon standing on top of it, a modern low sleek"),
+    ((22,), "the convertible at screen-right behind him; MARCO_G1 stands at far screen-left near the hotel wall with his left mitten hand over his face; the convertible faces the camera at the curb.", "the convertible at screen-right behind him, parked at the curb with its front toward screen-right, empty, doors shut; MARCO_G1 stands at screen-left of the podium with his left mitten hand over one eye."),
 ]
 
 
@@ -846,14 +902,14 @@ def main():
                 new = new.rstrip() + " MUST MATCH THE STARTING FRAME: " + MUST_MATCH[n].strip()
                 must_done.add(n)
             if n >= 13 and new.rstrip().endswith("never recolor, never add a second marker."):
-                new += BACK_RULE + (DOOR_RULE if n in DOOR_CLIPS else "")
+                new += BACK_RULE + (DOOR_RULE if n in DOOR_CLIPS - {21, 22} else "")
                 door_done.add(n)
             if n >= 13 and kind.startswith("STARTING"):
                 if n >= 18:
                     new = new.replace("make the main character absolutely identical", HEAD_RULE + " make the main character absolutely identical")
                     head_done.add((n, "frame"))
                 new = new.replace("make the main character absolutely identical", "Every back and bottom is plain and smooth: no tail, no "
-                                  "bump. " + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS else "")
+                                  "bump. " + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS - {21, 22} else "")
                                   + "make the main character absolutely identical")
             m = re.match(r"\d+\.\d–\d+\.\ds", lab)
             if m and m.group(0) in SHOT_TIMES.get(n, {}):
