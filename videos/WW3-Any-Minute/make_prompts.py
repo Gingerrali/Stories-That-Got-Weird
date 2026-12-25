@@ -81,8 +81,10 @@ CHARS = {
                         "one white sweatband around the head above the eyes",
                         "Loud, cheerful, films everything for content. Signature acting: holds his phone up in his right mitten "
                         "hand, bounces on his short legs, double thumbs-up gestures with mitten hands."),
-    "GRANDPA_G6": guest("GRANDPA_G6", "THE OLD NEIGHBOR, A VETERAN OF A REAL WAR LONG AGO", "about 10% shorter than the hero, "
-                        "slightly stooped", "one round white medal on a short white ribbon on the upper left of the torso",
+    "GRANDPA_G6": guest("GRANDPA_G6", "THE NEIGHBOR FROM ACROSS THE HALL, WHO ONCE LIVED THROUGH A REAL WAR", "about 10% shorter than "
+                        "the hero, slightly stooped, with exactly the same smooth simple toy-like face as every other character, shown as "
+                        "a senior only by posture, slow movement and voice",
+                        "one large round white medal on a short wide white ribbon on the upper left of the torso",
                         "Quiet, kind, dry humor, has seen what the news only talks about. Signature acting: slow careful steps, "
                         "one mitten hand often resting on the door frame or a surface."),
     "DETECTIVE_G7": guest("DETECTIVE_G7", "THE DETECTIVE", "about 10% taller than the hero",
@@ -90,7 +92,8 @@ CHARS = {
                           "Completely serious, tired, never jokes and never laughs; the comedy comes only from the hero. "
                           "Signature acting: very still, slow deliberate hand movements, leans forward when pressing."),
     "BUNKERBRO_G8": guest("BUNKERBRO_G8", "THE SURVIVAL-COURSE INFLUENCER", "same height as the hero",
-                          "one white tactical backpack on the back",
+                          "one big white tactical backpack on the back with side pouches and one rolled white mat on top, its two white "
+                          "shoulder straps and one chest strap with a buckle visible from the front",
                           "Smooth, intense salesman of fear. Signature acting: points straight at the camera, slow confident "
                           "nods."),
     "PRODUCER_G9": guest("PRODUCER_G9", "THE TV PRODUCER", "about 5% shorter than the hero",
@@ -119,7 +122,7 @@ VOICES = {
                   "salesman pace, chuckling warmth. One-off episode role voice; identical in every clip."),
     "TRAINER_G5": ("TRAINER_G5 (voice TRAINER_V1) — young-adult masculine bright high-energy tenor, slightly raspy, General American "
                    "English, fast loud hype cadence. One-off episode role voice; identical in every clip."),
-    "GRANDPA_G6": ("GRANDPA_G6 (voice GRANDPA_V1) — elderly masculine soft low register, gentle rasp, General American English, slow "
+    "GRANDPA_G6": ("GRANDPA_G6 (voice GRANDPA_V1) — mature masculine soft low register, gentle rasp, General American English, slow "
                    "warm pace with long thoughtful pauses. One-off episode role voice; identical in every clip."),
     "DETECTIVE_G7": ("DETECTIVE_G7 (voice DETECTIVE_V1) — mature masculine low gravelly baritone, dry and tired, General American "
                      "English, slow flat deliberate delivery, never jokes. One-off episode role voice; identical in every clip."),
@@ -827,6 +830,253 @@ CLIPS += [
     ),
 ]
 
+# ---------------------------------------------------------------- day 4 (25.12.2026): five clips in one room, the bathroom bunker
+BUNKER = dict(
+    desc=("realistic dimensional 3D small old apartment bathroom that HERO_V1 has turned into his private war bunker: sea-green wall "
+          "tiles #7FA9A0 up to shoulder height with warm-gray plaster #CFC8BA above, small gray floor tiles #9BA3A1, one long white "
+          "enamel bathtub #EEF0EC on four short white feet by the back wall, filled to the rim with hundreds of bean cans with orange "
+          "labels #E07A2F, a small window with a wooden sill in the back wall above the tub completely covered with crinkled silver foil "
+          "#C4C9CE, a white washing machine #E4E7E8 by the left wall at the foot end of the tub with the small old black "
+          "tube TV #1A1A1A from his kitchen on top of it, a light wooden door #B98446 at the right, at the head end of the tub, his "
+          "olive-green helmet #556B2F hanging on a brass hook beside that door, one bare warm bulb #FFD9A0 hanging from the ceiling. Nothing else "
+          "is in the room; no legible signs. Places never change: washing machine and TV at the left of the screen, bathtub along the "
+          "back, door at the right of the screen. Each shot shows only the part of the room its camera would really see."),
+    palette=("wall tiles #7FA9A0, plaster #CFC8BA, floor #9BA3A1, bathtub #EEF0EC, bean-can labels orange #E07A2F, foil #C4C9CE, washing "
+             "machine #E4E7E8, TV #1A1A1A, door #B98446, helmet olive #556B2F, bulb light #FFD9A0, wooden board #A0703F, laptop #2A2D33"),
+)
+SET_LOCK = ("SET LOCK, as important as the characters: two of the attached pictures show this bathroom. One is the starting frame with the "
+            "character or characters. The other shows the SAME bathroom EMPTY and is used only for the set: copy its sea-green tiles, "
+            "white bathtub full of orange-labeled bean cans, foil-covered window, white washing machine with the small black TV, wooden door "
+            "and hanging helmet. Nothing in the room is redesigned, replaced, moved or added in any shot: no new window, door, lamp, mirror "
+            "or furniture. The light is the light of the starting frame, not of the empty picture.")
+SET_NIGHT = (" At night the room is only darker, never different: the window keeps its light brown wooden frame and sill, the tiles stay clean "
+             "and sea-green, and there is no shower head, no pipe and no TV antenna.")  # added after clip 18 (25.12.2026)
+SET_NIGHT_20 = (" At night the room is only darker, never different: the window keeps its light brown wooden frame and sill, and the walls around "
+                "the tub are only clean sea-green tiles below and bare plaster above, completely empty.")  # after clip 19 grew taps on the wall
+HERO_IN_TUB = ("HERO_V1 wears nothing: no helmet, no gas mask. He sits inside the bathtub at its head end, on top of the bean cans, sunk to "
+               "his waist among them, his body toward the foot end of the tub. ")
+
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 16
+        beat="Банята става бункер: последната консерва влиза във ваната. „Four hundred cans. One bathtub.“ — „Bunker. Version one.“ Фолиото се отлепя само.",
+        cast=["HERO_V1"], loc=BUNKER, set_lock=True,
+        state=("A few days later at home. HERO_V1 has decided that training is not enough and builds a bunker in the only room he can "
+               "spare. State carried in: he has quit his job, spent his savings on four hundred cans of beans, owns a helmet, a gas mask "
+               "and a crossbow, his fall is a video with two million views, and a detective has pinned his photo on a cork board."),
+        props=("HERO_V1 wears nothing: no helmet, no gas mask; the helmet hangs on its hook by the door. He holds the last bean can in both "
+               "mitten hands. The bathtub is full to the rim, the cans stacked in a low neat mound. The TV is off. The foil covers the whole "
+               "window at the start."),
+        light=("one bare warm ceiling bulb #FFD9A0 as key light from above, soft silver glints from the foil, soft shadows, medium-low "
+               "exposure, medium contrast, warm-neutral white balance; only in the last shot one thin strip of pale daylight #EAF2F8 "
+               "enters beside the foil."),
+        staging=("High-angle three-quarter view from near the ceiling at the front left corner of the room, looking down: the bathtub full of "
+                 "orange-labeled cans runs diagonally across the middle; HERO_V1 stands on the floor at the right end of the tub, turned toward "
+                 "the camera in three-quarter view, both eyes visible, looking down at the cans and bending a little over the rim, his mitten "
+                 "hands holding the last can on the edge of the pile. ON SCREEN: the TV on the washing machine cut by the lower left corner, "
+                 "bathtub in the center, HERO_V1 at the right, the closed door at the right edge beside him."),
+        shots=[
+            "SHOT 1 (0.0-3.4s) — HIGH ANGLE, very slow push-in: HERO_V1 sets the last can on top of the pile with great care; it wobbles, he "
+            "holds one mitten hand over it until it stands still. Visible: HERO_V1.",
+            "SHOT 2 (3.4-10.0s) — EYE-LEVEL MEDIUM-WIDE from the front, static, the foil window above the tub between the pile and HERO_V1: he "
+            "takes one small step back, lets his arms hang and looks over his work like a proud general. After his line, at about 7.0s, the "
+            "upper corner of the foil slowly peels off the window by itself and folds down; a thin strip of daylight falls across his face. He "
+            "does not move; only his eyes go to the foil. Visible: HERO_V1.",
+        ],
+        lines=[("0.8-3.1", "HERO_V1", "calm, counting his treasure", "Four hundred cans. One bathtub."),
+               ("4.3-6.2", "HERO_V1", "proud, solemn, deadpan", "Bunker. Version one.")],
+        final=("Eye-level medium-wide: HERO_V1 standing still at the right of the full bathtub, a strip of daylight across his calm face, the "
+               "foil corner hanging down." + END_HOLD),
+        next_open=("that evening, an eye-level view from the front left of the same bathroom: HERO_V1 now sits inside the bathtub on top of the "
+                   "bean cans, and GRANDPA_G6 stands in the open doorway at the right of the screen, one mitten hand on the door."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME bathroom as the attached empty-room picture, high-angle "
+               "three-quarter view from near the ceiling at the front left, warm bulb light #FFD9A0. A white bathtub filled to the rim with "
+               "orange-labeled bean cans #E07A2F runs diagonally across the middle, foil-covered window above it, the black TV on the washing "
+               "machine cut by the lower left corner. Right, standing at the end of the tub beside the closed door: " +
+               HERO_SHORT + ", three-quarter view with both eyes visible, bending over the rim, his mitten hands holding one last can on the "
+               "pile. Nobody else. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 17
+        beat="Ветеранът на прага: „Son, what are you doing?“ — „Surviving.“ — „In the bathroom?“",
+        cast=["HERO_V1", "GRANDPA_G6"], loc=BUNKER, set_lock=True,
+        state=("The same evening. The neighbor from across the hall has heard cans rolling for hours and looks in; it is the first time we "
+               "meet him, and the first person who asks HERO_V1 a real question. State carried in: the bathtub is full of four hundred cans "
+               "and the foil is back in place over the whole window."),
+        props=("HERO_V1 wears nothing: no helmet, no gas mask. He sits inside the bathtub at the left of the screen on top of the bean cans, sunk to "
+               "his waist among them, and holds one bean can in both mitten hands. The wooden door now stands wide open. GRANDPA_G6 stands in the "
+               "doorway with one mitten hand on the edge of the open door; the hallway behind him is plain and warm. The washing machine, the TV "
+               "and the hanging helmet are outside the picture in every shot of this clip."),
+        light=("one bare warm ceiling bulb #FFD9A0 from above, a soft warm hallway glow #F3C98B behind GRANDPA_G6, soft shadows, medium-low "
+               "exposure, medium contrast, warm white balance."),
+        staging=("Eye-level medium-wide view from the front of the room: HERO_V1 is large in the bathtub at the left of the frame, his body and face "
+                 "turned toward the right of the screen in three-quarter view; GRANDPA_G6 stands farther back in the open doorway, turned "
+                 "three-quarter toward HERO_V1 and looking at him. The foil window is between them on the back wall. Both faces are fully "
+                 "visible, with clear space between the two bodies. ON SCREEN "
+                 "and CAMERA AXIS LOCK: HERO_V1 always on the left of the screen in the tub, GRANDPA_G6 always on the right in the doorway; "
+                 "nobody changes place."),
+        shots=[
+            "SHOT 1 (0.0-3.8s) — MEDIUM-WIDE TWO-SHOT, static: HERO_V1 carefully puts his can on the pile; GRANDPA_G6 watches from the doorway "
+            "and asks. HERO_V1 freezes with his mouth closed. Visible: HERO_V1, GRANDPA_G6.",
+            "SHOT 2 (3.8-6.6s) — MEDIUM on HERO_V1 from the same side, slow push-in: he raises his eyes from the cans to the doorway and answers "
+            "as if it were obvious. GRANDPA_G6 stays soft-focus in the doorway, mouth closed. Visible: HERO_V1, GRANDPA_G6 in the background.",
+            "SHOT 3 (6.6-10.0s) — MEDIUM-WIDE TWO-SHOT from the same side: GRANDPA_G6 looks slowly along the whole bathtub, up to the foil and "
+            "back, then asks softly; HERO_V1 lowers his eyes to the beans around him and says nothing. Visible: HERO_V1, GRANDPA_G6.",
+        ],
+        lines=[("0.9-3.0", "GRANDPA_G6", "gentle, puzzled, slow", "Son, what are you doing?"),
+               ("4.6-5.7", "HERO_V1", "completely serious, deadpan", "Surviving."),
+               ("7.4-8.8", "GRANDPA_G6", "soft, dry, kind", "In the bathroom?")],
+        final=("Medium-wide two-shot: HERO_V1 at the left, sitting among the bean cans with lowered eyes; GRANDPA_G6 at the right in the doorway, "
+               "one hand on the door, looking at him kindly." + END_HOLD),
+        next_open=("late at night, a low view at the height of the bathtub rim: the small black TV in the left foreground shows a glowing luxury "
+                   "underground bunker with a swimming pool; HERO_V1 sits in the bathtub full of cans at the right, lit by the screen."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME bathroom as the attached empty-room picture, eye-level "
+               "medium-wide from the front, warm bulb light #FFD9A0. Left, large: " + HERO_SHORT + ", sitting up to his waist among orange-labeled "
+               "bean cans #E07A2F inside the white bathtub, turned to the right in three-quarter view, both eyes visible, one can in both hands. Right, "
+               "farther back in the open doorway with one hand on the door: GRANDPA_G6 exactly as on his saved picture, the same smooth white #FFFFFF "
+               "toy-like figure, slightly shorter, ONE large round white medal on a wide ribbon on the chest. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 18
+        beat="Реклама по телевизора: бункер с басейн за $8 милиона. „Eight million dollars. With a pool.“ — „They get a pool. I get a bathtub with beans.“",
+        cast=["HERO_V1"], loc=BUNKER, set_lock=True,
+        state=("Late the same night. The TV that started everything now sells the solution, but only to other people. State carried in: the "
+               "old neighbor has just asked him why he is surviving in a bathroom; HERO_V1 had no answer."),
+        props=(HERO_IN_TUB + "One mitten hand rests on the cans, the other on the rim of the tub. The TV on the washing machine is on and plays a silent luxury "
+               "commercial: a huge elegant underground bunker with a glowing turquoise swimming pool #2FA7B8, palm trees, golden lamps "
+               "#F2C063 and no people at all; over the pool one large white price that reads exactly $8M and no other text."),
+        light=("dark night room; the turquoise and gold glow of the TV #2FA7B8 is the key light from the left on HERO_V1's face, the ceiling bulb "
+               "is off, faint silver glints from the foil, low exposure, medium-high contrast, cool white balance."),
+        staging=("Low view from the front at the height of the bathtub rim: the small black TV on the washing machine is large in the left "
+                 "foreground, turned three-quarter to the camera so that its picture is clearly readable; HERO_V1 sits in the bathtub at the right, "
+                 "facing the TV, his face in three-quarter view with both eyes visible, the foil window behind him. The door and the helmet are "
+                 "outside the picture. ON SCREEN and CAMERA AXIS LOCK: TV always at the left of the screen, HERO_V1 "
+                 "always at the right."),
+        shots=[
+            "SHOT 1 (0.0-3.4s) — LOW MEDIUM-WIDE, static: the commercial glides slowly over the turquoise pool; HERO_V1 stares at it without "
+            "blinking and reads the price aloud. Visible: the TV, HERO_V1.",
+            "SHOT 2 (3.4-7.5s) — MEDIUM on HERO_V1 from the same side, slow push-in, TV glow moving on his face: he looks at the TV, then slowly "
+            "down at the cans around him. Visible: HERO_V1.",
+            "SHOT 3 (7.5-10.0s) — LOW MEDIUM-WIDE as in shot 1: he leans back against the end of the tub and lays both arms along the rims, "
+            "exactly like a rich guest in a pool; one can rolls slowly down the pile and stops against his chest. He keeps his dignity. "
+            "Visible: the TV, HERO_V1.",
+        ],
+        lines=[("0.7-3.0", "HERO_V1", "quiet, impressed", "Eight million dollars. With a pool."),
+               ("3.8-7.3", "HERO_V1", "flat, dry, a little hurt", "They get a pool. I get a bathtub with beans.")],
+        final=("Low medium-wide: the pool glowing on the TV at the left; HERO_V1 at the right leaning back among the bean cans, arms on the "
+               "rims, like in a pool." + END_HOLD),
+        next_open=("later that night, a close view over HERO_V1's shoulder: a laptop on a wooden board across the bathtub shows BUNKERBRO_G8 "
+                   "talking straight to the viewer beside a price that reads $499."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME bathroom as the attached empty-room picture but dark at "
+               "night, low front view at bathtub-rim height. Left foreground, sharp: a small old black tube TV #1A1A1A on a white washing "
+               "machine, its screen glowing with a luxury underground bunker with a turquoise swimming pool #2FA7B8, palms and golden lamps, "
+               "one large white price $8M. Right: " + HERO_SHORT + ", sitting up to his waist among orange-labeled bean cans #E07A2F in the "
+               "bathtub, facing the TV, three-quarter view, both eyes visible, lit turquoise by the screen. No other text. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 19
+        beat="Курс за оцеляване за $499 с NFT на бункер. „I have five hundred left. It's a sign.“ Плаща.",
+        cast=["HERO_V1", "BUNKERBRO_G8"], loc=BUNKER, set_lock=True, set_extra=SET_NIGHT,
+        presence=("in the starting still — HERO_V1 is the only person physically in the room. BUNKERBRO_G8 appears ONLY as a video inside the "
+                  "laptop screen; he never leaves the screen. Nobody else enters or leaves. No unannounced extra and no second main hero."),
+        state=("Later the same night. HERO_V1 cannot afford the bunker with the pool, so the internet offers him something for people like him. "
+               "State carried in: he has no job, no savings and exactly five hundred dollars left."),
+        props=(HERO_IN_TUB + "A wooden board #A0703F lies across both rims of the tub in front of him with an open dark laptop #2A2D33 on it. The "
+               "laptop shows one plain white web page: a video of BUNKERBRO_G8 from the chest up in front of a raw concrete wall #6B7076 with one "
+               "amber lamp #E8A33D, under it one large black price that reads exactly $499 and one blank orange button #E07A2F; no other text. "
+               "The washing machine and the TV are outside the picture."),
+        light=("dark night room; the soft white glow of the laptop #EAF0F2 is the key light on HERO_V1 from the front, the ceiling bulb is off, "
+               "low exposure, medium-high contrast, cool-neutral white balance."),
+        staging=("Over-the-shoulder view from behind HERO_V1: his whole round head and his back are at the right of the frame, seen only from behind; "
+                 "the back of his head is one perfectly smooth, empty white ball. The laptop on the wooden board is sharp at the left of center, "
+                 "BUNKERBRO_G8 on it facing the viewer; orange cans around the board, the foil window and the door dark in the background. ON "
+                 "SCREEN: HERO_V1 at the right, the laptop at the left."),
+        shots=[
+            "SHOT 1 (0.0-5.3s) — OVER-THE-SHOULDER CLOSE on the laptop, very slow push-in: BUNKERBRO_G8 points one mitten hand straight at the "
+            "viewer and talks; HERO_V1 listens with a closed mouth, not moving. Visible: BUNKERBRO_G8 on the laptop, HERO_V1 from behind.",
+            "SHOT 2 (5.3-8.5s) — MEDIUM on HERO_V1 from the front over the back of the laptop lid: his face is lit by the screen; he thinks, tilts "
+            "his giant head slightly and speaks. Visible: HERO_V1, the back of the laptop.",
+            "SHOT 3 (8.5-10.0s) — CLOSE on the laptop from above: HERO_V1's right mitten hand presses the trackpad once; the orange button turns "
+            "into one big green check mark #34C759. Visible: the laptop, HERO_V1's right hand and arm.",
+        ],
+        lines=[("0.4-5.0", "BUNKERBRO_G8", "intense half-whisper, slow, selling",
+                "Survival course. Four hundred ninety-nine dollars. Free bunker NFT included."),
+               ("5.7-8.4", "HERO_V1", "thoughtful, then certain, deadpan", "I have five hundred left. It's a sign.")],
+        final=("Close from above: the laptop on the board with the big green check mark, HERO_V1's right mitten hand resting on the trackpad, "
+               "orange cans around." + END_HOLD),
+        next_open=("a moment later, a frontal close-up that is filled by the laptop screen: BUNKERBRO_G8 leans toward the viewer to begin lesson "
+                   "one; HERO_V1's two mitten hands rest at the lower left and lower right edges of the frame."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME bathroom as the attached empty-room picture, dark at night, "
+               "over-the-shoulder view. Right, only from behind: " + HERO_SHORT + ", sitting in the bathtub among "
+               "orange-labeled bean cans #E07A2F, the back of his head one smooth empty white ball. Center-left, sharp: an open dark laptop on a "
+               "wooden board across the tub, on its white page a video of BUNKERBRO_G8 exactly as on his saved picture, a smooth white #FFFFFF "
+               "toy-like figure with ONE big white tactical backpack, pointing at the viewer before a concrete wall, under it one black price "
+               "$499 and one blank orange button. No other text. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 20
+        beat="Урок 1: „Welcome, survivor. Lesson one: buy my second course.“ Героят бавно затваря лаптопа.",
+        cast=["HERO_V1", "BUNKERBRO_G8"], loc=BUNKER, set_lock=True, set_extra=SET_NIGHT_20,
+        presence=("in the starting still — HERO_V1 is the only person physically in the room, seen first only by his two mitten hands. "
+                  "BUNKERBRO_G8 appears ONLY as a video inside the laptop screen; he never leaves the screen. Nobody else enters or leaves. No "
+                  "unannounced extra and no second main hero."),
+        state=("One minute later. HERO_V1 has paid $499 and starts the course that will save his life. State carried in: he owns one dollar, four "
+               "hundred cans of beans and a picture of a bunker."),
+        props=(HERO_IN_TUB + "The open laptop #2A2D33 stands on the wooden board #A0703F across the tub; both his mitten hands rest on the front "
+               "corners of the laptop. The laptop shows a full-screen video of BUNKERBRO_G8 from the chest up in front of the concrete wall "
+               "#6B7076 with one amber lamp #E8A33D; no text, no name, no caption, no price, no button. The TV is off."),
+        light=("dark night room; the soft amber-gray glow of the laptop #D9CDB8 is the only key light, the ceiling bulb is off, low exposure, "
+               "medium-high contrast, warm-neutral white balance; when the lid closes the glow disappears and only a weak cool night glint "
+               "from the foil #C4C9CE remains, all shapes still readable."),
+        staging=("Frontal close-up from HERO_V1's point of view: the open laptop fills the middle of the frame, BUNKERBRO_G8 large in its screen facing "
+                 "the viewer, the foil window dark above it; HERO_V1's two simple white mitten hands, one smooth round shape with one thumb each, "
+                 "rest on the front corners of the laptop at the lower left and lower right. ON "
+                 "SCREEN: BUNKERBRO_G8 at the center inside the laptop. In shots 2 and 3 the camera is at the front of the room: laptop at the "
+                 "left, HERO_V1 at the right."),
+        shots=[
+            "SHOT 1 (0.0-4.8s) — FRONTAL CLOSE-UP on the laptop screen, static: BUNKERBRO_G8 leans toward the viewer, nods slowly and says his "
+            "line, then keeps looking at the viewer with a closed flat mouth. Visible: BUNKERBRO_G8 on the laptop, HERO_V1's two mitten hands.",
+            "SHOT 2 (4.8-7.4s) — MEDIUM on HERO_V1 from the front of the room, static: he sits among the cans, lit by the laptop, and stares at it. "
+            "Nothing moves except one slow blink. Mouth closed. Visible: HERO_V1, the laptop from the side.",
+            "SHOT 3 (7.4-10.0s) — same camera, no cut in position: his left mitten hand reaches to the top of the lid and closes the laptop very "
+            "slowly; the glow leaves his face; he stays sitting in the half-dark, looking straight ahead. Mouth closed. Visible: HERO_V1, the "
+            "closed laptop.",
+        ],
+        lines=[("0.6-4.5", "BUNKERBRO_G8", "intense half-whisper, warm and confident", "Welcome, survivor. Lesson one: buy my second course.")],
+        final=("Medium: HERO_V1 at the right in the half-dark bathtub full of cans, his left mitten hand on the closed laptop, eyes straight "
+               "ahead." + END_HOLD),
+        next_open=("the next windy morning on HERO_V1's small balcony high above the city: a large blue water-supply map lies unfolded over the "
+                   "railing, held by two bean cans; HERO_V1 stands beside it holding a small gray drone up in both mitten hands."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, frontal close-up from the viewer's own seat in a dark bathtub full of "
+               "orange-labeled bean cans #E07A2F: an open dark laptop #2A2D33 on a wooden board fills the middle of the picture. On its screen, chest up, "
+               "facing the viewer: BUNKERBRO_G8 exactly as on his saved picture, a smooth white #FFFFFF toy-like figure with ONE big white tactical "
+               "backpack, before a raw concrete wall with one amber lamp. At the lower left and right two simple smooth white mitten hands of "
+               "the main character, one round shape with one thumb each, rest on the front corners of the laptop. No text, price or watermarks. " + FRAME_END),
+    ),
+]
+
+# Free preparation pictures (Nano Banana, 0 credits), made before the starting frames of the day
+SHEET = ("Character turnaround sheet of exactly the same character as the reference portrait. One row of four full-body standing views at the "
+         "same height and scale, left to right: front, three-quarter, side profile, back. Same huge round head, same smooth matte #FFFFFF body "
+         "and same proportions in every view, with only this one white marker: {marker}. Relaxed neutral pose, arms at the sides, plain "
+         "light-grey background, soft even light. Between the eyes and the mouth the face is smooth and empty like an egg; the sides of the "
+         "head are smooth and empty. The back is completely smooth: no tail, no bump, no seam, no folds, no extra limb, no face on the back of "
+         "the head. No clothes other than the marker, no props, no text, no labels, no watermark.")
+PORTRAIT = ("Exactly the same character as in the attached picture: same huge round smooth white #FFFFFF head, same two small dark oval eyes "
+            "#222222, same short flat dark mouth #222222, same small smooth white torso and mitten hands. Add only ONE thing, in the same white "
+            "material: {marker}. {pose} Front view from the knees up, looking at the camera, plain light-grey background, soft even light. "
+            "Between the eyes and the mouth the face is smooth and empty like an egg; the sides of the head are smooth and empty. No wrinkles, "
+            "no hair, no eyebrows, no other clothes, no props, no text.")
+MEDAL = "one large round white medal on a short wide white ribbon on the upper left of the chest"
+PACK = ("one big white tactical backpack on the back with side pouches and one rolled white mat on top, its two white shoulder straps and one "
+        "chest strap with a buckle visible from the front")
+PREP = [
+    ("ДЕН 4: ПРАЗНАТА БАНЯ (room-bunker), образец за клипове 16–20",
+     "16:9 cinematic still, " + BUNKER["desc"].split(" Places never change")[0].replace("that HERO_V1 has turned into his private war bunker",
+     "turned into a homemade bunker").replace("his olive-green", "an olive-green").replace(" from his kitchen", "") +
+     " The TV is off. Eye-level wide view from the front of the room showing the whole bathtub, the washing machine at the left and the closed door "
+     "at the right. The room is EMPTY: no people, no characters. Soft warm light, rich cinematic 3D textures. No text or watermarks."),
+    ("ДЕН 4: GRANDPA_G6, PORTRAIT", PORTRAIT.format(marker=MEDAL, pose="He is a little shorter and stands slightly stooped, calm and kind.")),
+    ("ДЕН 4: GRANDPA_G6, BODY", SHEET.format(marker=MEDAL)),
+    ("ДЕН 4: BUNKERBRO_G8, PORTRAIT", PORTRAIT.format(marker=PACK, pose="He stands very straight and confident.")),
+    ("ДЕН 4: BUNKERBRO_G8, BODY", SHEET.format(marker=PACK)),
+]
+
 # ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
 OUTLINE = [
     "Разпит, нощ. Детективът нарежда снимки: боб, арбалет, дрон, картата на водопровода. „I was preparing.“ — „For what?“ — „The news.“",
@@ -890,6 +1140,7 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
+PROGRESS[3] = (4, "16–20", "готово (25.12.2026): в `WW3-FULL.mp4`, 2:30–3:20; 5 от 5 дословно (Whisper), 19 и 20 са поправени без кредити", "Нови персонажи: GRANDPA_G6 (Enceladus), BUNKERBRO_G8 (Umbriel). Петте клипа са в една стая, затова към кадрите се дава и картинка на празната баня. Клиповете се пускат един по един, по реда на историята.")
 PROGRESS[2] = (3, "11–15", "готово (23.12.2026): в `WW3-FULL.mp4`, 1:40–2:30", "Нов персонаж: TRAINER_G5 (Fenrir). 5 × 10 кредита. Кадри 12–15 са поправени с редакция в Nano Banana 3 (0 кредита).")
 PROGRESS[1] = (2, "6–10", "готово (23.12.2026): в `WW3-FULL.mp4`, 0:50–1:40",
                "Нови персонажи: CASHIER_G3 (Callirrhoe), SELLER_G4 (Algieba). Flow спря безплатните снимки („usage limit“), затова "
@@ -911,7 +1162,7 @@ CAST_ROWS = [
     ("TRAINER_G5", "фитнес инфлуенсърът", "бяла лента на челото"),
     ("GRANDPA_G6", "съседът ветеран", "един бял медал"),
     ("DETECTIVE_G7", "детективът", "бяла федора"),
-    ("BUNKERBRO_G8", "продавачът на курсове за оцеляване", "бяла тактическа раница"),
+    ("BUNKERBRO_G8", "продавачът на курсове за оцеляване", "голяма бяла тактическа раница с навита постелка"),
     ("PRODUCER_G9", "продуцентката", "бяла слушалка"),
     ("OFFICER_G10", "униформената полицайка", "бяла фуражка"),
 ]
@@ -925,6 +1176,7 @@ RULES = [
     "Героят може да слага каската и противогаза и да носи гривната на глезена (разрешено от потребителя на 22.12.2026, изключение от master prompt-а). Слага ги само в клиповете, в които промптът го казва; иначе е без нищо.",
     "Flow: проектът „WW3 Could Start Any Minute“ (акаунтът, с който потребителят влиза сам). Героите са запазени там като персонажи (Create character) с образ и глас от Flow: HERO_V1 = Achird, DETECTIVE_G7 = Algenib, ANCHOR_G1 = Charon, BOSS_G2 = Puck (22.12.2026). За следващите: CASHIER_G3 = Callirrhoe, SELLER_G4 = Algieba, TRAINER_G5 = Fenrir, GRANDPA_G6 = Enceladus, BUNKERBRO_G8 = Umbriel, PRODUCER_G9 = Zephyr, OFFICER_G10 = Kore.",
     "Видео във Flow: Omni 1.2 Flash, 360p, 10 сек, x1 = 10 кредита. Началните кадри: Nano Banana 3, x1, 0 кредита, с персонажите като съставки. Ако гласовете пак се разминават, след всеки ден се уеднаквяват с `voice-fix/` (Seed-VC).",
+    "От клип 16 (правила от 24–25.12.2026): без нос и без уши (FACE AND BODY RULE и преглед на картинките отблизо преди кредити), светлината стои и най-горе в промпта, след последната дума има поне половин секунда тишина, клиповете се пускат един по един и по реда на историята.",
     "След всеки ден: новите клипове се добавят към пълния клип `WW3-FULL.mp4`, обновена таблица на напредъка и нов Word файл.",
 ]
 
@@ -936,15 +1188,28 @@ BACK_RULE = (" BACK VIEW RULE: seen from behind, every character has a completel
              "sheet saved with each character.")
 
 
+# From clip 16 on (rules of 24-25.12.2026): no nose and no ears, light also at the top of the prompt, silence after the last word.
+FACE_RULE = ("FACE AND BODY RULE, the most important rule of this clip: every character is a smooth white toy-like figure, exactly as on the saved "
+             "character pictures, never a real person. Between the eyes and the mouth the surface is smooth and empty like an egg; the sides of the "
+             "head are one smooth empty curve. One single material, pure white #FFFFFF, from head to feet: no skin color, no wrinkles, no hair, no "
+             "separate fingers, no clothes and no shoes; only the one approved marker is worn. A closer view shows exactly the same simple face, only "
+             "bigger, with no new detail.")
+SPEECH_RULE = (" SPEAKER RULE: every line is spoken only by the character named in it, and everybody else keeps a closed, still mouth during that line. "
+               "Nobody speaks before the first line, between the lines or after the last line; no other words are added.")
+
+
 def video_prompt(i, c):
     n = i + 1
+    new = n >= 16
     start, end = i * 10, n * 10
     speakers = list(dict.fromkeys(w for _, w, _, _ in c["lines"]))
     nxt = (f"NEXT CLIP (Clip {n + 1}) — INDEPENDENT STARTING-FRAME SPECIFICATION (a freshly composed opening, not a copy of "
            f"this clip's last image): {c['next_open']}")
     return [
         OPENING,
-        FORMAT.format(shots=len(c["shots"])),
+        *([FACE_RULE] if new else []),
+        *([SET_LOCK + c.get("set_extra", "")] if c.get("set_lock") else []),
+        FORMAT.format(shots=len(c["shots"])) + (f" LIGHT, must match the starting frame in every shot: {c['light']}" if new else ""),
         ASK,
         f"STORY POSITION: Clip {n} of {N}, timeline {ts(start)}-{ts(end)} of the {N * 10}-second story \"{TITLE}\". "
         f"Story so far: {c['state']}",
@@ -959,9 +1224,10 @@ def video_prompt(i, c):
         "SETTING / PROPS / CURRENT STATES: " + c["loc"]["desc"] + " Props and states now: " + c["props"],
         COLOR_LOCK.format(palette=c["loc"]["palette"], light=c["light"]),
         "SPATIAL STAGING / NO-MORPHING BLOCK AT 0.0s: " + c["staging"],
-        NO_MORPH + (BACK_RULE if n >= 16 else ""),
+        NO_MORPH + (BACK_RULE if new else ""),
         "TIMED SHOTS (exactly 10.0 seconds in total): " + " ".join(c["shots"]),
-        DIALOGUE_HEAD + " " + " ".join(f'{t}s | {w} (voice {w}) | {tone} | "{line}"' for t, w, tone, line in c["lines"]),
+        DIALOGUE_HEAD + " " + " ".join(f'{t}s | {w} (voice {w}) | {tone} | "{line}"' for t, w, tone, line in c["lines"])
+        + (SPEECH_RULE if new else ""),
         "FINAL FRAME OF THIS CLIP: " + c["final"],
         nxt,
         CLOSING,
@@ -984,6 +1250,9 @@ md += ["", f"## Промптовете (написани: клипове 1–{le
 for i, c in enumerate(CLIPS):
     md += [f"### CLIP {i + 1} OF {N} — VIDEO PROMPT ({ts(i * 10)}–{ts(i * 10 + 10)})", "", "```", "\n\n".join(video_prompt(i, c)),
            "```", "", f"### CLIP {i + 1} — STARTING FRAME PROMPT (EXTERNAL IMAGE TOOL)", "", "```", c["frame"], "```", ""]
+md += ["## Подготовка: картинки без кредити", ""]
+for t, p in PREP:
+    md += [f"### {t}", "", "```", p, "```", ""]
 (HERE / f"{STEM}.md").write_text("\n".join(md), encoding="utf-8")
 
 E = html.escape
@@ -1001,6 +1270,9 @@ for i, c in enumerate(CLIPS):
     h.append(f"<h2>CLIP {i + 1} OF {N} — VIDEO PROMPT ({ts(i * 10)}–{ts(i * 10 + 10)})</h2>")
     h += [f"<p>{E(p)}</p>" for p in video_prompt(i, c)]
     h.append(f"<h3>CLIP {i + 1} — STARTING FRAME PROMPT (EXTERNAL IMAGE TOOL)</h3><p>{E(c['frame'])}</p>")
+h.append("<h2>Подготовка: картинки без кредити</h2>")
+for t, p in PREP:
+    h.append(f"<h3>{E(t)}</h3><p>{E(p)}</p>")
 h.append("</body></html>")
 (HERE / f"{STEM}.html").write_text("\n".join(h), encoding="utf-8")
 print("written", STEM, "clips:", len(CLIPS))

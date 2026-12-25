@@ -60,11 +60,11 @@ def script_lines(doc):
 def words(s):
     """Думите без пунктуация; числата винаги с цифри, защото Whisper пише „400“ и „40%“ вместо „four hundred“ и „forty percent“."""
     s = re.sub(r"(\d),(?=\d{3})", r"\1", s.replace("’", "'")).replace("World War III", "World War 3")
-    s = re.sub(r"\$(\d+)", r"\1 dollars", s).replace("%", " percent")
+    s = re.sub(r"\$(\d+)( million| billion)?", r"\1\2 dollars", s).replace("%", " percent")
     res, num = [], None  # num: числото, което се събира в момента
     for w in re.findall(r"[a-z0-9']+", s.lower()):
-        if w in TENS and num is None:
-            num = TENS[w]
+        if w in TENS and (num is None or (num and num % 100 == 0)):  # „four hundred ninety-nine“ = 499
+            num = (num or 0) + TENS[w]
         elif w in ONES and (num is None or (num >= 20 and num % 10 == 0 and 0 < ONES[w] < 10)):
             num = (num or 0) + ONES[w]
         elif w in ("hundred", "thousand") and (num is not None or (res and res[-1].isdigit())):
