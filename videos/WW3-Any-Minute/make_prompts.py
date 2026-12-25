@@ -1050,6 +1050,244 @@ CLIPS += [
     ),
 ]
 
+# ---------------------------------------------------------------- day 5 (25.12.2026): clips 21-25, no new characters
+GASMASK_ON = ("HERO_V1 WEARS the black rubber gas mask #1E1E1E from the weapons shop (story prop approved by the user) and nothing else, no helmet: "
+              "it covers the front of his enormous round white head from just above the eyes to the chin, with two large round clear lenses through "
+              "which both his oval eyes are plainly visible, one short round dark-olive filter #4F5630 at the lower front, and two thin black straps around the smooth white head; his "
+              "head stays exactly as big, round and white as always. His mouth is hidden behind the mask, so his words are shown only by tiny nods "
+              "of the head, and his voice sounds clear and close.")
+HELMET_FACE = " In this clip HERO_V1 also wears his olive-green helmet; it is the only extra thing on any character."
+MASK_FACE = " In this clip HERO_V1 also wears his black gas mask; it is the only extra thing on any character."
+BALCONY = dict(
+    desc=("realistic dimensional 3D small city-apartment balcony on a high floor on a bright windy morning: a solid chest-high parapet of pale "
+          "gray concrete #B7B2A8 with a flat top as wide as a shelf, a floor of small terracotta tiles #A8644A, one clay pot with a dry little "
+          "plant in the right corner beside a smooth pale wall, and behind the parapet the open sky #BFD3DF with fast small clouds and a wide view over the rooftops #8C8F94 "
+          "of the city far below; no legible signs or words anywhere. A large unfolded paper map of the city's water supply lies over the flat top of the "
+          "parapet and hangs down on the inner side: light-blue paper #8FCBE8 with darker blue lines and round basins #2F6DB5, no words on it, "
+          "held in place by two bean cans with orange labels #E07A2F. Places never change: the parapet runs across the back of the picture, the "
+          "map lies on it at the left of the screen, HERO_V1 stands at the right of the screen."),
+    palette=("concrete #B7B2A8, floor tiles #A8644A, sky #BFD3DF, rooftops #8C8F94, map paper light blue #8FCBE8 and map lines #2F6DB5, bean-can "
+             "labels orange #E07A2F, drone dark gray #5A5F65, controller black #1E1E24, helmet olive #556B2F, basin water turquoise #3BA7B5"),
+)
+GARDEN_STORE = dict(
+    desc=("realistic dimensional 3D large bright garden store in the late morning: smooth gray concrete floor #A9A59B, tall green metal racks "
+          "#4C7A4A with terracotta pots #C0673E, and rows of green seedlings, daylight #F1F4EE through a glass roof with gray steel beams, one white-gray self-checkout post "
+          "#D9DDDE with a blank touch screen that shows only one big green button #34C759 and one big gray button, a small card reader "
+          "beside it, and one round black security camera #1C1C1E with a tiny red light on a steel beam under the roof; no legible signs, prices or words anywhere. Places "
+          "never change: the self-checkout post stands at the left of the screen, HERO_V1 and his flat metal cart at the right."),
+    palette=("floor #A9A59B, racks green #4C7A4A, terracotta #C0673E, leaves #5E8C4A, daylight #F1F4EE, checkout post #D9DDDE, button green "
+             "#34C759, flat cart metal #8C9196, fuel cans red #D32F2F, sacks cream #E9DFC7 with green leaf #4A8C3F, camera #1C1C1E, phone #1E1E24"),
+)
+STATION_SIDE = dict(
+    desc=("realistic dimensional 3D police detective's office corner at night, the same office as before: blue-gray walls #56626E, a worn wooden "
+          "desk #6E5138 with one bulky black computer monitor #1C1C1E, a black metal desk lamp #2B2B2B with warm light #FFCF8F, a plain mug, stacks of "
+          "folders and blank papers, gray metal filing cabinets #5A6066, a night window with dark blinds #2E3640 behind the monitor and a brown cork board #8A6440 with the edge of one pinned photo behind DETECTIVE_G7; no legible signs or words "
+          "anywhere. This time the room is seen from the other side of the desk, so the detective's face is visible. "
+          "Places never change: the monitor stands at the left of the screen, the lamp in the middle, DETECTIVE_G7 is behind the desk at the right."),
+    palette=("walls #56626E, desk #6E5138, monitor #1C1C1E, lamp metal #2B2B2B, lamp light #FFCF8F, cabinets #5A6066, icon gray #8A8F94, alarm red "
+             "#D32F2F, blinds #2E3640, cork board #8A6440, folders #B79A63"),
+)
+HALLWAY = dict(
+    desc=("realistic dimensional 3D narrow hallway of an old apartment building at night: plain warm beige walls #D9C3A0, dark wooden baseboards "
+          "#5B4030, a brown wooden floor #8A6B52 with one long plain beige carpet runner #B8A483, one round ceiling lamp with warm light #FFD9A0, wooden apartment doors "
+          "#8A5A34 in both side walls and one pale closed door at the far end; everything clean and tidy; no numbers, no legible "
+          "signs or words anywhere. Places never change: HERO_V1's door is in the left wall near the camera, GRANDPA_G6's door is in the right "
+          "wall farther back."),
+    palette=("walls #D9C3A0, baseboards #5B4030, floor #8A6B52, carpet runner #B8A483, doors #8A5A34, lamp light #FFD9A0, gas mask black #1E1E1E and filter olive #4F5630"),
+)
+
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 21
+        beat="Балконът: картата на водопровода е разгърната на парапета, героят праща дрона на разузнаване. „Scout one. Go find the enemy.“ Вятърът го отнася. „Wrong way. Unless it knows something.“",
+        cast=["HERO_V1"], loc=BALCONY, face_extra=HELMET_FACE,
+        set_text=("SET LOCK: one attached picture is the starting frame with HERO_V1. Another shows the SAME balcony EMPTY and is used only for the "
+                  "set: copy its concrete parapet, floor, map with the two bean cans and view over the city. There is only one balcony, one parapet and one "
+                  "map; nothing is redesigned, doubled, moved or added in any shot."),
+        state=("The next windy morning. The survival course taught HERO_V1 nothing, so he starts his own military reconnaissance. State carried in: "
+               "the bathroom is a bunker full of beans, he has one dollar left, and weeks ago, before the money ran out, he also bought a small drone "
+               "and got a free paper map of the city's water supply so that he would know where the water is."),
+        props=(HELMET_STILL_ON + " A small flat black controller #1E1E24 with two small sticks is in his left mitten hand at the start and never leaves his "
+               "hands. One small dark-gray drone #5A5F65 with four rotors stands on the flat top of the parapet between the map and HERO_V1. "
+               "There is exactly one drone, one controller and one map."),
+        light=("bright cool morning daylight #EEF3F6 from the upper left, thin fast clouds, soft shadows, medium-bright exposure, medium contrast, "
+               "neutral-cool white balance."),
+        staging=("Eye-level medium-wide view from the inner corner of the balcony: the parapet runs across the back of the picture; the blue map with the "
+                 "two bean cans is on it at the left, the drone stands on it in the middle, HERO_V1 stands at the right, turned three-quarter toward "
+                 "the drone and the camera, both eyes visible, the controller in his left mitten hand, his right mitten hand raised to the edge of his helmet "
+                 "in a small salute. ON SCREEN and CAMERA AXIS LOCK: map at the left, drone in the middle, HERO_V1 at the right; the camera "
+                 "always stays inside the balcony on this same side."),
+        shots=[
+            "SHOT 1 (0.0-3.5s) — MEDIUM-WIDE, static: HERO_V1 salutes the drone and gives the order; the four rotors start to spin and the drone "
+            "rises slowly until it hovers above the parapet. Visible: HERO_V1, the drone.",
+            "SHOT 2 (3.5-6.6s) — WIDER view from the same corner: a strong gust comes from the left; the map flaps under its two cans; the drone is "
+            "carried sideways past HERO_V1's side of the picture and away over the rooftops to the right, smaller and smaller. HERO_V1, both hands on the controller, "
+            "leans with his whole body to the left, as if that could help. Mouth closed. Visible: HERO_V1, the drone.",
+            "SHOT 3 (6.6-10.0s) — MEDIUM on HERO_V1 from the same side, static: he slowly stands straight again, looks after the drone toward the right "
+            "of the screen and speaks; then he keeps looking, one corner of the map still flapping. Visible: HERO_V1.",
+        ],
+        lines=[("0.7-2.9", "HERO_V1", "quiet commander, completely serious", "Scout one. Go find the enemy."),
+               ("7.0-9.2", "HERO_V1", "flat, then thoughtful, deadpan", "Wrong way. Unless it knows something.")],
+        final=("Medium: HERO_V1 in his helmet at the right of the screen, the controller in his mitten hands, looking into the empty sky after "
+               "the drone." + END_HOLD),
+        next_open=("a minute later on the same balcony, a high three-quarter close view: HERO_V1 holds the controller flat in both mitten hands, its screen now "
+                   "shows the drone's picture of two round turquoise water basins seen from the air."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, on the SAME balcony as the attached empty-balcony picture, eye-level medium-wide "
+               "from its inner corner, bright windy morning. A solid pale concrete parapet runs across the back, wide city view behind it. Left: a light-blue "
+               "paper map #8FCBE8 with blue lines spread over the parapet, held by two orange-labeled bean cans. Middle: one small dark-gray "
+               "drone standing on the parapet. Right: " + HERO_SHORT_HELMET + ", three-quarter view with both eyes visible, a black controller in his left "
+               "mitten hand, his right mitten hand saluting at the edge of the helmet. Nobody else. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 22
+        beat="Екранът на дистанционното: „Finally. A pool.“ — „Wait. That's the city's water.“ — „Come back. Come back!“ Охранителната камера на пречиствателната станция се обръща към дрона.",
+        cast=["HERO_V1"], loc=BALCONY, face_extra=HELMET_FACE,
+        set_text=("SET LOCK: in shots 1 and 2 everything happens in the same corner of the same balcony as in the starting frame: the concrete parapet, the blue "
+                  "map with its two bean cans, the terracotta floor and a little of the city rooftops, nothing else. Shot 3 is the full picture from the flying drone."),
+        state=("One minute later. The wind has carried the drone across the whole city, straight to the one place it should never film. State carried in: "
+               "HERO_V1 still stands on the balcony with the controller; the drone no longer obeys him."),
+        props=(HELMET_STILL_ON + " He holds the black controller #1E1E24 flat in front of his chest in both mitten hands; it has one wide bright glowing screen and "
+               "two small round sticks. The screen shows the live picture from the drone, very high above the city's water station: two big round turquoise water basins #3BA7B5 "
+               "side by side on green lawn, a few tiny gray flat roofs, a thin gray road and tiny trees; no words, no numbers, no icons. On the blue map "
+               "beside him the same two circles are drawn."),
+        light=("bright cool morning daylight #EEF3F6 from the upper left, soft shadows, medium-bright exposure, medium contrast, neutral-cool white "
+               "balance; the screen is bright and clearly readable."),
+        staging=("High three-quarter close view, the camera a little above HERO_V1's head height at the front left, looking down: the controller with its "
+                 "bright screen is large in the lower left foreground, tilted toward the camera; HERO_V1's face under the helmet is large at the right, looking down at the screen, "
+                 "three-quarter view with both eyes visible; a piece of the blue map on the parapet is behind him. ON SCREEN and CAMERA AXIS "
+                 "LOCK: controller screen at the lower left, HERO_V1's face at the right."),
+        shots=[
+            "SHOT 1 (0.0-3.3s) — HIGH THREE-QUARTER CLOSE, static: the picture of the two turquoise basins drifts slowly on the screen; HERO_V1 watches them and is "
+            "happy for a moment. Visible: HERO_V1, the controller.",
+            "SHOT 2 (3.3-8.2s) — MEDIUM on HERO_V1 from the same side: he looks from the screen to the two circles on the map beside him and back to "
+            "the screen; he understands; he pushes both sticks again and again and calls into the controller. Visible: HERO_V1, the controller, the map.",
+            "SHOT 3 (8.2-10.0s) — FULL PICTURE FROM THE DRONE, nobody in it: the two round basins below, and in front a white security camera on "
+            "a pole that slowly turns and looks straight into the lens. Then nothing moves. Silent.",
+        ],
+        lines=[("0.8-2.2", "HERO_V1", "quiet, pleased, deadpan", "Finally. A pool."),
+               ("4.0-5.8", "HERO_V1", "slowly understanding", "Wait. That's the city's water."),
+               ("6.3-7.8", "HERO_V1", "worried, calling a little louder, never shouting", "Come back. Come back!")],
+        final=("The drone's picture: the white security camera on its pole looks straight into the lens, the turquoise basins behind it." + END_HOLD),
+        next_open=("later that morning in a big bright garden store, a low view beside a self-checkout post: HERO_V1, now without his helmet, stands at the "
+                   "right with a flat metal cart that carries red fuel cans and cream sacks."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, on the SAME balcony and with the SAME character as in the attached picture, high "
+               "three-quarter close view looking down from the front left. Large in the lower left foreground: a black controller with two small sticks and one "
+               "wide softly glowing screen that shows a drone view from very high above: two round turquoise water basins #3BA7B5 on green grass with tiny gray roofs and trees. Right, holding it in both mitten "
+               "hands and looking down at it: " + HERO_SHORT_HELMET + ", three-quarter view with both eyes visible. Behind him a piece of a light-blue "
+               "paper map on a concrete parapet and a little of the city. Nobody else. No text or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 23
+        beat="Магазинът за градината, каса на самообслужване: „Gas for the generator. Fertilizer for the victory garden.“ — „Pay later. If there is a later.“ Маха приятелски на охранителната камера.",
+        cast=["HERO_V1"], loc=GARDEN_STORE,
+        state=("Later the same morning. HERO_V1 prepares for the time after the war: light and vegetables. Every single thing he buys is innocent; "
+               "together they look terrible. State carried in: he has one dollar left, his drone is lost over the city's water station and a camera "
+               "there has seen it."),
+        props=("HERO_V1 wears nothing: no helmet, no gas mask. In front of him stands a flat metal cart #8C9196 with a tight group of four plain red plastic fuel cans "
+               "#D32F2F and a neat pile of cream sacks of plant food #E9DFC7 with one printed green leaf #4A8C3F and no words. He "
+               "holds his dark phone #1E1E24 in the mitten hand nearer to the checkout post. His other mitten hand is free."),
+        light=("bright soft daylight #F1F4EE through the glass roof, soft shadows, medium-bright exposure, low-medium contrast, neutral white balance; "
+               "the same light in the last shot."),
+        staging=("Low medium-wide view at cart height from the front: the self-checkout post with its blank screen stands at the left, turned three-quarter "
+                 "to the camera; HERO_V1 stands behind the handle of his flat cart at the right, his body and face in three-quarter view toward the post, both eyes visible; the red "
+                 "cans and the sacks are clearly readable between them. ON SCREEN and CAMERA AXIS LOCK: checkout post at the left, cart in "
+                 "the middle, HERO_V1 at the right."),
+        shots=[
+            "SHOT 1 (0.0-4.7s) — LOW MEDIUM-WIDE, static: HERO_V1 politely explains his shopping to the machine; he pats the nearest red can, then the "
+            "top sack. The screen does not react. Visible: HERO_V1, the cart, the checkout post.",
+            "SHOT 2 (4.7-7.9s) — MEDIUM on HERO_V1 and the post from the same side: he reads the screen, thinks for a moment, speaks, and touches his "
+            "phone to the card reader; the green button lights up. Visible: HERO_V1, the checkout post.",
+            "SHOT 3 (7.9-10.0s) — HIGH ANGLE from the ceiling security camera, wide and completely still: HERO_V1 beside his cart notices the camera, looks straight up into it and "
+            "waves his free mitten hand like a friendly neighbor. Mouth closed. Visible: HERO_V1, the cart.",
+        ],
+        lines=[("0.8-4.3", "HERO_V1", "polite, explaining, completely sincere", "Gas for the generator. Fertilizer for the victory garden."),
+               ("5.1-7.5", "HERO_V1", "reading, a small pause, dry", "Pay later. If there is a later.")],
+        final=("High angle from the security camera: HERO_V1 beside the cart with the red cans and the sacks, looking up into the lens, his free mitten "
+               "hand raised in a friendly wave." + END_HOLD),
+        next_open=("that night in the police station, a low view from the end of the desk: a bulky monitor at the left shows exactly this picture of the waving "
+                   "HERO_V1 with six gray icons around it; DETECTIVE_G7 sits behind the desk at the right, lit by the screen."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, low medium-wide view at cart height in a large bright garden store with green racks, "
+               "terracotta pots and seedlings, daylight through a glass roof. Left: a white-gray self-checkout post with a blank screen that shows only one green and "
+               "one gray button. Middle: a flat metal cart with a group of plain red plastic fuel cans and a pile of cream sacks with one printed green "
+               "leaf. Right, standing behind the cart: " + HERO_SHORT + ", three-quarter view toward the post with both eyes visible, a dark phone in the "
+               "mitten hand nearer to the post. Nobody else. No text, prices or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 24
+        beat="Участъкът, нощ: иконите на покупките светват в червено около снимката на героя, който маха. „Fuel. Fertilizer. A drone over the water plant.“ — „Get the car.“ Детективът смъква федората над очите.",
+        cast=["HERO_V1", "DETECTIVE_G7"], loc=STATION_SIDE,
+        presence=("in the starting still — DETECTIVE_G7 is the only person physically in the room. HERO_V1 appears ONLY as a small still photo on the monitor; "
+                  "he never moves, never leaves the screen and never speaks. Nobody else enters or leaves. No unannounced extra and no second main hero."),
+        state=("The same night. The computer has put HERO_V1's shopping together, and it does not know what a joke is. The danger becomes real. State carried in: "
+               "DETECTIVE_G7 already has two photos of the helmet guy on his cork board; today a drone was filmed over the city's water station "
+               "and this man bought fuel and fertilizer."),
+        props=("The dark monitor shows one still photo in the middle: HERO_V1 without a helmet behind a flat cart with red fuel cans and cream sacks, seen from "
+               "above, waving at the camera. Beside the photo are six simple flat picture icons, three on its left (a bean can, a crossbow, a drone) and three on its right "
+               "(a fuel can, a sack with a leaf, a folded map); all six are gray at the start; no words, letters or numbers. DETECTIVE_G7's white fedora sits on his head, pushed a little "
+               "back; both his mitten hands lie flat on the desk."),
+        light=("dark office at night; the cool gray glow of the monitor on DETECTIVE_G7's face that turns red #D32F2F step by step with the icons, one warm desk "
+               "lamp #FFCF8F between them, low exposure, high contrast, cool-neutral white balance; the red is only light, his body stays white."),
+        staging=("Low view from the end of the desk at desk height: the bulky monitor is large in the left foreground, turned three-quarter to the camera so that its "
+                 "picture is clearly readable; DETECTIVE_G7 sits behind the desk at the right, facing the monitor, his face in three-quarter view with both eyes "
+                 "visible. ON SCREEN and CAMERA AXIS LOCK: monitor always at the left, DETECTIVE_G7 always at the right."),
+        shots=[
+            "SHOT 1 (0.0-3.2s) — LOW MEDIUM-WIDE, static: the six gray icons turn red one after the other around the photo of the waving hero; DETECTIVE_G7 does "
+            "not move, mouth closed. Visible: DETECTIVE_G7, the monitor.",
+            "SHOT 2 (3.2-7.3s) — MEDIUM on DETECTIVE_G7 from the same side, slow push-in, red light on his face: he reads the icons aloud, slowly, one by one. "
+            "Visible: DETECTIVE_G7.",
+            "SHOT 3 (7.3-10.0s) — LOW MEDIUM-WIDE as in shot 1: DETECTIVE_G7 stands up, pulls the brim of his fedora down over his eyes with his right mitten "
+            "hand and gives the order without looking away from the monitor; then he stands still. On the monitor the hero still waves in his photo. Visible: "
+            "DETECTIVE_G7, the monitor.",
+        ],
+        lines=[("3.5-6.9", "DETECTIVE_G7", "low, slow, heavy, one item at a time", "Fuel. Fertilizer. A drone over the water plant."),
+               ("8.1-9.0", "DETECTIVE_G7", "quiet, final", "Get the car.")],
+        final=("Low medium-wide: the friendly waving photo of HERO_V1 at the left with six red icons around it; DETECTIVE_G7 standing at the right, fedora "
+               "low over his eyes." + END_HOLD),
+        next_open=("an hour later in a narrow warm hallway of an old apartment building: HERO_V1 with the gas mask on his face stands in his open door at the "
+                   "left; DETECTIVE_G7 stands in front of him; GRANDPA_G6 looks out of his own door farther back at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME dark police office as in the attached picture but seen from the other end of the desk, "
+               "low view at desk height. Left foreground, large and readable: a bulky black monitor that shows one still photo seen from above: "
+               + HERO_SHORT + ", with a perfectly round ball-shaped head, waving behind a flat cart with red plastic fuel cans and cream sacks; six flat gray icons, on its left can, crossbow, "
+               "drone, on its right fuel can, sack with a leaf, folded map. Right, sitting behind the wooden desk and facing the monitor: DETECTIVE_G7 exactly as on his "
+               "saved picture, a smooth white #FFFFFF toy-like figure with ONE white fedora, three-quarter view, both eyes visible. No words, numbers or watermarks. " + FRAME_END),
+    ),
+    dict(  # ------------------------------------------------------------ 25
+        beat="Вратата, нощ: „Password?“ — „Police.“ — „That's… correct.“ — „Can I bring beans?“ Ветеранът гледа от вратата си.",
+        cast=["HERO_V1", "DETECTIVE_G7", "GRANDPA_G6"], loc=HALLWAY, face_extra=MASK_FACE,
+        presence=("in the starting still — HERO_V1, DETECTIVE_G7 and, small in the background, GRANDPA_G6. All three stay visible in every wide shot. Nobody else "
+                  "enters or leaves. No unannounced extra and no second main hero."),
+        state=("One hour later, late at night. The arrest that leads back to the first scene of the film. State carried in: DETECTIVE_G7 thinks he has found a "
+               "dangerous man; HERO_V1 thinks somebody has finally come to join his bunker."),
+        props=(GASMASK_ON + " HERO_V1 holds nothing. DETECTIVE_G7 wears only his white fedora and holds nothing. GRANDPA_G6 wears only his round white medal and "
+               "stands half behind the edge of his door, his arms hanging. HERO_V1's door stands open, GRANDPA_G6's door is half open."),
+        light=("one warm round ceiling lamp #FFD9A0 from above, soft shadows, medium-low exposure, "
+               "medium contrast, warm white balance."),
+        staging=("Eye-level medium-wide view along the hallway: HERO_V1 stands in his open doorway at the left of the frame, near the camera, turned three-quarter toward "
+                 "DETECTIVE_G7; DETECTIVE_G7 stands in the middle of the hallway, right of center, turned three-quarter toward HERO_V1, his face "
+                 "visible under the brim; GRANDPA_G6 stands small in his half-open door at the far right, looking at them. Clear space "
+                 "between all three bodies. ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the left, DETECTIVE_G7 always right of center, GRANDPA_G6 "
+                 "always at the far right in the back; nobody changes place."),
+        shots=[
+            "SHOT 1 (0.0-3.6s) — MEDIUM-WIDE, static: HERO_V1 looks up at DETECTIVE_G7 through the round lenses and asks for the password; DETECTIVE_G7 answers "
+            "with one word and does not blink. Visible: HERO_V1, DETECTIVE_G7, GRANDPA_G6 in the back.",
+            "SHOT 2 (3.6-6.5s) — MEDIUM on HERO_V1 from the same side: a long pause; his eyes move left and right behind the lenses while he thinks about it; "
+            "then he answers honestly. Visible: HERO_V1, DETECTIVE_G7's shoulder at the right edge, mouth not visible.",
+            "SHOT 3 (6.5-10.0s) — MEDIUM-WIDE as in shot 1: DETECTIVE_G7 calmly lays one mitten hand on HERO_V1's shoulder; HERO_V1 looks at the hand, then "
+            "up at him, and asks his last question. Nobody answers. In the back GRANDPA_G6 slowly lowers his eyes. Visible: HERO_V1, DETECTIVE_G7, GRANDPA_G6.",
+        ],
+        lines=[("0.9-1.7", "HERO_V1", "quiet, strict, from behind the mask", "Password?"),
+               ("2.4-3.1", "DETECTIVE_G7", "low, flat, tired", "Police."),
+               ("4.7-6.1", "HERO_V1", "surprised, a pause in the middle, honest", "That's... correct."),
+               ("7.6-8.8", "HERO_V1", "small, polite, hopeful", "Can I bring beans?")],
+        final=("Medium-wide: DETECTIVE_G7's mitten hand on HERO_V1's shoulder, HERO_V1 looking up at him through the mask, GRANDPA_G6 small in his door at the far right "
+               "with lowered eyes." + END_HOLD),
+        next_open=("later the same night in the interrogation room from the first scene, a low close view along the steel table: the unfolded light-blue "
+                   "water-supply map fills the foreground; DETECTIVE_G7 sits at the left of the screen, HERO_V1, without the mask, at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, eye-level medium-wide view along a narrow clean warm beige hallway of an old apartment building at "
+               "night, wooden doors, one long beige carpet runner. Left, near the camera, standing in his open wooden door: the main character, giant round white #FFFFFF head, small white torso, two mitten hands, "
+               "wearing one thing only, a black rubber gas mask with two big round clear lenses, both his dark oval eyes plainly visible behind them, and one short round dark-olive filter at the front. "
+               "Right of center, facing him: DETECTIVE_G7 exactly as on his saved picture, a smooth white toy-like figure with ONE white fedora. Far right, "
+               "small in a half-open door farther back: GRANDPA_G6 exactly as on his saved picture, a smooth white toy-like figure with ONE large round white "
+               "medal. Clear space between them. No text, numbers or watermarks. " + FRAME_END),
+    ),
+]
+
 # Free preparation pictures (Nano Banana, 0 credits), made before the starting frames of the day
 SHEET = ("Character turnaround sheet of exactly the same character as the reference portrait. One row of four full-body standing views at the "
          "same height and scale, left to right: front, three-quarter, side profile, back. Same huge round head, same smooth matte #FFFFFF body "
@@ -1075,6 +1313,10 @@ PREP = [
     ("ДЕН 4: GRANDPA_G6, BODY", SHEET.format(marker=MEDAL)),
     ("ДЕН 4: BUNKERBRO_G8, PORTRAIT", PORTRAIT.format(marker=PACK, pose="He stands very straight and confident.")),
     ("ДЕН 4: BUNKERBRO_G8, BODY", SHEET.format(marker=PACK)),
+    ("ДЕН 5: ПРАЗНИЯТ БАЛКОН (room-balcony), само за клип 21 (образец: `frames/day5-refs/map-drone.jpg`)",
+     "16:9 cinematic still, " + BALCONY["desc"].split(" Places never change")[0] + " The map has the same light-blue paper and thin blue lines as the map photo in "
+     "the attached picture. Eye-level medium-wide view from the inner corner of the balcony, the parapet across the back of the picture, the map on it at the left. "
+     "The balcony is EMPTY: no people, no characters, no drone. Bright cool windy morning, rich cinematic 3D textures. No text or watermarks."),
 ]
 
 # ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
@@ -1140,6 +1382,9 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
+PROGRESS[4] = (5, "21–25", "промптовете и началните кадри са готови (25.12.2026, 0 кредита); следват клиповете във Flow",
+               "Няма нови персонажи. Съставки: 21 = кадър + HERO_V1 + празният балкон; 22 и 23 = кадър + HERO_V1; 24 = кадър + DETECTIVE_G7 (героят е "
+               "само на монитора); 25 = кадър + HERO_V1 + DETECTIVE_G7 + GRANDPA_G6. Образци за кадрите от готовото видео: `frames/day5-refs/`.")
 PROGRESS[3] = (4, "16–20", "готово (25.12.2026): в `WW3-FULL.mp4`, 2:30–3:20; 5 от 5 дословно (Whisper), 19 и 20 са поправени без кредити", "Нови персонажи: GRANDPA_G6 (Enceladus), BUNKERBRO_G8 (Umbriel). Петте клипа са в една стая, затова към кадрите се дава и картинка на празната баня. Клиповете се пускат един по един, по реда на историята.")
 PROGRESS[2] = (3, "11–15", "готово (23.12.2026): в `WW3-FULL.mp4`, 1:40–2:30", "Нов персонаж: TRAINER_G5 (Fenrir). 5 × 10 кредита. Кадри 12–15 са поправени с редакция в Nano Banana 3 (0 кредита).")
 PROGRESS[1] = (2, "6–10", "готово (23.12.2026): в `WW3-FULL.mp4`, 0:50–1:40",
@@ -1207,7 +1452,8 @@ def video_prompt(i, c):
            f"this clip's last image): {c['next_open']}")
     return [
         OPENING,
-        *([FACE_RULE] if new else []),
+        *([FACE_RULE + c.get("face_extra", "")] if new else []),
+        *([c["set_text"]] if c.get("set_text") else []),
         *([SET_LOCK + c.get("set_extra", "")] if c.get("set_lock") else []),
         FORMAT.format(shots=len(c["shots"])) + (f" LIGHT, must match the starting frame in every shot: {c['light']}" if new else ""),
         ASK,

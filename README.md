@@ -23,7 +23,7 @@
 
 | Видео | Клипове | Състояние |
 | --- | --- | --- |
-| [**World War 3 Could Start Any Minute**](videos/WW3-Any-Minute/) | 55 (9:10) | Готови 1–15 (2:30) в `WW3-FULL.mp4`. По 5 клипа на ден във Flow. Следват 16–20 |
+| [**World War 3 Could Start Any Minute**](videos/WW3-Any-Minute/) | 55 (9:10) | Готови 1–20 (3:20) в `WW3-FULL.mp4`. По 5 клипа на ден във Flow. Следват 21–25: промптовете и началните кадри са готови |
 | [**He Tried to Live Like Jason for One Weekend**](videos/Jason-Weekend/) | 56 (9:20) | Готови 1–22 (3:40) с GTA HUD. Вторият акаунт има месечни кредити, подновяват се на 11.01 |
 | [They Robbed a Restaurant. The Waiter Brought the Bill.](videos/Restaurant-Bill/) | 5 (0:50) | Готово: видео, Short, кукичка, миниатюра. Клип 4 чака да се генерира наново |
 | [He Missed the Last Bus Home (Route 17)](videos/Route-17/) | 56 | Готово, с оправени гласове (видеото е през Git LFS, 591 MB) |
