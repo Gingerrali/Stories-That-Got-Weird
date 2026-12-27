@@ -12,7 +12,8 @@ What changes for the daily Flow run (approved by the user on 22.12.2026):
   * front matter: progress ledger, daily Flow rules, post-production HUD and game-screen plan.
 
 Run:  python3 -I make_production.py   (needs python-docx)
-Out:  Jason-Weekend-Production-v2.docx and .md next to this file (v2, 25.12.2026: clips 18-56 follow the no-nose / no-ears rule,
+Out:  Jason-Weekend-Production-v3.docx and .md next to this file (v3, 27.12.2026: clips 23-27 rewritten against the finished clips, two frames each;
+      v2, 25.12.2026: clips 18-56 follow the no-nose / no-ears rule,
       clips 18-20 and 22 have no face close-ups after a cut, clip 18 is 18 words, clip 19 is dusk everywhere).
 """
 import copy
@@ -25,8 +26,8 @@ from docx.shared import Pt
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Jason-Weekend-56-Clip-Prompts.docx"
-OUT = HERE / "Jason-Weekend-Production-v2.docx"
-OUT_MD = HERE / "Jason-Weekend-Production-v2.md"
+OUT = HERE / "Jason-Weekend-Production-v3.docx"
+OUT_MD = HERE / "Jason-Weekend-Production-v3.md"
 
 TV_ONLY = {1, 2, 3, 4, 5, 52, 56}  # the HUD exists only inside the TV picture
 
@@ -35,8 +36,8 @@ PROGRESS = [
     # day, date, clips, status
     ("1", "22.12.2026", "1–12 (по изключение 120 кредита)", "Готово с една поправка: clips/clip1–12.mp4, с HUD в hud-clips/, сглобени в Jason-FULL.mp4 (0:00–2:00). Репликите дословни в 11 от 12 клипа (Whisper). Клип 3: Flow сложи на героя кока на Лусия в последния кадър (6,45–10 с); махнат кадър по кадър без Flow (tools/debun_clip3.py), оригиналът е clips/clip3-flow-original.mp4. В репликата на клип 3 Flow изпусна „a boat“ („He has a partner and a tan. I have a lease.“); остава така. Клип 7: Flow написа „#CBBFO_G1“ долу вляво, замазано при монтажа"),
     ("2", "23.12.2026", "13–17", "Сглобени в Jason-FULL.mp4 (клипове 1–17, 2:50), одобрени от потребителя. Репликите са дословни в петте клипа (Whisper). Без Flow са поправени: 13 (небето е синьо вместо залез), 14 (емблемата на полицая е махната), 16 (отворената врата е извън кадъра), 17 (без очи на тила в телефона). Клип 13 остава за повторение след 11.01: шапката е полицейска, кичурът на Марко липсва, номерът е празен. Кредити: 0 до 11.01"),
-    ("3", "", "18–22", "предстои"),
-    ("4", "", "23–27", "предстои"),
+    ("3", "25.12.2026", "18–22", "Сглобени в Jason-FULL.mp4 (клипове 1–22, 3:40). Репликите са дословни в петте клипа (Whisper). Поправени без Flow: 18, 19 и 22."),
+    ("4", "", "23–27", "Промптовете са готови (27.12.2026), по два кадъра на клип. Клиповете чакат кредитите на 11.01."),
     ("5", "", "28–32", "предстои"),
     ("6", "", "33–37", "предстои"),
     ("7", "", "38–42", "предстои"),
@@ -312,18 +313,23 @@ RETIME = [
     (30, "HERO", "Is this where the screen goes gray?", "5.3", "7.0", "4.8", "6.4", None),
     (30, "PATROL", "No.", "7.1", "7.5", "6.5", "6.9", None),
     (30, "MARCO", "I'm the driver. I said please stop eleven times.", "7.6", "9.9", "7.1", "9.8", None),
+    (27, "HERO", "The stars aren't clearing.", "6.8", "8.4", "4.9", "6.3", None),
+    (27, "MARCO", "Where are you?", "8.6", "9.8", "7.2", "8.2", None),
+    (25, "HERO", "Two stars!", "7.0", "8.0", "6.8", "9.6", "Two stars! I never got two stars at work."),
     (36, "MARCO", "For once I wanted to say yes to something stupid that wasn't a subscription.", "0.8", "4.6", "0.6", "5.0", None),
     (40, "DETECTIVE", "In the game, twenty seconds. In real life, we have your face, your plate and your Wi-Fi name.", "3.6", "9.4",
      "3.1", "8.5", None),
     (43, "HERO", "A mortgage for twelve minutes of a convertible.", "4.0", "6.6", "3.8", "6.8", None),
 ]
+# (clip, line it follows, speaker, table name, start, end, new line, tone): a line added after the first version (27.12.2026)
+ADDED = [(27, "Where are you?", "HERO", "HERO (HERO_V1)", "8.7", "9.6", "Behind a plant.", "flat whisper")]
 BACK_RULE = (" BACK VIEW RULE: seen from behind or from the side every character has a plain smooth round back of the head and "
              "a smooth flat back and bottom: no tail, no bump, no bulge, no spine, no crease; only his or her one marker, if any.")
 # general rule of 24.12.2026 (how-we-work/02-daily-flow-routine.md): said at the top of the video prompt and in the frame prompt
 HEAD_RULE = ("Every character's head is smooth and empty like an egg: only two dot eyes and one flat mouth slit; the space between the "
              "eyes and the mouth is completely flat and both sides of the head are plain and round. No nose, no ears, no human skin.")
 # learned from clip 16 (23.12.2026): Flow drew the whole front-passenger DOOR open instead of only its window
-DOOR_CLIPS = {13, 15, 16, 19, 21, 22, 23, 24, 25, 26, 27, 29, 30}
+DOOR_CLIPS = {13, 15, 16, 19, 21, 22, 23, 26, 29, 30}  # only where the hatchback is on screen: the rule itself makes Flow draw it
 DOOR_RULE = (" CAR DOOR RULE: on Marco's hatchback only the GLASS of the front-passenger window is down; the front-passenger door itself is shut "
              "flush with the car body in every shot, never open or ajar, and no door ever swings out next to the car.")
 _DAY = ("bright late-morning daylight with a saturated clear BLUE sky #7FD3F7 and crisp shadows; no golden hour, no sunset, no orange "
@@ -628,6 +634,127 @@ PROMPT_FIXES = [
 ]
 
 
+# ---------------------------------------------------------------- 23-27: written against the finished clips 14 and 22 (27.12.2026)
+# Whole paragraphs, set after PROMPT_FIXES and before RETIME. Everything drives toward SCREEN-RIGHT in every shot, as in the last shot of clip 22.
+CAR = ("the SAME car as in clips 21 and 22: a modern low turquoise-teal two-seat roadster, roof always down, cream-beige seats, dark dashboard "
+       "with glowing cyan gauges, dark multi-spoke wheels, steering wheel on the car's LEFT side")
+CAR_OFF = CAR.replace("dark dashboard with glowing cyan gauges", "dark dashboard")
+CRUISER = ("the SAME police car as in clip 14: a classic four-door sedan, dark navy #1B2A49 with white front doors and a red-and-blue light bar "
+           "on the roof")
+STRIP = ("the neon beachfront strip of Sunset Bay at night: wet asphalt #23252E with yellow lane lines #F2C94C, cream-pink Art Deco hotels with "
+         "cyan #19E3E0 neon bands, small magenta #FF2E93 neon flamingos and warm lit windows, uplit royal palms, streetlights #FFB25C, deep navy sky")
+HATCH = ("Marco's gray-blue #8FA3B3 hatchback, its front-passenger window (car's RIGHT side) open with the glass stuck low in the door, every other window closed")
+NO_GLOVES = (" HANDS LOCK (every white character, every shot): bare hands. The arm runs into the simple rounded hand as ONE smooth continuous white "
+             "shape with no line, ring, seam, fold, step or rim at the wrist. No gloves, no cuffs, no sleeves, no bracelets.")
+NO_GLOVES_FRAME = ("Every white hand is bare: the arm flows into the simple rounded hand as one smooth white shape, no line, ring, fold or rim at the "
+                   "wrist, no gloves, no cuffs, no sleeves. ")
+_CLEAN = (" No other people. No HUD, captions, logos or watermarks; keep the top-right and bottom-left corners free of faces and key action. ")
+_HERO = ("HERO_V1: pure-white #FFFFFF soft-3D figure identical to the attached reference (giant round head, narrow torso, simple rounded hands, short legs, tiny "
+         "#222222 dot eyes and flat mouth, no accessory). ")
+_MARCO = ("MARCO_G1: the same white species, a bit taller than the hero, ONE short white hair tuft on top of his head, nothing else. ")
+_PATROL = ("PATROL_G3: the same white species, ONE white peaked police cap, nothing else; bare smooth white body, no shirt, no collar, no badge, no sleeve patch. ")
+_LOOK = "Night: streetlights #FFB25C, magenta and cyan neon spill, deep navy sky, high contrast. All people pure white #FFFFFF, soft 3D."
+_SAME = "make the main character absolutely identical in appearance to the one on the reference picture attached (you can change position of the body and emotions only)"
+_ONE = "Create ONE cinematic 16:9 static frame — a single frozen instant before any motion: "
+TWO_FRAMES = (" TWO FRAMES ARE ATTACHED: the first is the picture at 0.0s, the second is the picture right after the hard cut at {t}s. Copy the car, the "
+              "place, the light and the camera of each frame; never blend the two.")
+CUT_AT = {23: "3.5", 24: "3.0", 25: "6.5", 26: "7.0", 27: "4.5"}
+DAY4 = {
+    23: {
+        "SETTING & PROPS: ": f"{STRIP}. The convertible is {CAR}. Its dash screen #0F1B2D shows a white card icon and exactly 312 PER DAY (the only readable "
+            f"text). {HATCH}. No other moving cars and no other people.",
+        "SPATIAL STAGING AT 0.0s: ": "Wide tracking shot from the sidewalk side: the convertible drives toward ON SCREEN right and is seen from its right side; HERO_V1 "
+            "sits at the wheel behind the empty passenger seat, both hands on the wheel, his face in three-quarter view; MARCO_G1's hatchback follows two car lengths behind at ON SCREEN "
+            "left, MARCO_G1 visible behind its windshield.",
+        "0.0–3.5s — THE STRIP: ": "Wide tracking, the view of the first frame: the convertible cruises toward ON SCREEN right at a lively speed, palms and neon slide past; HERO_V1 smiles at the road; "
+            "the hatchback keeps following. Visible: HERO_V1, MARCO_G1 (small, behind his windshield). No dialogue in this shot; all mouths stay closed.",
+        "3.5–7.0s — PAYMENT METHOD: ": "Hard cut to the view of the second frame, from the passenger seat across HERO_V1: a chime, the dash screen lights up with the card icon and 312 PER DAY; "
+            "HERO_V1 glances down at it and his smile flattens. Visible: HERO_V1. DIALOGUE: at 4.4–6.4s HERO (voice HERO_V1), flat, offended: “Even stolen cars want my card.”.",
+        "7.0–10.0s — PLEASE STOP: ": "The same camera, no cut: beyond HERO_V1 the hatchback comes up from ON SCREEN left in the next lane and stays level, a clear strip of road between "
+            "the two cars; its open front-passenger window faces the hero. Through that window MARCO_G1, left hand on the wheel, waves his right hand. HERO_V1's mouth stays closed. "
+            "Visible: HERO_V1, MARCO_G1. DIALOGUE: at 7.6–8.8s MARCO (voice MARCO_G1), desperate: “Please stop.”.",
+        "FINAL FRAME: ": "HERO_V1 at the wheel in the foreground, looking at the road; beyond him MARCO_G1 waving through the open passenger window of the hatchback, mouth closed, neon strip behind. "
+            "End on a readable composition held for about half a second; no dissolve, flash or motion-blurred last frame.",
+        "START": _ONE + f"a wide night tracking shot from the sidewalk side of {CAR}, cruising toward screen-right on {STRIP}. The small hero sits at the wheel behind the empty passenger seat, both "
+            "hands on the wheel, a small smile, his face in three-quarter view. Two car lengths behind him at screen-left follows a gray-blue #8FA3B3 hatchback with the tall friend visible behind the "
+            "windshield, all its doors shut. The attached picture of the finished clip is the reference for the car and the neon look. " + _HERO + _MARCO + _LOOK + _CLEAN + _SAME,
+        "SECOND": _ONE + f"a night shot inside {CAR}, camera at the passenger seat looking across the hero toward the driver's side; the car drives toward screen-right. The small hero sits at the wheel at "
+            "screen-center-left in three-quarter profile, both hands on the wheel, his flat mouth and both dot eyes visible, looking down at the dash. In the middle of the dash one screen shows a white card "
+            "icon and exactly the text 312 PER DAY. Behind him the next lane is EMPTY, softly blurred neon hotels and palms beyond it. " + _HERO + _LOOK + _CLEAN + _SAME,
+    },
+    24: {
+        "SETTING & PROPS: ": f"{STRIP}. The police car is {CRUISER}. Inside: a dark dash with a small radio #1E1E24 at the center, a tablet #2B2B33 with a map and a pulsing red dot (no "
+            "readable text), a black steering wheel on the car's LEFT side. No other cars and no other people.",
+        "SPATIAL STAGING AT 0.0s: ": "Close-up on the dash of the parked police car: the steering wheel with PATROL_G3's two bare white hands on it at ON SCREEN left, the radio with its speaker at "
+            "screen-center, the tablet with the red dot at ON SCREEN right; his head is out of frame; the neon strip glows through the windshield.",
+        "3.0–6.5s — LIGHTS ON: ": "Hard cut to the view of the second frame: PATROL_G3 at the wheel, mouth closed. At 4.0s he presses a switch on the dash with his right hand; red and blue light starts "
+            "to sweep over his white face and body and the engine starts. Visible: PATROL_G3. No dialogue in this shot; all mouths stay closed.",
+        "6.5–10.0s — ALL UNITS: ": "Exterior wide: the police car pulls out from the curb and accelerates toward ON SCREEN right down the neon strip, light bar flashing, windows dark; his voice comes over "
+            "the radio, no face is visible. Visible: the police car only. DIALOGUE: at 7.0–9.4s PATROL (voice PATROL_G3), official, into the radio: “All units, stolen convertible, northbound.”.",
+        "FINAL FRAME: ": "the police car speeding toward ON SCREEN right on the neon strip, red and blue lights flashing. End on a readable composition held for about half a second; no dissolve, "
+            "flash or motion-blurred last frame.",
+        "NEXT CLIP OPENING: ": "Clip 25 opens on its own NEW starting frame, not this final frame: a front view of the convertible driving toward the camera at night, red and blue police flashes far behind it.",
+        "START": _ONE + f"a night close-up on the dash of a parked police car, seen from between the front seats: a black steering wheel at screen-left with two simple rounded bare white hands on it, a small dark "
+            f"radio with a round speaker at the center, a tablet with a map and one red dot and no readable text at screen-right. No head and no body in frame. Through the windshield {STRIP}, softly blurred. " + _PATROL + _LOOK + _CLEAN + _SAME,
+        "SECOND": _ONE + "a night shot inside the same parked police car, camera at the passenger seat looking across at the driver: the tall patrol officer sits at the black steering wheel in three-quarter profile "
+            "facing screen-right, both bare white hands on the wheel, both dot eyes and the flat closed mouth visible, calm. His cap fits under the roof. Behind his closed side window the neon strip, softly blurred. " + _PATROL + _LOOK + _CLEAN + _SAME,
+    },
+    25: {
+        "SETTING & PROPS: ": f"{STRIP}. The convertible is {CAR}. The police cars are two of {CRUISER}. The second one joins from a side street at 4.0s. No other cars and no other people.",
+        "SPATIAL STAGING AT 0.0s: ": "Low front view, the camera drives ahead of the convertible and looks back at it: the convertible at screen-center comes toward the camera, HERO_V1 behind the windshield at the wheel, "
+            "on ON SCREEN right (the car's left side), the passenger seat empty; far behind the car only small red and blue flashes.",
+        "0.0–3.0s — SIRENS: ": "The view of the first frame: the red and blue flashes behind him grow; HERO_V1's eyes go up to the rear-view mirror. Visible: HERO_V1. No dialogue in this shot; all mouths stay closed.",
+        "3.0–6.5s — TWO CRUISERS: ": "Wide side tracking shot, everything drives toward ON SCREEN right: the convertible ahead, the first police car behind it; at 4.0s the second police car swings out of a side street and "
+            "joins behind the first. PATROL_G3 sits calm at the wheel of the first car. The cars never touch. Visible: HERO_V1, PATROL_G3 (small). No dialogue in this shot; all mouths stay closed.",
+        "6.5–10.0s — TWO STARS: ": "Hard cut to the view of the second frame: the rear-view mirror with HERO_V1's reflected face, red and blue light crossing the glass; his mouth slit tilts into a small smile and he speaks, a tiny pause after the first two words. "
+            "Visible: HERO_V1 (only in the mirror). DIALOGUE: at 7.0–8.0s HERO (voice HERO_V1), thrilled whisper: “Two stars!”.",
+        "FINAL FRAME: ": "HERO_V1's face with a small smile in the mirror, mouth closed, red and blue light on the glass. End on a readable composition held for about half a second; no dissolve, flash or motion-blurred last frame.",
+        "START": _ONE + f"a low front view of {CAR}, driving straight toward the camera at night on {STRIP}. The small hero sits behind the windshield at the wheel, at screen-right side of the car, the other seat is empty; both hands "
+            "on the wheel, eyes on the road. Far behind the car, small red and blue police lights flash in the distance. " + _HERO + _LOOK + _CLEAN + _SAME,
+        "SECOND": _ONE + "a night close-up of the wide rear-view mirror at the top of a car windshield: in the mirror the small hero's face is reflected, two dot eyes and one flat mouth, a tiny smile, behind him in the mirror the cream-beige seats, NO roof, the open neon street and one police car with red and blue lights. "
+            "Around the mirror only the dark windshield frame and softly blurred neon. The hero is visible only in the mirror. " + _HERO + _LOOK + _CLEAN + _SAME,
+    },
+    26: {
+        "SETTING & PROPS: ": f"{STRIP}. The convertible is {CAR}. The police cars are two of {CRUISER}. A dark #2B2F36 helicopter with one bright spotlight cone #FFF3C4 hovers above. {HATCH}; it is stuck behind the second police car. "
+            "No other cars and no other people.",
+        "SPATIAL STAGING AT 0.0s: ": "High aerial view from behind: the convertible at screen-center drives away from the camera, HERO_V1 at the wheel on the car's left side, seen from above; the two police cars, windows dark, behind it "
+            "at the lower center; Marco's hatchback behind them near the lower ON SCREEN right.",
+        "0.0–3.5s — THE SPOTLIGHT: ": "Aerial, the view of the first frame: the bright spotlight circle slides over the wet street and settles on the convertible; HERO_V1 looks up. Visible: HERO_V1. No dialogue in this shot; all mouths stay closed.",
+        "7.0–10.0s — BOXED IN: ": "Hard cut to the view of the second frame: HERO_V1's face in the spotlight as he shouts; at 8.9s cut to MARCO_G1 behind the windshield of his hatchback, mouth closed, both hands on the wheel, looking up at the "
+            "light. Visible: HERO_V1, then MARCO_G1. DIALOGUE: at 7.4–8.6s HERO (voice HERO_V1), panicked thrill: “Helicopter! That's three stars!”.",
+        "FINAL FRAME: ": "MARCO_G1 behind the windshield of his hatchback, mouth closed, looking up at the spotlight, red and blue light on his face. End on a readable composition held for about half a second; no dissolve, flash or motion-blurred last frame.",
+        "NEXT CLIP OPENING: ": "Clip 27 opens on its own NEW starting frame, not this final frame: a medium-wide night shot in a dark service alley: the hero crouching behind a palm planter, a helicopter spotlight on the far wall.",
+        "START": _ONE + f"a high aerial night view from behind of {CAR}, driving away from the camera on {STRIP}, a bright round helicopter spotlight on the street just beside the car, the small hero at the wheel seen from above. Behind it two "
+            "police cars, dark navy sedans with white front doors and red-and-blue light bars, windows dark; behind them near the lower right a gray-blue #8FA3B3 hatchback, all doors shut. No helicopter in frame. " + _HERO + _LOOK + _CLEAN + _SAME,
+        "SECOND": _ONE + f"a tight night close-up of the small hero at the wheel of {CAR}, seen from the front, his head and shoulders large, a little right of the center, only the top arc of the steering wheel with both hands at the bottom edge, no hood and no dashboard in frame, exactly one mouth and a plain smooth chin, looking up into a bright white spotlight from above, both dot eyes and the mouth visible, "
+            "red and blue light behind him, softly blurred neon street. " + _HERO + _LOOK + _CLEAN + _SAME,
+    },
+    27: {
+        "SETTING & PROPS: ": f"A narrow service alley behind the beachfront hotels at night: green dumpsters #3C6E47, a stack of pink pool loungers #F78FB3, ONE royal palm in a big planter, wet asphalt #23252E, one small white wall lamp high on the left wall, a faint magenta neon glow from the street "
+            f"end. At the alley mouth stands the empty convertible with its lights and dashboard off, {CAR_OFF}. A bright spotlight cone #FFF3C4 comes from a helicopter above, the helicopter itself is out of frame. The hero's phone #1E1E24, its screen without readable text.",
+        "SPATIAL STAGING AT 0.0s: ": "Medium-wide from the closed end of the alley: the empty convertible at screen-center-back; HERO_V1 crouches behind the palm planter at ON SCREEN right, only his round head with both eyes and the mouth visible above its rim, "
+            "his hands and the phone hidden behind the planter; the dumpsters at ON SCREEN left under the small wall lamp; the helicopter spotlight is not in the alley yet.",
+        "0.0–3.0s — HIDING: ": "Static, the view of the first frame: HERO_V1 holds still behind the planter; at 1.0s a round spotlight circle from above slides in over the dumpsters, only his eyes follow it. Visible: HERO_V1. No dialogue in this shot; all mouths stay closed.",
+        "3.0–6.5s — THREE SECONDS: ": "The spotlight swings to the planter and locks onto HERO_V1; he freezes. At 4.5s hard cut to the view of the second frame: a close view of him behind the planter, his face in the bright spotlight, the phone in his right hand. Visible: HERO_V1. "
+            "DIALOGUE: at 6.8–8.4s HERO (voice HERO_V1), defeated: “The stars aren't clearing.”.",
+        "6.5–10.0s — THE CALL: ": "The same close camera, no cut: the phone buzzes in his right hand; he lifts it, and MARCO's voice comes only from the phone speaker. HERO_V1's mouth is closed while MARCO speaks; then he answers into the phone without moving his head. The spotlight never leaves him. "
+            "Visible: HERO_V1. DIALOGUE: at 8.6–9.8s MARCO (voice MARCO_G1), tinny, from the phone speaker: “Where are you?”; at 8.7–9.6s HERO (voice HERO_V1), flat whisper: “Behind a plant.”.",
+        "FINAL FRAME: ": "HERO_V1 frozen in the spotlight behind the palm planter, the phone in his raised right hand, mouth closed. End on a readable composition held for about half a second; no dissolve, flash or motion-blurred last frame.",
+        "START": _ONE + f"a medium-wide night view in a narrow service alley behind hotels, camera at the closed end of the alley: green dumpsters at screen-left, one royal palm in a big planter at screen-right, the small hero crouching behind the planter with his round "
+            f"head and both eyes and the mouth visible above its rim, no hands and no phone visible. At the alley mouth in the back stands, empty and with its lights off, {CAR_OFF}. A small white wall lamp lights the wall over the dumpsters. A stack of pink pool loungers, wet "
+            "asphalt, faint magenta neon glow from the street. No helicopter in frame. " + _HERO + "Almost dark, high contrast, soft 3D." + _CLEAN + _SAME,
+        "SECOND": _ONE + "a night close-up in the same alley: the small hero behind the rim of a big palm planter, a few palm leaves at the edges of the frame, his white head bright in a hard spotlight from above, both dot eyes wide, flat closed mouth, a dark phone in his right hand "
+            "low in front of him, its screen turned away from the camera. Dark alley behind him. " + _HERO + "Almost dark around the light, high contrast, soft 3D." + _CLEAN + _SAME,
+    },
+}
+# who is really on screen: (clip, old, new) inside CHARACTER LOCK
+DAY4_PRESENCE = {
+    25: ("Appear or become visible later in the clip: PATROL_G3.", "Appear later in the clip: PATROL_G3 (small, behind his windshield)."),
+    26: ("PRESENCE: in the starting frame: HERO_V1, MARCO_G1, PATROL_G3.", "PRESENCE: in the starting frame: HERO_V1. Appear later in the clip: MARCO_G1 (from 8.9s). The windows of both police cars are dark, nobody is visible in them."),
+    27: ("PRESENCE: in the starting frame: HERO_V1. Appear or become visible later in the clip: MARCO_G1.", "PRESENCE: in the starting frame: HERO_V1. Voice only, from the phone speaker, never on screen: MARCO_G1."),
+}
+
+
 def split_sentences(text):
     return re.split(r"(?<=[.!?”])\s+(?=[A-Z0-9“(])", text)
 
@@ -689,6 +816,15 @@ def insert_before(anchor, text, style=None, bold_prefix=None):
         para.add_run(bold_prefix).bold = True
     para.add_run(text)
     return para
+
+
+def insert_after(anchor, text):
+    new_p = copy.deepcopy(anchor._p)
+    anchor._p.addnext(new_p)
+    para = docx.text.paragraph.Paragraph(new_p, anchor._parent)
+    para.runs[0].text = text
+    for x in para.runs[1:]:
+        x.text = ""
 
 
 def insert_table_before(doc, anchor, header, rows):
@@ -834,6 +970,8 @@ def main():
     heads = [(i, int(m.group(1)), m.group(2)) for i, p in enumerate(ps)
              if (m := re.match(r"CLIP (\d+) — (VIDEO PROMPT|STARTING FRAME PROMPT)", p.text))]
     hits, hits2, hits3, shots_done, must_done, door_done, head_done = {}, {}, {}, set(), set(), set(), set()
+    day4_done = set()
+    added_done = set()
     for k, (i, n, kind) in enumerate(heads):
         end = heads[k + 1][0] if k + 1 < len(heads) else len(ps)
         block = [p for p in ps[i + 1:end] if p.text.strip() and p.style.name.startswith("Normal")]
@@ -886,6 +1024,31 @@ def main():
                 if n in clips and a in new:
                     hits2[(fi, n)] = hits2.get((fi, n), 0) + new.count(a)
                     new = new.replace(a, b)
+            if n in DAY4:
+                key = "START" if kind.startswith("STARTING") else lab
+                if key in DAY4[n]:
+                    new = DAY4[n][key]
+                    day4_done.add((n, key))
+                    if key == "START":
+                        insert_after(p, "SECOND FRAME (the picture right after the hard cut): " + DAY4[n]["SECOND"].replace(_SAME, HEAD_RULE + " " + NO_GLOVES_FRAME + _SAME))
+                        day4_done.add((n, "SECOND"))
+                new = new.replace("mitten hands (no separate fingers)", "hands (no separate fingers)").replace("simple mitten hands", "simple rounded hands")
+                new = new.replace("mitten hand", "hand")
+                # colours of things that are not in the clip make Flow draw them
+                new = new.replace(", lowrider #E6338A", "")
+                if n in (24, 25):
+                    new = new.replace(", hatchback #8FA3B3", "")
+                if n in (24, 25, 27):
+                    new = new.replace(", helicopter #2B2F36", "")
+                if n in (24, 25):
+                    new = new.replace(", spotlight #FFF3C4", "")
+                if lab == "CHARACTER LOCK: " and n in DAY4_PRESENCE:
+                    a, b = DAY4_PRESENCE[n]
+                    if a in new:
+                        new = new.replace(a, b)
+                        day4_done.add((n, "PRESENCE"))
+                    if n == 26:
+                        new = re.sub(r"PATROL_G3 — .*?(?=PRESENCE:)", "", new)
             for ri, (rn, who, line, a0, a1, b0, b1, nl) in enumerate(RETIME):
                 if rn != n:
                     continue
@@ -894,10 +1057,18 @@ def main():
                         hits3[ri] = hits3.get(ri, 0) + new.count(a)
                         new = new.replace(a, b)
                 if nl:
-                    new = new.replace(line, nl)
+                    new = new.replace(f"“{line}”", f"“{nl}”") if line in nl else new.replace(line, nl)
+            for an, after, who, _, a0, a1, line, _ in ADDED:
+                if n == an and lab.startswith("EXACT SPOKEN") and f"“{after}”" in new:
+                    new = new.replace(f"“{after}”", f"“{after}” | {a0}–{a1}s {who}: “{line}”")
+                    added_done.add((an, "summary"))
             if lab == "FORMAT: " and n >= 18:
                 new = new.rstrip() + " HEAD RULE: " + HEAD_RULE
                 head_done.add((n, "video"))
+                if n >= 23:
+                    new += NO_GLOVES
+                if n in DAY4:
+                    new += TWO_FRAMES.format(t=CUT_AT[n])
             if lab == "FORMAT: " and n in MUST_MATCH:
                 new = new.rstrip() + " MUST MATCH THE STARTING FRAME: " + MUST_MATCH[n].strip()
                 must_done.add(n)
@@ -909,7 +1080,7 @@ def main():
                     new = new.replace("make the main character absolutely identical", HEAD_RULE + " make the main character absolutely identical")
                     head_done.add((n, "frame"))
                 new = new.replace("make the main character absolutely identical", "Every back and bottom is plain and smooth: no tail, no "
-                                  "bump. " + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS - {21, 22} else "")
+                                  "bump. " + (NO_GLOVES_FRAME if n >= 23 else "") + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS - {21, 22} else "")
                                   + "make the main character absolutely identical")
             m = re.match(r"\d+\.\d–\d+\.\ds", lab)
             if m and m.group(0) in SHOT_TIMES.get(n, {}):
@@ -935,13 +1106,34 @@ def main():
                 for r in c.paragraphs[0].runs[1:]:
                     r.text = ""
             if nl:
-                sp = [p for p in doc.paragraphs if line in p.text]
+                sp = [p for p in doc.paragraphs if line in p.text and (line not in nl or p.text == f"{who}: “{line}”")]
                 if len(sp) != 1:
                     bad2.append(("script", rn, len(sp)))
                 for p in sp:
                     for r in p.runs:
                         r.text = r.text.replace(line, nl)
+        for an, after, who, who_t, a0, a1, line, tone in ADDED:
+            rows = [x for x in t.rows[1:] if x.cells[0].text == str(an) and x.cells[3].text == after]
+            sp = [p for p in doc.paragraphs if p.text.endswith(f": “{after}”")]
+            if len(rows) != 1 or len(sp) != 1:
+                bad2.append(("added line", an, len(rows), len(sp)))
+                continue
+            rows[0]._tr.addnext(copy.deepcopy(rows[0]._tr))
+            i = [x._tr for x in t.rows].index(rows[0]._tr) + 1
+            for c, v in zip(t.rows[i].cells, (str(an), f"{a0}–{a1}s", who_t, line, tone)):
+                c.paragraphs[0].runs[0].text = v
+                for x in c.paragraphs[0].runs[1:]:
+                    x.text = ""
+            sp[0]._p.addnext(copy.deepcopy(sp[0]._p))
+            q = docx.text.paragraph.Paragraph(sp[0]._p.getnext(), sp[0]._parent)
+            for x in q.runs:
+                x.text = ""
+            q.runs[0].text = f"{who}: “{line}”"
+            added_done.add((an, "table"))
     bad2 += [("head rule", n, w) for n in range(18, 57) for w in ("video", "frame") if (n, w) not in head_done]
+    bad2 += [("added", a[0], k) for a in ADDED for k in ("summary", "table") if (a[0], k) not in added_done]
+    bad2 += [("day4", n, k) for n, d in DAY4.items() for k in d if (n, k) not in day4_done]
+    bad2 += [("day4 presence", n) for n in DAY4_PRESENCE if (n, "PRESENCE") not in day4_done]
     bad2 += [("door rule", n) for n in DOOR_CLIPS if n not in door_done]
     # every later clip repeats its own light at the top of the prompt: at the bottom alone Flow ignored it (clip 13)
     for k, (i, n, kind) in enumerate(heads):
@@ -953,7 +1145,7 @@ def main():
         if len(light) != 1 or len(form) != 1:
             bad2.append(("light line", n, len(light), len(form)))
             continue
-        marco = any("MARCO_G1 — " in p.text for p in block)
+        marco = n != 27 and any("MARCO_G1 — " in p.text for p in block)  # in 27 he is only a voice from the phone
         set_body(form[0], body(form[0]).rstrip() + " MUST MATCH THE STARTING FRAME: exactly this light from the first to the last frame: "
                  + light[0] + "." + (" " + _TUFT.strip() if marco else ""))
         must_done.add(n)

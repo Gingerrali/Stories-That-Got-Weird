@@ -2,8 +2,8 @@
 
 56 клипа, 9:20. Героят изиграл 400 часа GTA и решава да живее един уикенд като Джейсън. Върху реалния живот излиза HUD на играта (карта, здраве, пари, звезди, WANTED, BUSTED). Без хепиенд.
 
-- **`Jason-Weekend-Production-v2.docx` / `.md`**: всичките 56 промпта и таблицата на напредъка (пише ги `make_production.py`); важи тази версия
-- `Jason-Weekend-Production.docx` / `.md`: предишната версия
+- **`Jason-Weekend-Production-v3.docx` / `.md`**: всичките 56 промпта и таблицата на напредъка (пише ги `make_production.py`); важи тази версия
+- `Jason-Weekend-Production-v2` и `Jason-Weekend-Production` (`.docx` / `.md`): предишните версии
 - `Jason-Weekend-56-Clip-Prompts.docx`: първоначалният документ на потребителя
 - **`Jason-FULL.mp4`**: видеото до момента с HUD, клипове 1–22 (3:40). Кой клип на коя секунда е, пише в `NOTES.md`
 - `clips/`: чистите клипове 1–22 от Flow, без HUD (`clip3-flow-original.mp4` е преди поправката). Пазят се, защото HUD-ът се рисува върху тях
