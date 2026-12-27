@@ -98,6 +98,18 @@ SPEC = {
     22: dict(stars=0, flash=False, heat=0.45, health=1.0, armor=0.0, money="$23",
              objective=("Steal the ", "convertible", ".", YELLOW_K),
              events=[(7.0, dict(objective=("", "Get in", ".", YELLOW_K)))]),
+    23: dict(stars=0, flash=False, heat=0.45, health=1.0, armor=0.0, money="$23",
+             objective=("", "Drive", ".", YELLOW_K),
+             events=[(7.0, dict(heat=0.50))]),
+    # the hero is not in 24: the first star comes with the light bar
+    24: dict(stars=0, flash=False, heat=0.50, health=1.0, armor=0.0, money="$23",
+             events=[(4.0, dict(stars=1, flash=True, heat=0.65))]),
+    25: dict(stars=1, flash=True, heat=0.70, health=1.0, armor=0.0, money="$23",
+             objective=("Lose the ", "cops", ".", BLUE_K),
+             events=[(6.0, dict(stars=2))]),
+    26: dict(stars=2, flash=True, heat=0.75, health=1.0, armor=0.0, money="$23",
+             objective=("Lose the ", "cops", ".", BLUE_K),
+             events=[(1.5, dict(stars=3, heat=0.80))]),
 }
 
 
