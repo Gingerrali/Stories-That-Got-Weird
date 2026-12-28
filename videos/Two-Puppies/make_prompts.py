@@ -30,7 +30,8 @@ FACE_RULE = ("FACE AND BODY RULE, the most important rule of this clip: every pe
              "character pictures, never a real human. Between the eyes and the mouth the surface is smooth and empty like an egg; the sides of the "
              "head are one smooth empty curve. One single material, pure white #FFFFFF, from head to feet: no skin color, no wrinkles, no separate "
              "fingers, no clothes and no shoes; only the one approved marker is worn. A closer view shows exactly the same simple face, only bigger, "
-             "with no new detail. ONLY the puppies are real-looking animals with fur, ears, a nose and color.")
+             "with no new detail. EYES: always two plain solid dark ovals; they may only blink or look aside; never eyebrows, eyelids, "
+             "eyelashes or a slanted upper edge; a sad or happy feeling is shown by the tilt of the head, the shoulders and the hands. ONLY the puppies are real-looking animals with fur, ears, a nose and color.")
 HANDS = ("HANDS LOCK (every white character, every shot): bare hands. The arm runs into the hand as ONE smooth continuous white shape with no line, "
          "ring, seam, fold, step or rim at the wrist and no change of thickness there. No gloves, no cuffs, no sleeves, no bracelets.")
 NO_NAMES = ("NAMES LOCK: names such as HERO_V1, WORKER_G2 or PEANUT are only labels in this text; they are never written, printed or shown "
@@ -183,6 +184,11 @@ NIGHT_COLD = ("night in a heavy downpour. Until 2.4s the two puppies are lit onl
 NIGHT_HUG = ("night in heavy rain: the cool blue street lamp #C9D6E2 shines from high at the left behind them and makes a cold rim on heads, fur and rain; the warm beam #FFE2B0 of the flashlight lying on the "
              "cardboard at the right lights the two puppies and the face of WORKER_G2; dark blue surroundings #1E2A38; the faces are always clear and well lit, neutral white balance; the same light in every "
              "shot, no daylight, no lightning.")
+NIGHT_KENNEL = ("late evening in the rain, inside the kennel: until 7.6s one round warm ceiling lamp #FFD9A0 burns in the corridor beyond the bars; cool blue rain light #8FA9C4 from the high dark windows #2A3A52 falls "
+                "through the bars in one long patch on the floor next to the door, with soft moving shadows of raindrops; at 7.6s the warm lamp goes out and only the cool blue rain light stays; the puppies' faces and eyes are "
+                "always clear and readable; medium-low exposure, medium contrast. The lamp going out is the only change of light in the clip.")
+HOME_EVENING = ("late evening at home in the rain: one warm floor lamp #FFD9A0 beside the sofa and the soft cool white light of the laptop screen #DCE8F5 on both faces; behind them a dark blue window #2A3A52 with raindrops; medium "
+                "exposure, soft contrast, faces clear and evenly lit; the same evening light in every shot, no daylight.")
 OPEN_SET = ("PICTURE ROLES: two scene pictures are attached. FRAME_COLD, the close view of the two freezing puppies alone, is the starting frame at 0.0 seconds and also shows exactly how both puppies look in "
             "this rain. FRAME_OPEN, with the two white people, the carrier and the same puppies, is only the reference for SHOT 2: the places of the four characters, the carrier and the flashlight. "
             "The rain in every shot is as heavy as in FRAME_COLD.")
@@ -193,6 +199,17 @@ ALLEY = dict(
     palette=("shutter #6E767D, brick #5A4640, asphalt #2F343A, cardboard #A07C55, bread #C98F4E, carrier light-gray plastic #B8BEC4 with a steel wire door #A9AEB3, "
              "flashlight #1E1E24"),
 )
+
+HOME = dict(
+    desc=("realistic dimensional 3D living room of a small cozy city flat in the evening, exactly as in the starting frame: one wide soft moss-green sofa #7E9B84 with two cushions, warm cream walls #E6D8C3, one window with "
+          "raindrops, a floor lamp with a plain round shade, a wooden floor #A9794F and a low wooden coffee table #8A5A34 close in front of the sofa. On the table stands ONE open dark-gray laptop #2B2E33; the back of its lid is one plain empty dark surface without any logo, symbol or mark. No dog lives "
+          "here: there is no bowl, no dog bed and no toy. No legible signs or words anywhere."),
+    palette=("sofa #7E9B84, walls #E6D8C3, wooden floor #A9794F, coffee table #8A5A34, laptop #2B2E33, window #2A3A52, lamp shade #F3E3C2; in the photograph: cream-white bulldog puppy #F3EEE2, dark blue necktie #24324F, "
+             "dark red cushion #8E2F3A, gold frame #C9A24B"),
+)
+PHOTO = ("PHOTO LOCK: the laptop screen shows one still photograph and nothing else: a chubby cream-white bulldog puppy with a very serious, strict, unimpressed face and one small dark blue necktie sits upright on a dark red "
+         "velvet cushion; beside him stands one framed certificate with a round gold seal and plain gray lines instead of writing. It is a photograph: it never moves, never blinks, never scrolls and never leaves the screen. No "
+         "letters, no numbers, no price and no buttons are visible on the screen.")
 
 # ---------------------------------------------------------------- clips
 CLIPS = [
@@ -397,6 +414,84 @@ CLIPS = [
         next_open=("night, straight from above: the two puppies lie curled together on the gray-blue blanket, BUTTER on the cold side next to the barred door; blue rain light from "
                    "the window falls across the floor, one lamp is still on in the corridor."),
     ),
+    dict(  # ------------------------------------------------------------ 8
+        cast=["WORKER_G2", "PUPS"], loc=SHELTER, light=NIGHT_KENNEL, set_ref=True,
+        sound=("soft steady rain on the high windows, one small cold draft, PEANUT's slow sleepy breathing, small paws on the blanket; at 7.6s one dry click of a light switch; after it only the rain and a tail that beats twice "
+               "softly on the blanket"),
+        state=("Twenty-three people asked about PEANUT today and nobody asked about BUTTER. State carried in: the shelter is closed for the night, the puppies are locked in their kennel, and it rains again as on the night when they "
+               "were found, when PEANUT kept the rain off BUTTER with his own body."),
+        props=("The barred kennel door is CLOSED and stays closed. The gray-blue blanket lies on the kennel floor; between the blanket and the door is one strip of bare floor in the cold blue rain light, the cold side. WORKER_G2 is "
+               "outside, in the corridor; her hands are empty and never reach through the bars. TAIL LOCK: PEANUT has only a tiny stub tail that stays hidden under him; the long feathery golden tail belongs ONLY to BUTTER. There is "
+               "no bowl, no chalk and no blackboard in the picture."),
+        staging=("HIGH ANGLE from the ceiling inside the closed kennel, looking steeply down. ON SCREEN: the blanket in the lower left part of the picture; PEANUT lies curled up asleep on it in the lower middle, his eyes closed; BUTTER sits awake "
+                 "close to him at the left and looks at him; behind them, between the blanket and the door, the cold bare floor in blue rain light; behind it the closed barred door across the whole width; beyond the bars, outside, WORKER_G2 "
+                 "kneels in the middle, her face turned to the puppies, both eyes visible between the bars. Her head is one plain smooth evenly lit white ball from the top to the chin, no shadow edge on the forehead, no cap. The bars stay one straight, rigid, unbroken row; nobody and nothing passes through them. CAMERA AXIS LOCK: every shot is "
+                 "filmed from inside the kennel."),
+        shots=[
+            (0.0, 4.6, "HIGH ANGLE, almost still, give it time: a cold draft comes from the door and moves the fur on PEANUT's back; he shivers in his sleep. BUTTER looks at him, stands up, takes a few small steps behind him to the cold "
+                       "side, lies down there on the edge of the blanket, between PEANUT and the door, and presses his side against him, so that the draft reaches only BUTTER. PEANUT stops shivering. WORKER_G2 watches from outside and says goodnight. "
+                       "Visible: PEANUT, BUTTER, WORKER_G2 beyond the bars."),
+            (4.6, 7.2, "MEDIUM CLOSE on WORKER_G2 beyond the bars, from inside the kennel at the height of her face: the same smooth white head with two small oval eyes and one short mouth; she looks down at BUTTER for a moment, then promises it to him, warmly; when the last word is said her eyes sink, "
+                       "because she does not know if it is true. Visible: WORKER_G2, the bars."),
+            (7.2, 10.0, "LOW CLOSE-UP of the two puppies on the blanket, camera at the height of their heads: at 7.6s the warm lamp clicks off and only the cool blue rain light is left on their fur. PEANUT sleeps. BUTTER is wide awake; "
+                        "he believed her: he looks toward the door, his tail beats twice, then he lays his chin over PEANUT's back like a blanket, and his eyes stay open. Nobody speaks. Visible: only PEANUT and BUTTER."),
+        ],
+        lines=[(1.4, 4.0, "WORKER_G2", "very soft, tired, tender, a small pause between the two names", "Goodnight, Peanut. Goodnight, Butter."),
+               (5.0, 6.7, "WORKER_G2", "warm, almost a whisper, the last two words a little uncertain", "Somebody's coming for you. I promise.")],
+        final=("Low close-up in blue rain light: PEANUT asleep, BUTTER's chin on his back, BUTTER's big dark eyes open and shining, turned to the door."),
+        next_open=("the same rainy evening in another home: from behind an open laptop on a low table we look at the faces of WIFE_G1 at the left and HERO_V1 at the right, side by side on a moss-green sofa, lit by the cool light of "
+                   "the screen; rain runs down the window behind them."),
+    ),
+    dict(  # ------------------------------------------------------------ 9
+        cast=["HERO_V1", "WIFE_G1"], loc=HOME, light=HOME_EVENING, set_text=("PICTURE ROLES: one attached picture is the starting frame at 0.0 seconds. The other attached scene picture (SCREEN_DOG) is ONLY the photograph on the laptop "
+                                                                               "screen in SHOT 2; it is never a real dog in the room."), gesture=PHOTO, half=True,
+        sound="soft rain on the window, one quiet tap on a laptop key, the sofa creaking a little when the hero sits up",
+        state=("A new home, two new people. On a rainy evening HERO_V1 and his wife WIFE_G1 sit at home and look for a dog on the internet. State carried in: she has just opened a "
+               "photograph and has fallen in love."),
+        presence="in the starting still — HERO_V1 and WIFE_G1. Nobody else enters or leaves. There is no living animal; the only dog is a photograph on the laptop screen.",
+        props=("The one open laptop stands on the coffee table and stays there; in SHOT 1 and SHOT 3 we see only the dark back of its lid, never the screen. The hands of HERO_V1 lie on his knees; WIFE_G1 holds nothing. The white "
+               "collar belongs ONLY to HERO_V1, the long hair ONLY to WIFE_G1: he has a bare smooth round head without hair, she wears no collar."),
+        staging=("View from behind the open laptop over the low coffee table, camera at the height of the faces. ON SCREEN: the dark back of the laptop lid low in the foreground in the middle, covering no face; WIFE_G1 sits on the sofa "
+                 "at the left and leans far forward to the screen; HERO_V1 sits close beside her at the right, upright, his big head a little toward hers; both face us and look down at the screen, both pairs of eyes visible; the window with rain behind "
+                 "them, the floor lamp at the right edge. CAMERA AXIS LOCK: WIFE_G1 always left, HERO_V1 always right."),
+        shots=[
+            (0.0, 4.2, "MEDIUM CLOSE from behind the laptop, a very slow push-in: WIFE_G1 holds her breath for a moment, then she lifts both rounded hands to her cheeks and leans so close to the screen that its light covers her whole face; she speaks as if "
+                       "she had found a baby. HERO_V1 looks from the screen to her and back. Visible: WIFE_G1, HERO_V1, the back of the laptop."),
+            (4.2, 6.9, "CLOSE on the laptop screen, straight from the front, static: the photograph fills the screen, the strict bulldog puppy with his necktie looks at us like a man who has found a mistake in a report. Almost one second of "
+                       "silence, then the voice of HERO_V1 from outside the picture. Visible: only the laptop with the photograph; no hands and no people."),
+            (6.9, 10.0, "MEDIUM CLOSE from behind the laptop as in shot 1: HERO_V1 is still being looked at by the photograph; he slowly sits up very straight and lays both hands neatly on his knees, as if his boss could see him. WIFE_G1 "
+                        "notices nothing; she strokes the upper edge of the laptop lid with one rounded hand, as gently as a puppy's head. Nobody speaks. Visible: WIFE_G1, HERO_V1, the back of the laptop."),
+        ],
+        lines=[(0.9, 3.5, "WIFE_G1", "in love at first sight, breathless, very happy", "Look at that face! I need a bulldog."),
+               (4.9, 6.4, "HERO_V1", "offscreen, dry, quietly worried", "He looks like my boss.")],
+        final=("Medium close from behind the laptop: WIFE_G1 at the left leaning to the screen, one hand on the edge of the lid, dreaming; HERO_V1 at the right sitting unnaturally straight, both hands on his knees, looking at the "
+               "screen with respect."),
+        next_open=("a moment later from BEHIND the sofa: over its back we see the two heads from behind, HERO_V1 now at the left and WIFE_G1 with her long hair at the right, and between them on the table the shining laptop screen "
+                   "with the same photograph."),
+    ),
+    dict(  # ------------------------------------------------------------ 10
+        cast=["HERO_V1", "WIFE_G1"], loc=HOME, light=HOME_EVENING, set_text=("PICTURE ROLES: two scene pictures are attached. FRAME_10, the view from behind the sofa, is the starting frame at 0.0 seconds. FRAME_9, the view from the "
+                                                                                "front, is only the reference for SHOT 2 and SHOT 3: the faces, the places of the two people and the room from the front."), gesture=PHOTO, half=True,
+        sound="soft rain on the window, one quiet tap on a laptop key, one tiny creak of the sofa",
+        state=("WIFE_G1 has fallen in love with a photograph of a bulldog puppy from an expensive breeder; HERO_V1 thinks the puppy looks like his boss. State carried in: they have just found the price of the puppy."),
+        presence="in the starting still — HERO_V1 and WIFE_G1. Nobody else enters or leaves. There is no living animal; the only dog is a photograph on the laptop screen.",
+        props=("The one open laptop stands on the coffee table and stays there. All hands are empty. The white collar belongs ONLY to HERO_V1, the long hair ONLY to WIFE_G1: he has a bare smooth round head without hair, she wears "
+               "no collar."),
+        staging=("View from BEHIND the sofa, camera a little above its back, looking toward the coffee table. ON SCREEN, because we now look from behind: HERO_V1 sits at the left and WIFE_G1 at the right, both seen from behind, their "
+                 "big round heads above the back of the sofa; between the two heads, on the table, the shining laptop screen with the photograph, sharp. In SHOT 2 and SHOT 3 the camera is in FRONT of them, behind the laptop, as in "
+                 "FRAME_9: there WIFE_G1 is at the left and HERO_V1 at the right. Nobody changes places."),
+        shots=[
+            (0.0, 3.3, "OVER THE BACK OF THE SOFA, static: HERO_V1 bends slowly forward until his big round head is almost at the screen, stops, and reads the price again; no mouth is visible, both faces are turned away from us. WIFE_G1 "
+                       "does not move at all. Visible: HERO_V1 and WIFE_G1 from behind, the laptop screen between them."),
+            (3.3, 6.2, "MEDIUM from the front as in FRAME_9: WIFE_G1 at the left turns her face to HERO_V1 and defends the puppy, proud, as if that explained everything; HERO_V1 at the right stares at the screen and does not blink. Visible: WIFE_G1, HERO_V1, the back of the laptop."),
+            (6.2, 10.0, "MEDIUM CLOSE from the front, the same places: a long silent second; HERO_V1 looks down at himself, at his own small white body and his collar, then up at his wife, and admits it quietly. WIFE_G1 tilts her head to him with real pity and lays one rounded hand on his shoulder. Visible: WIFE_G1, HERO_V1."),
+        ],
+        lines=[(1.3, 2.7, "HERO_V1", "seen from behind, very quiet, hoping he has read it wrong", "Four thousand dollars?"),
+               (3.8, 5.5, "WIFE_G1", "proud, completely serious", "He comes with a certificate."),
+               (7.3, 8.9, "HERO_V1", "small, honest, a little hurt", "I don't have a certificate.")],
+        final=("Medium close from the front: WIFE_G1 at the left with one hand on HERO_V1's shoulder, sorry for him; HERO_V1 at the right looking down at his collar."),
+        next_open=("later in the kitchen of the same flat: a round wooden table with ONE shiny new steel dog bowl exactly in the middle, HERO_V1 and WIFE_G1 sit opposite each other and both look at the bowl."),
+    ),
 ]
 # the pictures exactly as they went into Flow: free preparation pictures and starting frames with their later corrections.
 # Keys are clip numbers; in Flow the frames of clips 3-7 are still named FRAME_1-FRAME_5. Clip 1 is FRAME_COLD (FRAME_OPEN is the reference for its second picture), clip 2 is FRAME_HUG.
@@ -435,6 +530,7 @@ PREP = [
     tuple(FLOW["prep_open"]),
     *prep_person(2, "HERO_V1", "He is calm, friendly and slightly awkward."),
     *prep_person(2, "WIFE_G1", "She is warm and lively, her head slightly tilted."),
+    *map(tuple, FLOW["prep_home"]),
 ]
 
 # ---------------------------------------------------------------- the document
@@ -443,9 +539,10 @@ PROGRESS = [(1, "", "", ""), (2, "", "", "")] + [(d + 1, f"{d * 5 + 1}–{min(d 
 PROGRESS[0] = (1, "3–7", "клипове 3–7 са готови и проверени (50 кредита), 4 и 7 са поправени, видеото е 0:50 (28.12.2026)",
                "PUPS, WORKER_G2, VISITOR_G4, GURU_G6 и петте начални кадъра са във Flow (там са FRAME_1–FRAME_5). "
                "Съставки: 3–5 = FRAME_1–FRAME_3 + WORKER_G2 + VISITOR_G4 + PUPS; 6 = FRAME_4 + GURU_G6 + PUPS; 7 = FRAME_5 + WORKER_G2 + PUPS + ROOM_INSIDE.")
-PROGRESS[1] = (2, "1, 2 и 8–10", "кадрите за клипове 1 и 2 са готови (0 кредита), клиповете са одобрени и се пускат след 15:54; 8–10 предстоят",
-               "Във Flow са DRIVER_G7 (Algenib), ROOM_ALLEY и кадрите FRAME_COLD, FRAME_OPEN и FRAME_HUG. Остават HERO_V1 с якичка и WIFE_G1 с дълга коса (текстовете са готови). "
-               "Клип 1 = FRAME_COLD + FRAME_OPEN + DRIVER_G7 + WORKER_G2; клип 2 = FRAME_HUG + WORKER_G2 + DRIVER_G7 + PUPS.")
+PROGRESS[1] = (2, "1, 2 и 8–10", "петте клипа са направени (50 кредита, 28.12.2026), проверени и поправени без кредити, видеото е 1:40",
+               "Във Flow са DRIVER_G7 (Algenib), HERO_V1 с якичка (Achird), WIFE_G1 с дълга коса (Zephyr), ROOM_ALLEY, ROOM_LIVING, SCREEN_DOG и кадрите FRAME_COLD, FRAME_OPEN, FRAME_HUG, FRAME_8, FRAME_9 и FRAME_10. "
+               "Клип 1 = FRAME_COLD + FRAME_OPEN + DRIVER_G7 + WORKER_G2; клип 2 = FRAME_HUG + WORKER_G2 + DRIVER_G7 + PUPS; клип 8 = FRAME_8 + ROOM_INSIDE + WORKER_G2 + PUPS; "
+               "клип 9 = FRAME_9 + SCREEN_DOG + WIFE_G1 + HERO_V1; клип 10 = FRAME_10 + FRAME_9 + HERO_V1 + WIFE_G1.")
 RULES = [
     "Claude прави видеото сам във Google Flow: по 5 клипа на ден (50 безплатни кредита, 360p, 10 кредита на клип), докато станат 62 (10:20). Отделен акаунт и проект само за това видео.",
     "Ralitsa влиза в акаунта си сама. Преди да се харчат кредити, Claude пита.",
@@ -482,7 +579,30 @@ def check(i, c):
         assert len(t.split()) / (b - a) <= 3.6, (n, "too fast", t)
 
 
+NO_DOGS = [  # clips without the puppies: the only dog is a photograph
+    ("ONLY the puppies are real-looking animals with fur, ears, a nose and color.", "ONLY the dog in the photograph on the laptop screen has fur, ears, a nose and color."),
+    ("Only the puppies have color: red #B5622E and white #F8F4EC for PEANUT, golden #D9A441 and cream #F1D9A0 for BUTTER.", "The people are pure white; only the room and the photograph have color."),
+    ("ANIMALS: there are exactly two puppies in the whole clip, PEANUT and BUTTER, never a third dog; each always has four legs, one tail and his own coat. When a puppy passes a person or the other puppy he is completely in "
+     "front or completely behind, with clear distance, never through a body. Nothing new appears from behind a puppy. The puppies are healthy, clean and safe; nobody is rough with them.",
+     "ANIMALS: there is no living animal in this clip; the only dog is the photograph on the laptop screen."),
+    ("Puppies never speak.", "The dog in the photograph never speaks."),
+    ("names such as HERO_V1, WORKER_G2 or PEANUT", "names such as HERO_V1 or WIFE_G1"),
+]
+
+
 def video_prompt(i, c):
+    parts = video_parts(i, c)
+    if "PUPS" in c["cast"]:
+        return parts
+    text = "\x00".join(parts)
+    for a, b in NO_DOGS:
+        assert text.count(a) == 1, (i + 1, text.count(a), a[:60])
+        text = text.replace(a, b)
+    assert not re.search(r"PEANUT|BUTTER|PUPS|pupp(y|ies) (is|are) healthy", text), (i + 1, "puppy text in a clip without puppies")
+    return text.split("\x00")
+
+
+def video_parts(i, c):
     n = i + 1
     speakers = list(dict.fromkeys(w for _, _, w, _, _ in c["lines"]))
     set_ref = c.get("set_ref")
