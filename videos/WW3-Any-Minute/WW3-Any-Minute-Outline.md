@@ -63,11 +63,11 @@
 25. **Вратата, нощ.** Героят отваря с противогаз на лицето: *"Password?"* — *"Police."* — *"That's… correct."* Арест; ветеранът гледа от вратата си.
 
 ### Ден 6 (4:10–5:00)
-26. **Разпитът (връзка с клип 1).** *"Explain the map of the water supply."* — *"After the war, I want to know where the water is."*
-27. **Папката:** 14 неразкрити случая, най-отгоре снимка на откраднато градинско джудже. *"You're a suspect in all of them."* — *"The gnome?!"*
-28. *"Am I a terrorist?"* — *"You're worse. You're unpredictable."* Полицайката му слага гривна на глезена.
-29. **Стълбите пред участъка.** Водещият му бута микрофон: *"The man who panicked our city!"* — *"You panicked me!"*
-30. **Пейка, вечер.** Арестът му е вайръл, банката е закрила сметката му. *"The news scared me. Now the news is scared of me."*
+26. **Разпитът (връзка с клип 1).** *"Explain the water map."* — *"After the war, I want to know where the water is."*
+27. **Папката:** 14 неразкрити случая, най-отгоре снимка на откраднато градинско джудже. *"Fourteen unsolved cases. You're a suspect in all of them."* — *"The gnome?!"* … *"Is he okay?"*
+28. *"Am I dangerous?"* — *"You're worse. You're unpredictable."* Полицайката му слага гривна на глезена: *"Don't leave the city."* — *"Does it come in white?"*
+29. **Стълбите пред участъка.** Водещият му бута микрофон: *"The man who panicked our city!"* — *"You panicked me!"* — *"There it is. A confession."*
+30. **Пейка, вечер.** Арестът му е вайръл, банката е закрила сметката му. *"Nine million views. No bank account."* … *"The news scared me. Now the news is scared of me."*
 
 ### Ден 7 (5:00–5:50)
 31. **Рожденият му ден.** Гривната мига; единственото известие на телефона е от банката. Героят тихо: *"Happy birthday to me."*
