@@ -15,6 +15,7 @@
 5. [`how-we-work/04-tools-and-programs.md`](how-we-work/04-tools-and-programs.md): какво се ползва и какво работи на Mac-а и в облака
 6. [`how-we-work/06-fix-scenes.md`](how-we-work/06-fix-scenes.md): как се оправят дребни грешки в готов клип без кредити
 7. [`how-we-work/07-channel-lessons.md`](how-we-work/07-channel-lessons.md): какво показаха истинските зрители в YouTube и какво правим заради това
+   - [`how-we-work/08-strong-start.md`](how-we-work/08-strong-start.md): **силно начало**, задължително преди клип 1 на всяко видео и преди всеки Short
 8. `videos/<проект>/NOTES.md`: докъде е видеото и неговият дневник. Общите неща са в [`journal/notes.md`](journal/notes.md)
 
 Master prompt-ът (`master-prompts/White man prompt.docx`) е над всичко. Изключение са решенията на потребителя, записани в `01-rules.md`.
