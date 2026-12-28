@@ -38,7 +38,7 @@ NO_NAMES = ("NAMES LOCK: names such as HERO_V1, WORKER_G2 or PEANUT are only lab
 FORMAT = ("Create an EXACTLY 10-second smooth horizontal 16:9 cinematic 3D animated clip with {shots} connected timed shots, "
           "natural spoken English and accurate mouth sync. Do not display instructions, prompt syntax, captions or title words. "
           "No narrator, background music, cartoon sound effects, subtitles, speech bubbles, logos, watermarks or unnecessary written labels. "
-          "Besides the speech only these quiet natural sounds are heard: {sound}. LIGHT, must match the starting frame in every shot: {light}")
+          "Besides the speech only these {kind} sounds are heard: {sound}. LIGHT, must match the starting frame in every shot: {light}")
 ASK = "ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!"
 CHAR_LOCK = ("MANDATORY CHARACTER / REFERENCE LOCK: Use the uploaded IMG_1611 pure-white hero photo as the single definitive visual "
              "reference for every person. Create the SAME minimalist adorable soft-3D humanoid: enormous rounded white head, small narrow white "
@@ -147,6 +147,8 @@ HALF_BOWL = ("HALF-BOWL LOCK, the key picture of the whole film: when a puppy ha
 HALF_BREAD = ("HALF-BREAD LOCK, the first time we see the key gesture of the whole film: there is exactly ONE half of a small round bread roll, with one "
                "clear straight cut side. PEANUT does not eat it. He puts his nose on it and gently pushes it over the cardboard toward his friend, in one "
                "slow, careful movement. The bread never doubles, never disappears and never becomes whole.")
+BREAD_STILL = ("BREAD LOCK: there is exactly ONE flat half of a small round bread roll, its flat white cut side up, in front of PEANUT's paws. Nobody eats it, touches it or moves it in this clip. "
+               "The bread never doubles, never disappears and never becomes whole.")
 PUPS_SAFE = "The puppies are healthy, clean and safe; nobody is rough with them."
 PUPS_COLD = ("The puppies are wet, cold and hungry but NOT hurt: no wounds, no blood, no dirt on their faces; nobody is rough with them.")
 DIALOGUE_HEAD = ("EXACT SPOKEN DIALOGUE (local timestamps; natural pace, accurate synchronized 3D mouth shapes; a speaker's mouth closes when the line "
@@ -175,9 +177,18 @@ EVENING = ("evening: the high windows are dark blue #2A3A52, the corridor is lit
 NIGHT = ("night in steady rain: one cool street lamp #C9D6E2 high at the left, one round warm flashlight beam #FFE2B0 on the two puppies, dark blue "
          "surroundings #1E2A38; low exposure on the background, medium exposure on the puppies and faces, neutral white balance; the same night light "
          "in every shot, no daylight, no lightning.")
+NIGHT_COLD = ("night in a heavy downpour. Until 2.4s the two puppies are lit only by the cool blue street lamp #C9D6E2 high at the left, a bright cold rim on their wet fur and on the rain; at 2.4s one round "
+              "warm flashlight beam #FFE2B0 finds them from the right and stays on them to the end of the clip; dark blue surroundings #1E2A38; the faces are always clear and well lit, neutral white "
+              "balance; no daylight, no lightning. The arriving flashlight is the only change of light in the clip.")
+NIGHT_HUG = ("night in heavy rain: the cool blue street lamp #C9D6E2 shines from high at the left behind them and makes a cold rim on heads, fur and rain; the warm beam #FFE2B0 of the flashlight lying on the "
+             "cardboard at the right lights the two puppies and the face of WORKER_G2; dark blue surroundings #1E2A38; the faces are always clear and well lit, neutral white balance; the same light in every "
+             "shot, no daylight, no lightning.")
+OPEN_SET = ("PICTURE ROLES: two scene pictures are attached. FRAME_COLD, the close view of the two freezing puppies alone, is the starting frame at 0.0 seconds and also shows exactly how both puppies look in "
+            "this rain. FRAME_OPEN, with the two white people, the carrier and the same puppies, is only the reference for SHOT 2: the places of the four characters, the carrier and the flashlight. "
+            "The rain in every shot is as heavy as in FRAME_COLD.")
 ALLEY = dict(
     desc=("realistic dimensional 3D back entrance of a small closed shop at night in the rain, exactly as in the starting frame: a closed gray metal roller "
-          "shutter #6E767D in a dark brick wall #5A4640, a narrow torn awning above it from which water drips, wet dark asphalt #2F343A with puddles. On the "
+          "shutter #6E767D in a dark brick wall #5A4640, a narrow torn awning high above it, outside the starting picture, from which water drips, wet dark asphalt #2F343A with puddles. On the "
           "ground against the shutter lies one flat soaked piece of cardboard #A07C55. No legible signs, letters, numbers or logos anywhere."),
     palette=("shutter #6E767D, brick #5A4640, asphalt #2F343A, cardboard #A07C55, bread #C98F4E, carrier light-gray plastic #B8BEC4 with a steel wire door #A9AEB3, "
              "flashlight #1E1E24"),
@@ -186,35 +197,73 @@ ALLEY = dict(
 # ---------------------------------------------------------------- clips
 CLIPS = [
     dict(  # ------------------------------------------------------------ 1
-        cast=["DRIVER_G7", "WORKER_G2", "PUPS"], loc=ALLEY, light=NIGHT, half=True, gesture=HALF_BREAD, pups=PUPS_COLD,
-        sound="steady rain on metal, water dripping, a wire door creaking once, one small shivering whine from a puppy, bread sliding on wet cardboard",
-        state="this is the opening clip; there are no earlier events. Late at night two people from the dog shelter find two abandoned puppies behind a closed shop.",
-        props=("DRIVER_G7 holds ONE small light-gray plastic pet carrier by its top handle in the hand that is nearer to us, its wire door toward us; it is EMPTY and clearly "
-               "big enough for only one puppy. WORKER_G2 holds one small black flashlight in one hand; its beam lies on the puppies. On the cardboard, in front of "
-               "PEANUT's front paws, lies one HALF of a small round bread roll. There is no bowl."),
-        staging=("Low view at the height of the puppies, straight toward the shutter. ON SCREEN: in the middle on the cardboard the two wet puppies sit pressed together against the "
-                 "shutter, PEANUT left, BUTTER right, both facing us, their fur wet and flat; DRIVER_G7 stands at the left edge, turned to the right, the carrier hangs beside the "
-                 "puppies at the height of their heads; WORKER_G2 kneels at the right edge, turned to the left, both eyes visible, the flashlight in her hand. CAMERA AXIS LOCK: every "
-                 "shot is filmed from this same side; DRIVER_G7 always left, PEANUT left of BUTTER in the middle, WORKER_G2 always right."),
+        cast=["DRIVER_G7", "WORKER_G2", "PUPS"], loc=ALLEY, light=NIGHT_COLD, half=True, gesture=BREAD_STILL, pups=PUPS_COLD, set_text=OPEN_SET, sound_kind="natural",
+        sound=("a heavy downpour drumming on the metal shutter and splashing on the ground, heavy and close from the very first moment, a little softer under the spoken lines so that every word is clear; BUTTER's thin shivering whine at about 0.8s; the fast cold breath "
+               "of the two puppies; from 1.9s two pairs of steps in the puddles coming closer; after the last line the small wire door of the carrier opening with one long creak"),
+        state="this is the opening clip; there are no earlier events. Late at night two abandoned puppies are freezing in the rain behind a closed shop. Two people from the dog shelter are just finding them.",
+        presence=("in the starting still — only PEANUT and BUTTER, alone. DRIVER_G7 and WORKER_G2 are offscreen until 5.0s, then both are visible in SHOT 2. Nobody else enters."),
+        props=("The white cap belongs ONLY to DRIVER_G7 and the white bib apron ONLY to WORKER_G2: DRIVER_G7 wears no apron, his torso is one plain smooth white surface with no straps; "
+               "WORKER_G2 wears no cap, the top of her head is bare. DRIVER_G7 holds ONE small light-gray plastic pet carrier by its top handle in the hand that is nearer to the puppies; it is EMPTY "
+               "and clearly big enough for only one puppy. WORKER_G2 holds one small black flashlight in one hand; its beam lies on the puppies. On the cardboard, in front of PEANUT's front paws, "
+               "lies one HALF of a small round bread roll, its flat white cut side up. There is no bowl."),
+        staging=("CLOSE view from the wet ground, straight toward the shutter; the two puppies fill two thirds of the picture height. ON SCREEN: PEANUT left, sitting, leaning his body over his friend like a "
+                 "small roof against the rain; BUTTER right, curled small under PEANUT's chin; both look at us; drops hang from their chins and ears, their breath makes small white clouds; dense "
+                 "bright rain in front of and behind them, big drops splash around the cardboard. No people in the picture. Offscreen: DRIVER_G7 at the left, WORKER_G2 at the right. CAMERA AXIS LOCK: "
+                 "every shot is filmed from this same side; DRIVER_G7 always left, PEANUT left of BUTTER in the middle, WORKER_G2 always right."),
         shots=[
-            (0.0, 2.8, "LOW WIDE, static: DRIVER_G7 lifts the one small carrier a little and speaks immediately. The two puppies shiver in the flashlight beam and look up at him. "
-                       "Visible: DRIVER_G7, the carrier, PEANUT, BUTTER, WORKER_G2."),
-            (2.8, 6.8, "MEDIUM TWO-SHOT above the puppies from the same side: WORKER_G2 at the right looks from the puppies to DRIVER_G7 at the left and says it as if he had "
-                       "miscounted; he blinks slowly and answers without moving; the wire door of the empty carrier creaks. Visible: DRIVER_G7, the carrier, WORKER_G2."),
-            (6.8, 10.0, "LOW CLOSE on the puppies from the same side: at once PEANUT lowers his head and pushes the half bread roll with his nose over the wet cardboard to BUTTER; "
-                        "BUTTER, shivering, looks at it, then leans against him. The hand of WORKER_G2 with the flashlight sinks a little at the right; her face, close beside them, "
-                        "says her line almost to herself. Visible: PEANUT, BUTTER, the bread, WORKER_G2."),
+            (0.0, 5.0, "BIG CLOSE-UP of the two freezing puppies, the camera glides extremely slowly closer: this is the most important picture of the clip, give it time. The downpour beats down on them. "
+                       "Both shiver hard from head to paws. BUTTER whines, squeezes his eyes shut when a big drop hits his head, and crawls deeper under PEANUT's chin. PEANUT leans over him to keep the "
+                       "rain off him; water runs over his wrinkled forehead and drips from his chin, but he does not move away. At 2.4s a warm flashlight beam finds them from the right; both blink and "
+                       "slowly lift their big dark eyes to the light, afraid and hoping. The voice of DRIVER_G7 comes from outside the picture. Visible: only PEANUT, BUTTER and the bread."),
+            (5.0, 8.5, "MEDIUM WIDE as in FRAME_OPEN: DRIVER_G7 stands at the left with the one small carrier, WORKER_G2 kneels at the right with the flashlight, the two shivering puppies press together "
+                       "between them. WORKER_G2 cannot take her eyes off the puppies, then she lifts them to DRIVER_G7 and says it quietly. He looks at the carrier, not at the puppies, blinks once and "
+                       "answers. Both puppies look from her up to him, as if they understood. Visible: DRIVER_G7, the carrier, PEANUT, BUTTER, WORKER_G2."),
+            (8.5, 10.0, "BIG CLOSE-UP of the two puppies again: nobody speaks; the wire door of the carrier creaks open outside the picture. BUTTER quickly hides his face in PEANUT's neck; PEANUT holds still "
+                        "over him and looks straight up at us. Visible: only PEANUT, BUTTER and the bread."),
         ],
-        lines=[(0.2, 2.2, "DRIVER_G7", "flat, practical, already in a hurry", "We have one cage. Pick one."),
-               (3.1, 4.0, "WORKER_G2", "quiet, sure that he made a mistake", "There are two."),
-               (4.6, 6.2, "DRIVER_G7", "dry, no emotion, as if it were obvious", "That's why I said pick."),
-               (8.3, 9.4, "WORKER_G2", "almost a whisper, touched", "They saved half.")],
-        final=("Low close: PEANUT at the left, BUTTER at the right, pressed together, the half bread roll now in front of BUTTER; WORKER_G2 at the right edge looks at them, the warm beam "
-               "between them, rain behind."),
-        next_open=("the next day in the bright shelter, a close view from the corridor floor: one round steel bowl in the foreground, half empty and half full, PEANUT behind it at the "
-                   "left, BUTTER at the right, both dry, WORKER_G2 in the middle behind them with an empty paper bag, VISITOR_G4 at the right edge."),
+        lines=[(2.7, 4.4, "DRIVER_G7", "offscreen, flat, practical, already in a hurry", "We have one cage. Pick one."),
+               (5.3, 6.2, "WORKER_G2", "quiet, sure that he made a mistake", "There are two."),
+               (6.5, 8.0, "DRIVER_G7", "dry, no emotion, as if it were obvious", "That's why I said pick.")],
+        final=("Big close-up: PEANUT at the left leans over BUTTER at the right, BUTTER's face is hidden in his neck, PEANUT's big dark eyes look straight at us in the warm flashlight beam, heavy rain around "
+               "them, the half bread roll untouched in front of his paws."),
+        next_open=("the same rainy place a moment later, a low close view from the side along the wet cardboard: the half bread roll is large in the foreground, PEANUT's nose just touches it, BUTTER is "
+                   "behind it, WORKER_G2 kneels close beside them at the right, DRIVER_G7 is a soft figure at the left in the background with the open empty carrier."),
     ),
     dict(  # ------------------------------------------------------------ 2
+        cast=["DRIVER_G7", "WORKER_G2", "PUPS"], loc=ALLEY, light=NIGHT_HUG, half=True, gesture=HALF_BREAD, pups=PUPS_COLD, sound_kind="natural",
+        sound=("steady heavy rain on metal and on the wet ground, a little softer under the spoken lines so that every word is clear; the fast cold breath of the two puppies; the bread sliding slowly over wet "
+               "cardboard from 1.2s to 3.0s; one small whine from BUTTER at about 3.6s; in the hug one long relieved puppy breath and a wet tail beating softly on the cardboard"),
+        state=("Two people from the dog shelter found two abandoned, freezing puppies behind a closed shop. The van driver has only one small carrier and wants to take only one. State carried in: the carrier is open and "
+               "empty; the woman has laid her flashlight on the cardboard and has not answered him."),
+        props=("The white cap belongs ONLY to DRIVER_G7 and the white bib apron ONLY to WORKER_G2: DRIVER_G7 wears no apron, his torso is one plain smooth white surface with no straps; WORKER_G2 wears no cap, the top of "
+               "her head is bare. DRIVER_G7 holds ONE small light-gray plastic pet carrier in front of him with both hands, its wire door stands open; it is EMPTY and stays empty in this clip. One small black flashlight "
+               "lies on the cardboard at the right edge from the first to the last frame, its warm beam lies on the puppies and on WORKER_G2; nobody picks it up. Both hands of WORKER_G2 are empty. On the cardboard, in "
+               "front of PEANUT's nose, lies one HALF of a small round bread roll, its flat white cut side up. There is no bowl."),
+        staging=("LOW view from the wet cardboard at the height of the puppies' noses, looking diagonally along the shutter, which runs into the depth at the right. ON SCREEN: the half bread roll in the big foreground a "
+                 "little left of the middle; PEANUT left, his head lowered, his nose just touching the bread; BUTTER in the middle, close against PEANUT's side; WORKER_G2 kneels at the right, leaning down to them, both "
+                 "eyes visible; DRIVER_G7 small and soft in the background at the left with the open carrier, facing us. CAMERA AXIS LOCK: every shot is filmed from this same side; DRIVER_G7 always at the left, PEANUT "
+                 "left of BUTTER, WORKER_G2 always at the right."),
+        shots=[
+            (0.0, 4.6, "LOW CLOSE on the puppies and the bread, the camera almost still; nobody speaks, there is only rain: this is the most important picture of the clip, give it time. PEANUT shivers. He is hungry: he smells the "
+                       "bread and looks at it for a moment. Then he does not eat; he looks at BUTTER and with his nose slowly pushes the half bread roll over the wet cardboard to BUTTER's paws. BUTTER smells it, does not "
+                       "eat either, and lays his head on PEANUT's neck with a small whine. WORKER_G2 at the right does not move, she only watches. Visible: PEANUT, BUTTER, the bread, WORKER_G2, DRIVER_G7 soft in the "
+                       "background."),
+            (4.6, 6.2, "MEDIUM CLOSE on WORKER_G2 from the same side, still kneeling at the right, the two puppies in the lower left of the picture in front of her: her eyes are wide, she has understood; she says it almost "
+                       "without voice and does not look away from the puppies. Visible: WORKER_G2, PEANUT, BUTTER."),
+            (6.2, 10.0, "MEDIUM WIDE from the same side as the starting frame: DRIVER_G7 in the background lifts the one empty carrier a little and speaks. WORKER_G2 does not look at him. She leans forward and lays both bare arms gently "
+                        "around the backs of BOTH puppies and draws them together against her apron, her big round head bent over them like a roof against the rain. Her arms stay outside their bodies. She answers calmly over "
+                        "their heads. PEANUT closes his eyes, BUTTER rests his chin on her arm and his golden tail wags for the first time; both stop shivering. DRIVER_G7 slowly lowers the carrier and says nothing more. "
+                        "Visible: WORKER_G2, PEANUT, BUTTER, the bread, DRIVER_G7 with the carrier in the background."),
+        ],
+        lines=[(4.8, 5.7, "WORKER_G2", "almost a whisper, her voice nearly breaks", "They saved half."),
+               (6.5, 7.2, "DRIVER_G7", "from the background, flat, but quieter than before", "One cage."),
+               (7.6, 9.4, "WORKER_G2", "calm, warm and final, she has decided", "Then they'll share. They know how.")],
+        final=("WORKER_G2 kneels at the right and holds BOTH puppies in her two arms, PEANUT at the left with closed eyes, BUTTER at the right with his chin on her arm, the untouched half bread roll in front of them, warm "
+               "flashlight on the three of them, cold blue rain all around; DRIVER_G7 stands small in the background at the left, the empty open carrier lowered."),
+        next_open=("the next day in the bright shelter, a close view from the corridor floor: one round steel bowl in the foreground, half empty and half full, PEANUT behind it at the left, BUTTER at the right, both dry, "
+                   "WORKER_G2 in the middle behind them with an empty paper bag, VISITOR_G4 at the right edge."),
+    ),
+    dict(  # ------------------------------------------------------------ 3
         cast=["WORKER_G2", "VISITOR_G4", "PUPS"], loc=SHELTER, light=DAY, half=True,
         sound="kibble crunching, the bowl sliding a little on the floor",
         state=("State carried in: last night WORKER_G2 found the two abandoned puppies in the rain and brought both of them to the shelter, although there was a cage only for one. "
@@ -241,7 +290,7 @@ CLIPS = [
         next_open=("a moment later, a high angle over the visitor's shoulder, looking down: her white hat and shoulder large at the right, on the floor PEANUT and BUTTER look up, "
                    "WORKER_G2 kneels at the left behind them; the bowl in front of them is now empty."),
     ),
-    dict(  # ------------------------------------------------------------ 3
+    dict(  # ------------------------------------------------------------ 4
         cast=["WORKER_G2", "VISITOR_G4", "PUPS"], loc=SHELTER, light=DAY,
         sound="a tail beating softly against the floor",
         state=("The two puppies have just shared the last bowl, half and half. State carried in: an elegant visitor has asked which of them is the real breed; "
@@ -267,7 +316,7 @@ CLIPS = [
         next_open=("a few minutes later, a view along the whole corridor: VISITOR_G4 stands at the right and holds PEANUT in both arms like a handbag, he is already asleep; WORKER_G2 "
                    "stands at the left; BUTTER sits on the floor between them and looks up at PEANUT."),
     ),
-    dict(  # ------------------------------------------------------------ 4
+    dict(  # ------------------------------------------------------------ 5
         cast=["WORKER_G2", "VISITOR_G4", "PUPS"], loc=SHELTER, light=DAY,
         sound="one deep, slow, very loud puppy snore again and again",
         state=("The visitor wanted only the bulldog and was allowed to hold him. State carried in: PEANUT fell asleep in her arms within a minute; BUTTER is left on the floor and "
@@ -294,7 +343,7 @@ CLIPS = [
         next_open=("later the same day, at the window wall of the corridor, from behind a phone on a small tripod at the left: GURU_G6 kneels with one arm around PEANUT and smiles at "
                    "the phone; BUTTER sits close at the right, leaning into the picture."),
     ),
-    dict(  # ------------------------------------------------------------ 5
+    dict(  # ------------------------------------------------------------ 6
         cast=["GURU_G6", "PUPS"], loc=SHELTER, light=DAY,
         sound="small paws on the floor",
         state=("The visitor has left without a dog. State carried in: PEANUT is awake and back with BUTTER. An internet dog expert has come to the shelter, not to adopt but to "
@@ -321,7 +370,7 @@ CLIPS = [
         next_open=("evening, from inside the closed kennel: BUTTER and PEANUT sit side by side with their backs to us and look out through the bars; outside in the lamplight "
                    "WORKER_G2 stands beside a small blackboard with a piece of chalk."),
     ),
-    dict(  # ------------------------------------------------------------ 6
+    dict(  # ------------------------------------------------------------ 7
         cast=["WORKER_G2", "PUPS"], loc=SHELTER, light=EVENING, set_ref=True,
         sound="one short tap of chalk, a tail beating softly on the blanket",
         state=("The day is over and everybody has gone home without a dog. State carried in: all visitors looked only at PEANUT; BUTTER greeted every one of them with his tail."),
@@ -350,7 +399,7 @@ CLIPS = [
     ),
 ]
 # the pictures exactly as they went into Flow: free preparation pictures and starting frames with their later corrections.
-# Keys are clip numbers; in Flow the frames of clips 2-6 are still named FRAME_1-FRAME_5. The frame of clip 1 is not made yet.
+# Keys are clip numbers; in Flow the frames of clips 3-7 are still named FRAME_1-FRAME_5. Clip 1 is FRAME_COLD (FRAME_OPEN is the reference for its second picture), clip 2 is FRAME_HUG.
 FLOW = json.loads((HERE / "flow_texts.json").read_text(encoding="utf-8"))
 # the free picture of the empty kennel may go in as the fourth ingredient only where two characters are attached
 SET_TEXT = ("SET LOCK: one of the attached pictures (ROOM_INSIDE) shows this same kennel EMPTY, seen from inside. Use it only for the walls, the bars, the blanket and the floor; the camera and the light "
@@ -377,36 +426,40 @@ ROOM_ALLEY = ("16:9 cinematic still in a soft high-quality 3D animated family fi
               "steady rain. Low camera, 40 cm above the ground, straight toward a closed gray metal roller shutter #6E767D in a dark brick wall #5A4640. Above it a narrow torn awning, "
               "water drips from its edge. Wet dark asphalt #2F343A with puddles. On the ground against the shutter, in the middle, one flat soaked piece of cardboard #A07C55. One cool "
               "street lamp from high at the left, dark blue surroundings. Free empty ground at the left and at the right. No signs, text, letters, numbers, logos or watermarks.")
+ROOM_ALLEY_NEAR = "16:9 cinematic still in the same soft high-quality 3D animated family film style: exactly the same empty rainy place at night as in the attached picture, the same gray metal roller shutter, the same dark brick wall, the same wet asphalt and the same soaked cardboard, but now the camera has moved VERY CLOSE and low, about 35 cm above the ground and only one and a half meters from the cardboard. The flat soaked piece of cardboard #A07C55 lies on the ground in the middle foreground and is wide, almost half of the picture width. Behind it only the lower half of the shutter fills the middle of the background, with a strip of brick wall at the left and at the right. The awning itself is out of the picture; only drops fall from above. Free wet ground at the left and at the right of the cardboard. Steady rain, small puddles, cool light from high at the left, soft and clear enough to see every detail. EMPTY place without people and animals. No signs, text, letters, numbers, logos or watermarks."
 PREP = [
     *FLOW["prep"],
     *prep_person(2, "DRIVER_G7", "He stands very still, practical and unimpressed."),
-    ("ДЕН 2: ROOM_ALLEY, празното място под дъжда (образец за кадър 1)", ROOM_ALLEY),
+    ("ДЕН 2: ALLEY_FAR, празното място под дъжда отдалече", ROOM_ALLEY),
+    ("ДЕН 2: ROOM_ALLEY, същото място отблизо (съставка: ALLEY_FAR; образец за кадрите на клипове 1 и 2)", ROOM_ALLEY_NEAR),
+    tuple(FLOW["prep_open"]),
     *prep_person(2, "HERO_V1", "He is calm, friendly and slightly awkward."),
     *prep_person(2, "WIFE_G1", "She is warm and lively, her head slightly tilted."),
 ]
 
 # ---------------------------------------------------------------- the document
-# day 1 made clips 2-6, day 2 makes the new clip 1 and 7-10, then five a day
-PROGRESS = [(1, "", "", ""), (2, "", "", "")] + [(d + 1, f"{d * 5 + 1}–{d * 5 + 5}" if d * 5 + 5 <= N else f"{d * 5 + 1}", "предстои", "") for d in range(2, (N + 4) // 5)]
-PROGRESS[0] = (1, "2–6", "клипове 2–6 са готови и проверени (50 кредита), 3 и 6 са поправени, видеото е 0:50 (28.12.2026)",
+# day 1 made clips 3-7, day 2 makes the new clips 1-2 and 8-10, then five a day
+PROGRESS = [(1, "", "", ""), (2, "", "", "")] + [(d + 1, f"{d * 5 + 1}–{min(d * 5 + 5, N)}", "предстои", "") for d in range(2, (N + 4) // 5)]
+PROGRESS[0] = (1, "3–7", "клипове 3–7 са готови и проверени (50 кредита), 4 и 7 са поправени, видеото е 0:50 (28.12.2026)",
                "PUPS, WORKER_G2, VISITOR_G4, GURU_G6 и петте начални кадъра са във Flow (там са FRAME_1–FRAME_5). "
-               "Съставки: 2–4 = FRAME_1–FRAME_3 + WORKER_G2 + VISITOR_G4 + PUPS; 5 = FRAME_4 + GURU_G6 + PUPS; 6 = FRAME_5 + WORKER_G2 + PUPS + ROOM_INSIDE.")
-PROGRESS[1] = (2, "1 и 7–10", "предстои; промптът за клип 1 е готов", "Нови персонажи: DRIVER_G7 с фуражка, HERO_V1 с якичка и WIFE_G1 с дълга коса (текстовете са готови). "
-               "Клип 1 = началният кадър + DRIVER_G7 + WORKER_G2 + PUPS.")
+               "Съставки: 3–5 = FRAME_1–FRAME_3 + WORKER_G2 + VISITOR_G4 + PUPS; 6 = FRAME_4 + GURU_G6 + PUPS; 7 = FRAME_5 + WORKER_G2 + PUPS + ROOM_INSIDE.")
+PROGRESS[1] = (2, "1, 2 и 8–10", "кадрите за клипове 1 и 2 са готови (0 кредита), клиповете са одобрени и се пускат след 15:54; 8–10 предстоят",
+               "Във Flow са DRIVER_G7 (Algenib), ROOM_ALLEY и кадрите FRAME_COLD, FRAME_OPEN и FRAME_HUG. Остават HERO_V1 с якичка и WIFE_G1 с дълга коса (текстовете са готови). "
+               "Клип 1 = FRAME_COLD + FRAME_OPEN + DRIVER_G7 + WORKER_G2; клип 2 = FRAME_HUG + WORKER_G2 + DRIVER_G7 + PUPS.")
 RULES = [
-    "Claude прави видеото сам във Google Flow: по 5 клипа на ден (50 безплатни кредита, 360p, 10 кредита на клип), докато станат 61 (10:10). Отделен акаунт и проект само за това видео.",
+    "Claude прави видеото сам във Google Flow: по 5 клипа на ден (50 безплатни кредита, 360p, 10 кредита на клип), докато станат 62 (10:20). Отделен акаунт и проект само за това видео.",
     "Ralitsa влиза в акаунта си сама. Преди да се харчат кредити, Claude пита.",
     "Щастлив край (решение на Ralitsa за това видео, 28.12.2026).",
     "Мъжът носи бяла якичка, само якичката. Жената е с дълга права бяла коса. Всички хора са бели; цветни са само двете кученца.",
     "Движението на филма: кученцето изяжда половината, спира и побутва купичката с нос към приятеля си. Едно и също във всеки клип с храна (HALF-BOWL LOCK).",
     "Откъм коридора Peanut е винаги вляво, Butter вдясно. Когато гледаме отвътре в клетката, е обратното и промптът го казва.",
     "Най-много кадър + 3 персонажа в клип. Двете кученца влизат като един персонаж, PUPS.",
-    "Споменът (клипове 44–46): размиването, цветовете и ехото се слагат на компютъра след Flow, еднакво в трите клипа.",
+    "Споменът (клипове 45–47): размиването, цветовете и ехото се слагат на компютъра след Flow, еднакво в трите клипа.",
     "Всеки клип започва с нов кадър под нов ъгъл. Клиповете се пускат един по един, по реда на историята, и всеки се гледа преди следващия.",
     "Без нос, уши, ръкавици и ръб на китката при хората. Преди кредити листовете и кадрите се гледат увеличени.",
     "Готовите клипове минават през ffmpeg и Whisper (`tools/check_clips.py`), преди да влязат в `Two-Puppies-FULL.mp4`.",
 ]
-INTRO = ("61 клипа по 10 сек (10:10), 16:9, 3D, реплики на английски, без разказвач, по master prompt-а `White man prompt.docx`. Идеята е на Ralitsa. Планът е одобрен на "
+INTRO = ("62 клипа по 10 сек (10:20), 16:9, 3D, реплики на английски, без разказвач, по master prompt-а `White man prompt.docx`. Идеята е на Ralitsa. Планът е одобрен на "
          "28.12.2026; промптовете се пишат по 5 за всеки ден, за да се съобразят с истинските клипове от предния ден. Одобрените промптове не се променят.")
 
 
@@ -436,11 +489,11 @@ def video_prompt(i, c):
     assert not (set_ref and len(c["cast"]) > 2)
     who = ", ".join(c["cast"]).replace("PUPS", "PEANUT and BUTTER (the two puppies, saved together as PUPS)")
     return [
-        OPENING, FACE_RULE, HANDS, NO_NAMES, *([SET_TEXT] if set_ref else []),
-        FORMAT.format(shots=len(c["shots"]), sound=c["sound"], light=c["light"]), ASK,
+        OPENING, FACE_RULE, HANDS, NO_NAMES, *([SET_TEXT] if set_ref else []), *([c["set_text"]] if c.get("set_text") else []),
+        FORMAT.format(shots=len(c["shots"]), sound=c["sound"], kind=c.get("sound_kind", "quiet natural"), light=c["light"]), ASK,
         f"STORY POSITION: Clip {n} of {N}, timeline {ts(i * 10)}-{ts(n * 10)} of the {N * 10}-second story \"{TITLE}\". Story so far: {c['state']}",
         CHAR_LOCK, *[CHARS[k] for k in c["cast"]],
-        f"PRESENCE: in the starting still — {who}. Nobody else enters or leaves. No other person and no other animal is visible"
+        "PRESENCE: " + c.get("presence", f"in the starting still — {who}. Nobody else enters or leaves.") + " No other person and no other animal is visible"
         + ("" if "HERO_V1" in c["cast"] else "; HERO_V1 is not in this clip") + ".",
         "VOICE LOCK (full profile of every audible speaker; do not swap, drift or reuse voices): " + " ".join(VOICES[k] for k in speakers),
         "SETTING / PROPS / CURRENT STATES: " + c["loc"]["desc"] + " Props and states now: " + c["props"],
