@@ -1521,6 +1521,226 @@ CLIPS += [
     ),
 ]
 
+# 33 излезе с две вани, защото стаята беше описана с вана „by the back wall“, а героят седи във ваната отпред
+ONE_TUB = [("one long white enamel bathtub #EEF0EC on four short white feet by the back wall, filled to the rim with hundreds of bean cans with orange labels #E07A2F",
+            "ONE single white enamel bathtub #EEF0EC, the one HERO_V1 is sitting in, filled to the rim with hundreds of bean cans with orange labels #E07A2F; behind this bathtub there is only the tiled wall with the window, going straight down to the floor, and nothing stands in front of that wall")]
+
+# ---------------------------------------------------------------- day 7 (28.12.2026): clips 31-35, his birthday in the bathroom bunker, no new characters
+ROOM_BASE = BUNKER["desc"].split(" Places never change")[0]
+BIRTHDAY_PALETTE = ("wall tiles #7FA9A0, plaster #CFC8BA, floor #9BA3A1, bathtub #EEF0EC, bean-can labels orange #E07A2F, beans #9C4A2A, foil #C4C9CE, washing machine #E4E7E8, "
+                    "TV #1A1A1A, door #B98446, helmet olive #556B2F, wooden board #A0703F, bulb light #FFD9A0, ")
+def birthday_room(places, extra):
+    return dict(desc=ROOM_BASE + " " + places, palette=BIRTHDAY_PALETTE + extra)
+ROOM_ONLY = ("SET LOCK: the starting frame is the only picture of this room. In every shot it stays the same small bathroom: the same clean sea-green tiles, the same single white bathtub full of "
+             "orange-labeled bean cans, the same foil-covered window with its light brown wooden frame. There is exactly ONE bathtub; the walls around it are only tiles and bare plaster, with no "
+             "shower head, no pipe, no mirror and no second window. Nothing is added, replaced or moved, and every shot keeps the darkness of the starting frame. ")
+LEGS_HIDDEN = (" In this clip HERO_V1's short legs and the black ankle monitor on them are buried under the bean cans and are never seen; nothing at all is worn on the visible part of his body.")
+SAME_FACE = (" GRANDPA_G6 has exactly the same round, smooth, ageless toy face as HERO_V1, with the same two small dark ovals and the same short flat mouth and nothing else on it, also in the "
+             "closest view.")
+HERO_IN_TUB_RIGHT = ("HERO_V1 wears nothing that can be seen: no helmet, no gas mask. He sits inside the bathtub at its foot end, at the left of the screen, sunk to his waist among the bean cans, "
+                     "his body turned toward the door at the right. ")
+CAKE = ("one small round cake with white cream #F4EDE0 on a plain white plate, with exactly one thin blue candle #6FA8DC and one small warm flame #FFC46B, no writing on it")
+CAN_CANDLE = ("one open bean can with its orange label #E07A2F, beans #9C4A2A visible at the top and exactly one thin pale yellow birthday candle #F2D98B standing in them")
+NIGHT_TALK = ("night; warm soft light #F3C98B from the hallway through the open door at the right, two small warm candle flames #FFC46B between the two faces as the key light, the ceiling bulb is off, "
+              "low exposure, medium contrast, warm white balance, deep soft shadows at the edges, faint silver glints on the foil; all shots equally dark, never daylight.")
+# clip 31 was refused once (28.12.2026); plain words for the other bathtub clips. Not proven to help: the old text of 31 also passed later, 32 was refused twice
+TUB_WORDS = [("no skin color, no wrinkles, no hair, no separate fingers, no clothes and no shoes; only the one approved marker is worn.",
+              "a simple plain toy surface, no wrinkles, no hair, no separate fingers; only the one approved marker is worn."),
+             ("(every white character, every shot): bare hands. The arm", "(every white character, every shot): plain toy hands. The arm"),
+             ("are never seen; nothing at all is worn on the visible part of his body.", "are never seen; nothing is added to the visible part of the toy figure.")]
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 31
+        beat="Рожденият му ден, рано сутринта. Единственото съобщение е от банката: „Happy birthday. Your account remains closed.“ — „Happy birthday to me.“ Духа към червената лампичка на гривната като към свещичка; тя продължава да мига.",
+        cast=["HERO_V1"], face_extra=ANKLE_FACE, set_text=ROOM_ONLY,
+        # Flow blocked the first attempt ("may include harmful content", 28.12.2026, 0 credits taken): the same scene in clearer words
+        wording=[("no skin color, no wrinkles, no hair, no separate fingers, no clothes and no shoes; only the one approved marker is worn.",
+                  "a simple plain toy surface, no wrinkles, no hair, no separate fingers; only the one approved marker is worn."),
+                 ("(every white character, every shot): bare hands. The arm", "(every white character, every shot): plain toy hands. The arm"),
+                 ("; his other leg is bare. It stays", "; the other leg has nothing on it. It stays"),
+                 (" and nothing else: a flat black strap", ": a flat black plastic band"),
+                 ("one small black box and one tiny red light #E53935, closed around", "one small black plastic case and one tiny red signal light #E53935, worn around")],
+        loc=birthday_room("Places in this clip: HERO_V1 sits at the head end of the bathtub at the right of the screen, his feet point to the foot end at the left; the foil window is on the back wall "
+                          "above the middle of the tub. The door, the helmet, the washing machine and the TV are outside the picture in every shot.",
+                          "morning light #DCE6EE, phone #1E1E24, phone screen #F4F6F8, bank icon gray #7C828A, balloon and tiny light red #E53935, ankle monitor #1B1D20"),
+        sound=("one short soft phone buzz at 0.2 seconds, the hush of an early morning, a small clink of cans when the phone is laid down, one soft puff of breath at the end."),
+        state=("A few days later, early in the morning of his birthday. This is a dry, gentle comedy scene: HERO_V1 is safe, calm and a little grumpy, and his dry bathtub is only the place where he stores his "
+               "food cans; there is no water in it. State carried in: the bank has closed his account, and he must stay in the city because of the ankle monitor."),
+        props=(ANKLE_ON + " Here he faces the left of the screen, so this leg is the one nearer to the viewer. He sits on top of the bean cans, leaning back against the end of the tub, both short legs "
+               "stretched out on the cans in front of him. He holds one dark phone #1E1E24 in one rounded hand, turned three-quarter so that the viewer can see its white screen #F4F6F8; it shows only "
+               "one simple gray bank building with columns #7C828A and one small red balloon #E53935 above it, and never changes. No words, letters or numbers on the screen."),
+        light=("early morning in a room without a lamp: thin pale cool daylight #DCE6EE leaks in around the edges of the foil, a weak white glow from the phone on his face, the ceiling bulb is off, "
+               "low exposure, medium contrast, cool-neutral white balance; the blinking red light #E53935 on his leg is the only strong color."),
+        staging=("Medium side view from the front of the room at the height of the bathtub rim, the whole bathtub visible: HERO_V1 is at the right, turned three-quarter to the left, both eyes visible; the phone in his rounded "
+                 "hand is in the middle in front of the foil window and its bright screen is clearly readable; his other hand rests on the rim of the tub; his two feet lie on the orange cans at the left, the ankle monitor with its tiny blinking red light on the nearer leg. "
+                 "ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the right, his feet always at the left, the phone between them."),
+        shots=[
+            "SHOT 1 (0.0-5.9s) — MEDIUM SIDE VIEW, static: the phone buzzes once; HERO_V1 looks at it and reads the message aloud, dry, without moving; then he waits with a closed mouth for another "
+            "message. Nothing comes. Visible: HERO_V1, the phone.",
+            "SHOT 2 (5.9-10.0s) — LOW VIEW over his feet from the same side of the room, static: the ankle monitor with the blinking red light is large and sharp in the left foreground, HERO_V1 behind "
+            "it at the right. He lays the phone face down on the cans and speaks quietly to himself. At 8.6 seconds he bends his head a little toward the red light, and puffs "
+            "at it once, the way one blows out a birthday candle. The red light goes on blinking. He stays still and looks at it. Visible: HERO_V1, the ankle monitor.",
+        ],
+        lines=[("0.7-2.4", "HERO_V1", "dry, a little hopeful", "One message. From my bank."),
+               ("3.0-5.3", "HERO_V1", "reading aloud, flat", "Happy birthday. Your account remains closed."),
+               ("6.8-8.1", "HERO_V1", "very quiet, simple", "Happy birthday to me.")],
+        final=("Low view: the blinking red light of the ankle monitor sharp at the left, HERO_V1 behind it at the right, his giant head bent toward it, mouth closed again." + END_HOLD),
+        next_open=("late the same evening, a close view of HERO_V1 from the front in the dark bathtub: he holds an open bean can in both rounded hands, and one small birthday candle burns in the beans."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture, early morning, dim: thin pale cool daylight around the edges of the silver "
+               "foil on the window, no lamp. Close side view at the height of the bathtub rim. At the right: " + HERO_BARE.replace(", no accessory)", ")") + ", sitting on top of orange-labeled bean cans "
+               "#E07A2F in the white bathtub, leaning back against its end, turned three-quarter to the left, both eyes and the whole mouth visible, looking at a dark phone in one simple rounded white "
+               "hand. The phone is large in the middle, its white screen turned three-quarter to the viewer with only one simple gray bank building with columns and one small red balloon above it. His "
+               "two short legs lie stretched out on the cans toward the left; around the leg nearer to the viewer, just above the foot, one black ankle monitor: a flat black strap with a small black "
+               "box and one tiny red light. The other leg is bare. No door, no TV, no taps. Only this one character. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 32
+        beat="Емоционален момент 1, нощ: свещичка в консерва боб. „Okay. Make a wish.“ Тишина. „Somebody. Anybody. Not the police.“ Духа я, тъмно е. После някой чука три пъти.",
+        cast=["HERO_V1"], face_extra=LEGS_HIDDEN, set_text=ROOM_ONLY, wording=TUB_WORDS,
+        loc=birthday_room("Places in this clip: the camera stands near the head end of the bathtub and looks at HERO_V1, who sits at the foot end facing it; behind him at the left, soft and dark, the small black TV, "
+                          "switched off, on the white washing machine. The door is outside the picture, beyond the right edge.",
+                          "candle pale yellow #F2D98B, flame #FFC46B, night glint #8FA3B5, tiny light red #E53935"),
+        sound=("near silence: the tiny crackle of the candle, one soft breath when he blows, then nothing at all, then exactly three soft knocks on a wooden door from outside the right edge of the picture, "
+               "between 8.6 and 9.2 seconds."),
+        state=("Late the same evening; a quiet, gentle comedy scene, HERO_V1 is safe and the bathtub is dry, it only stores his food cans. Nobody has called and nobody has written all day. HERO_V1 makes his own birthday cake from the only thing he owns. State carried in: he has four hundred cans of "
+               "beans and one birthday candle, like the ones on a cake; what he does not know yet: a kind neighbor is already on his way with a real cake."),
+        props=(HERO_IN_TUB_RIGHT.replace("at the left of the screen, ", "") .replace("his body turned toward the door at the right", "facing the camera") + "He holds " + CAN_CANDLE + ", burning with "
+               "one small warm flame #FFC46B, in both rounded hands in front of his chest. There is only this one candle in the room. From between the cans in front of him, at the right, one very faint steady red reflection #E53935 "
+               "lies on the cans."),
+        light=("dark night room; until 7.2 seconds the single small candle flame #FFC46B is the only key light, warm on his face from below, everything else almost black; when the flame is out, only a "
+               "weak cool night glint #8FA3B5 from the foil stays on his round head and shoulders and a faint red reflection between the cans, all shapes still readable; very low exposure, warm white "
+               "balance, never daylight, no lamp is switched on."),
+        staging=("Close medium view from the front, a little above the rim of the tub: HERO_V1 is a little to the right of the middle of the picture, facing the camera, his whole face visible with one eye at each side; the "
+                 "can with the burning candle is in front of his chest, the flame just below his mouth without touching or covering it; orange cans around him, the dark TV on the washing machine behind him at the left. ON SCREEN: "
+                 "HERO_V1 a little right of the middle; the door beyond the right edge."),
+        shots=[
+            "SHOT 1 (0.0-6.9s) — CLOSE MEDIUM from the front, almost still, a very slow push-in: HERO_V1 looks at the flame and speaks softly. Then more than two seconds pass in which nothing happens: "
+            "only the flame moves and its light trembles on his face, his mouth closed. Then he says his wish aloud, slowly. Visible: HERO_V1, the can with the candle.",
+            "SHOT 2 (6.9-10.0s) — the same camera, no cut and no change of place: he puffs once, the way one blows out a birthday candle; at 7.2 seconds the flame goes out, a thin thread of smoke rises, and it is "
+            "dark. He sits still in the dark with a closed mouth. After the three knocks he slowly lifts his head and turns it toward the right edge of the picture. Visible: HERO_V1, the can with "
+            "the smoking candle.",
+        ],
+        lines=[("0.8-2.2", "HERO_V1", "soft, to himself", "Okay. Make a wish."),
+               ("4.4-6.5", "HERO_V1", "slow, honest, the last words dry", "Somebody. Anybody. Not the police.")],
+        final=("Close medium in the dark: HERO_V1 with the can and the smoking candle in his hands, his giant head turned toward the door beyond the right edge, listening." + END_HOLD),
+        next_open=("a moment later, a low view from the floor near the door: the door stands half open, GRANDPA_G6 stands in it, large at the right, with a small birthday cake in both rounded hands; "
+                   "HERO_V1 sits farther back in the dark bathtub at the left, the can with the dead candle in his hands."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture but late at night and almost black; the only light is one small candle flame. "
+               "Close medium view from the front, a little above the rim of the bathtub. In the middle: " + HERO_BARE + ", sitting up to his waist among orange-labeled bean cans #E07A2F in the white "
+               "bathtub, looking straight toward the viewer, his face seen from the front with one eye at each side of the middle of the face, the whole mouth visible. In both simple rounded white hands "
+               "he holds one open bean can in front of his chest; exactly one thin pale yellow birthday candle stands in the beans and burns with one small warm flame, lower than his mouth. Behind him, "
+               "soft and dark, a small old black TV, switched off, on a white washing machine. No lamp, no door, no second candle. Only this one character. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 33
+        beat="Ветеранът е на прага с малка торта. „Password?“ — „Cake.“ — „That's… correct.“ — „Nobody should be alone in a bunker on his birthday.“",
+        cast=["HERO_V1", "GRANDPA_G6"], face_extra=LEGS_HIDDEN + SAME_FACE, wording=TUB_WORDS,
+        set_text=("SET LOCK: one attached picture is the starting frame with both characters. Another shows the SAME bathroom at night EMPTY, from the same camera, and is used only for the set. Copy "
+                  "its sea-green tiles, its single white bathtub full of orange-labeled bean cans, its foil-covered window, its half-open wooden door and its darkness. Nothing in the room is redesigned, "
+                  "replaced or added in any shot: no second bathtub, no shower head, no pipe, no mirror, no lamp. "),
+        loc=birthday_room("Places in this clip: the bathtub stands at the left and in the middle along the back wall, the half-open door with the warm hallway behind it is at the right. The washing "
+                          "machine, the TV and the hanging helmet are outside the picture.",
+                          "hallway light #F3C98B, cake cream #F4EDE0, candle blue #6FA8DC, flame #FFC46B, candle pale yellow #F2D98B"),
+        sound=("the hush of the night, a short creak of the wooden door at 0.2 seconds, two slow soft steps after 5 seconds; no music."),
+        state=("A moment later. The wish has been heard: somebody has knocked, and it is not the police. The last time HERO_V1 asked for a password at a door, he was arrested. State carried in: his only "
+               "candle is blown out and the room is dark."),
+        props=(HERO_IN_TUB_RIGHT + "He holds " + CAN_CANDLE + "; this candle is out, without a flame. GRANDPA_G6 wears only his one white medal and holds, in both rounded hands at the height of his "
+               "waist, below the medal, " + CAKE + ". The wooden door stands half open from the first frame, GRANDPA_G6 stands in the opening and does not touch the door."),
+        light=("night; warm soft light #F3C98B from the hallway behind GRANDPA_G6, the small warm candle flame #FFC46B on the cake lights his face from below and later the face of HERO_V1, the ceiling bulb "
+               "is off, low exposure, medium-high contrast, warm white balance; both shots equally dark, never daylight."),
+        staging=("Low three-quarter view from the floor at the front right of the room, near the door, looking up a little: GRANDPA_G6 with the glowing cake is large at the right in the half-open door, "
+                 "turned three-quarter to the left; HERO_V1 is smaller, farther back at the left in the bathtub, turned three-quarter to the right. Both faces are fully visible with both eyes, with "
+                 "wide clear space between the two bodies. ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the left in the tub, GRANDPA_G6 always at the right; nobody changes sides."),
+        shots=[
+            "SHOT 1 (0.0-4.9s) — LOW THREE-QUARTER TWO-SHOT, static: HERO_V1 sits stiffly in the dark and asks strictly; GRANDPA_G6 looks down at his cake, then at him, and answers seriously. HERO_V1 "
+            "needs a moment and gives in. Visible: HERO_V1, GRANDPA_G6.",
+            "SHOT 2 (4.9-10.0s) — MEDIUM TWO-SHOT from the same side: GRANDPA_G6 stands two small steps closer, still well away from the tub, and slowly holds out the cake with both hands while he "
+            "speaks; the warm light of the flame reaches HERO_V1's face. HERO_V1 lets his can sink onto the pile and does not answer, his mouth closed. Visible: HERO_V1, GRANDPA_G6.",
+        ],
+        lines=[("0.8-1.4", "HERO_V1", "strict, a little too loud, careful", "Password?"),
+               ("2.0-2.6", "GRANDPA_G6", "calm, serious", "Cake."),
+               ("3.3-4.3", "HERO_V1", "small voice, a pause in the middle", "That's... correct."),
+               ("5.4-9.1", "GRANDPA_G6", "warm, slow, simple", "Nobody should be alone in a bunker on his birthday.")],
+        final=("Medium two-shot: GRANDPA_G6 at the right holding out the small cake with the burning candle, HERO_V1 at the left in the tub, the warm light on his face, both still." + END_HOLD),
+        next_open=("a little later, a medium view at the height of the tub: GRANDPA_G6 sits on the front rim of the bathtub at the right with HERO_V1's olive-green helmet in his lap; the cake and the bean can "
+                   "stand side by side on a wooden board, now with two burning candles; HERO_V1 listens at the left."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture but at night, the lamp off. Low three-quarter view from the floor near the door. "
+               "At the right, large, standing in the half-open wooden door with warm hallway light behind him: GRANDPA_G6 exactly as on his saved picture, the same smooth white #FFFFFF toy-like figure with "
+               "the same simple round face as the main character, ONE large round white medal on a short wide ribbon on the chest; in both simple rounded white hands, below the medal, he holds one small "
+               "round cake with white cream and exactly one thin blue burning candle. At the left, smaller and farther back: " + HERO_BARE + ", sitting up to his waist among orange-labeled bean cans "
+               "#E07A2F in the white bathtub, turned three-quarter to the right toward the door, holding one open bean can with one thin pale yellow candle that is NOT burning. Both eyes and the whole "
+               "mouth of each face visible, wide clear space between them. Silver foil on the window between them. Only these two characters. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 34
+        beat="Емоционален момент 2, на ръба на ваната, с каската на героя в скута. „I was in a real war. Nobody was prepared. We were scared kids.“ Слага ръка върху каската като върху детска глава.",
+        cast=["HERO_V1", "GRANDPA_G6"], face_extra=LEGS_HIDDEN + SAME_FACE + " The olive-green helmet is only held in his lap; nobody wears it.", set_text=ROOM_ONLY, wording=TUB_WORDS + ONE_TUB,
+        loc=birthday_room("Places in this clip: seen from the front of the room, HERO_V1 sits in the bathtub at the left, GRANDPA_G6 sits on the front rim of the bathtub at the right, his "
+                          "short legs hanging down in front of the tub, the wooden board lies across the tub between them; the foil window is behind them, and the half-open wooden door with the warm hallway is behind GRANDPA_G6 at the right. The washing machine and the TV are outside the picture.",
+                          "hallway light #F3C98B, cake cream #F4EDE0, candle blue #6FA8DC, flame #FFC46B, candle pale yellow #F2D98B"),
+        sound=("near silence: the tiny crackle of two candles, one quiet dull tap when his hand comes to rest on the helmet; no music."),
+        state=("A little later the same night. The neighbor has lit HERO_V1's candle again with his own, has taken the helmet from its hook and has sat down. For weeks everybody has shouted about a war; he "
+               "is the only one who has been in one, and he speaks quietly. State carried in: HERO_V1 has asked him nothing; he only listens."),
+        props=(HERO_IN_TUB_RIGHT + "His rounded hands rest on the cans. A plain wooden board #A0703F lies across the tub between the two; on it stand side by side " + CAKE + ", and " + CAN_CANDLE +
+               ", burning again with one small warm flame, its round metal lid standing open. GRANDPA_G6 wears only his one white medal; HERO_V1's olive-green helmet #556B2F lies in his lap, round side up, held with both rounded hands; the medal hangs on his chest right above it."),
+        light=NIGHT_TALK,
+        staging=("Medium two-shot from the front at the height of the tub rim: GRANDPA_G6 is large at the right, sitting on the rim, his face almost from the front, turned a little to the left; HERO_V1 is at the left in the tub, his "
+                 "face almost from the front, turned a little to the right; the two burning candles on the board are between them, lower than both faces. Both faces are fully visible with both eyes, clear space between the "
+                 "bodies. ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the left, GRANDPA_G6 always at the right; nobody changes place."),
+        shots=[
+            "SHOT 1 (0.0-4.0s) — MEDIUM TWO-SHOT, static: GRANDPA_G6 looks down at the helmet in his lap, turns it a little in his hands and begins quietly. HERO_V1 looks at him, not moving. Visible: "
+            "HERO_V1, GRANDPA_G6.",
+            "SHOT 2 (4.0-10.0s) — CLOSER TWO-SHOT from the same side, very slow push-in: GRANDPA_G6 speaks without looking up, with a long pause between the sentences. With the last sentence he lays one "
+            "rounded hand on top of the helmet, gently, as if on the head of a child, and leaves it there. HERO_V1 slowly lowers his giant head toward the helmet, mouth closed. Visible: HERO_V1, "
+            "GRANDPA_G6.",
+        ],
+        lines=[("1.0-3.2", "GRANDPA_G6", "quiet, plain, no drama", "I was in a real war."),
+               ("4.7-6.0", "GRANDPA_G6", "slow, plain", "Nobody was prepared."),
+               ("7.0-8.6", "GRANDPA_G6", "very soft, warm", "We were scared kids.")],
+        final=("Closer two-shot: GRANDPA_G6 at the right with one hand resting on the olive-green helmet in his lap, HERO_V1 at the left looking at that hand, the two small flames between them." + END_HOLD),
+        next_open=("later the same night, a close view at the height of the two candles, now burned halfway down: the flames are in the middle of the foreground, HERO_V1 behind them at the left, GRANDPA_G6 behind "
+                   "them at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture but at night, the lamp off, lit only by two small candle flames and a little warm "
+               "light from the right. Medium two-shot from the front at the height of the bathtub rim. At the right, large, sitting on the front rim of the white bathtub with his short legs hanging down: GRANDPA_G6 "
+               "exactly as on his saved picture, the same smooth white #FFFFFF toy-like figure with the same simple round face as the main character, ONE large round white medal on a short wide ribbon on the "
+               "chest; he holds an olive-green military helmet #556B2F in his lap with both simple rounded white hands and looks down at it, nothing on his head. At the left, in the tub: " + HERO_BARE +
+               ", sitting up to his waist among orange-labeled bean cans #E07A2F, turned three-quarter to the right, looking at him, nothing on his head. Between them on a plain wooden board across the tub: one "
+               "small round white cake with one thin blue burning candle, and one open bean can with one thin pale yellow burning candle. Both eyes and the whole mouth of each face visible, clear space "
+               "between the bodies. Only these two characters. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 35
+        beat="„What saved us were people who kept talking.“ — „So the beans won't save me.“ — „Beans helped. A little.“ Двамата вдигат по една консерва за наздраве.",
+        cast=["HERO_V1", "GRANDPA_G6"], face_extra=LEGS_HIDDEN + SAME_FACE, set_text=ROOM_ONLY, wording=TUB_WORDS + ONE_TUB,
+        loc=birthday_room("Places in this clip: seen from the front of the room, HERO_V1 sits in the bathtub at the left, GRANDPA_G6 sits on the front rim of the bathtub at the right, the wooden board with "
+                          "the two candles is in the middle in front of them; the foil window is behind them between the two heads, and the edge of the wooden door is behind GRANDPA_G6 at the right. The washing machine, the TV and the helmet are outside the picture.",
+                          "hallway light #F3C98B, cake cream #F4EDE0, candle blue #6FA8DC, flame #FFC46B, candle pale yellow #F2D98B"),
+        sound=("near silence: the tiny crackle of two candles, the soft scrape of a can taken from the pile; the two raised cans do not touch; no music."),
+        state=("Later the same night; the candles have burned halfway down. The neighbor gives him the only advice in the whole film that costs nothing. HERO_V1 looks at the four hundred cans for which he "
+               "has given up his savings, his job and his name. State carried in: he is no longer alone tonight."),
+        props=(HERO_IN_TUB_RIGHT + "His rounded hands rest on the cans. On the plain wooden board #A0703F stand side by side " + CAKE + ", and " + CAN_CANDLE + ", also burning; both candles are only half "
+               "as long as before. GRANDPA_G6 wears only his one white medal; his hands rest in his empty lap. One closed bean can lies on the pile within reach of each of them."),
+        light=NIGHT_TALK,
+        staging=("Close view from the front at the height of the candle flames: the cake and the bean can with the two small flames are sharp in the middle of the foreground; right behind them, large, HERO_V1 at the "
+                 "left, his face almost from the front, turned a little to the right, and GRANDPA_G6 at the right, his face almost from the front, turned a little to the left. No flame or candle covers a face; both faces are fully visible with both eyes, clear "
+                 "space between the bodies. ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the left, GRANDPA_G6 always at the right; nobody changes place."),
+        shots=[
+            "SHOT 1 (0.0-4.4s) — CLOSE TWO-SHOT at candle height, static: GRANDPA_G6 looks at the flames, then at HERO_V1, and speaks slowly. HERO_V1 listens, mouth closed. Visible: HERO_V1, "
+            "GRANDPA_G6.",
+            "SHOT 2 (4.4-10.0s) — MEDIUM TWO-SHOT from the same side, static, the bathtub full of orange cans visible again: HERO_V1 lowers his giant head, looks over all the cans around him and draws his conclusion. GRANDPA_G6 thinks about it "
+            "honestly, takes one can from the pile with one rounded hand and raises it a little, like a glass, while he answers; HERO_V1 takes one can too and raises it the same way. The two cans stay "
+            "apart and never touch. Visible: HERO_V1, GRANDPA_G6.",
+        ],
+        lines=[("0.7-3.8", "GRANDPA_G6", "warm, slow, certain", "What saved us were people who kept talking."),
+               ("4.9-6.7", "HERO_V1", "quiet, matter-of-fact", "So the beans won't save me."),
+               ("7.4-9.0", "GRANDPA_G6", "dry, kind, a pause in the middle", "Beans helped. A little.")],
+        final=("Medium two-shot: HERO_V1 at the left and GRANDPA_G6 at the right, each with one raised bean can like a glass, the two half-burned candles between them, both calm." + END_HOLD),
+        next_open=("the next morning, a straight frontal view of the small black TV on the washing machine: ANCHOR_G1 sits behind his news desk on the screen, and the round white head of HERO_V1 in his "
+                   "olive-green helmet is seen from behind at the lower right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture but at night, the lamp off, lit only by two small candle flames and a little warm "
+               "light from the right. Close view from the front at the height of the flames. In the middle of the foreground on a plain wooden board: one small round white cake with one short half-burned blue "
+               "candle, and one open bean can with one short half-burned pale yellow candle, both burning. Behind them at the left: " + HERO_BARE + ", sitting among orange-labeled bean cans #E07A2F in the "
+               "white bathtub, turned three-quarter to the right. Behind them at the right, sitting on the rim of the bathtub: GRANDPA_G6 exactly as on his saved picture, the same smooth white #FFFFFF "
+               "toy-like figure with the same simple round face as the main character, ONE large round white medal on a short wide ribbon on the chest, turned three-quarter to the left, his hands empty. "
+               "The candles are lower than the mouths and cover no face; both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two characters. " + FRAME_CLEAN),
+    ),
+]
+
 # Free preparation pictures (Nano Banana, 0 credits), made before the starting frames of the day
 SHEET = ("Character turnaround sheet of exactly the same character as the reference portrait. One row of four full-body standing views at the "
          "same height and scale, left to right: front, three-quarter, side profile, back. Same huge round head, same smooth matte #FFFFFF body "
@@ -1559,6 +1779,9 @@ PREP = [
      "Edit this image. Remove both white figures, the paper cup and all photos from the table; show the empty steel table, both empty metal chairs, the hanging lamp, the dark one-way "
      "mirror and the gray-green walls behind them. Keep the camera, the room, the furniture, the colors and the light exactly as they are. The room is EMPTY: no people, no "
      "characters, no reflections of figures in the mirror. No text or watermarks."),
+    ("ДЕН 7: ПРАЗНАТА БАНЯ НОЩЕМ (room-bunker-night), само за клип 33 (прави се от готовия кадър 33)",
+     "Edit this image. Remove both white figures, the cake and the bean can with the candle; show the empty bathtub full of bean cans, the half-open door and the warm hallway behind it. Keep the camera, the "
+     "room, the door, the foil window, the colors and the darkness exactly as they are. The room is EMPTY: no people, no characters. No text or watermarks."),
 ]
 
 # ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
@@ -1593,9 +1816,9 @@ OUTLINE = [
     "„Am I dangerous?“ — „You're worse. You're unpredictable.“ Полицайката му слага гривна на глезена. „Does it come in white?“",
     "Пред участъка водещият му бута микрофон: „The man who panicked our city!“ — „You panicked me!“ — „There it is. A confession.“",
     "Пейка, вечер: арестът е вайръл, банката е закрила сметката. „Nine million views. No bank account.“ — „Now the news is scared of me.“",
-    "Рожденият му ден: единственото известие е от банката. „Happy birthday to me.“",
-    "Емоционален момент 1: свещичка в консерва боб в банята-бункер. Духа я. Тишина.",
-    "Ветеранът с малка торта: „Nobody should be alone in a bunker on his birthday.“",
+    "Рожденият му ден: единственото съобщение е от банката. „Happy birthday. Your account remains closed.“ — „Happy birthday to me.“ Духа към мигащата гривна.",
+    "Емоционален момент 1: свещичка в консерва боб. „Okay. Make a wish.“ — „Somebody. Anybody. Not the police.“ Духа я. Тъмно. Три почуквания.",
+    "Ветеранът с малка торта: „Password?“ — „Cake.“ — „That's… correct.“ — „Nobody should be alone in a bunker on his birthday.“",
     "Емоционален момент 2: „I was in a real war. Nobody was prepared. We were scared kids.“",
     "„What saved us were people who kept talking.“ — „So the beans won't save me.“ — „Beans helped. A little.“",
     "Водещият: „Breaking: peace agreement signed.“ Героят замръзва, гривната бипка.",
@@ -1624,6 +1847,8 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
+PROGRESS[6] = (7, "31–35", "петте кадъра са готови; 31–34 са готови, проверени и във филма (28.12.2026); 35 предстои", "Няма нови персонажи. Съставки: 31 и 32 = кадър + HERO_V1; 33 = кадър + HERO_V1 + GRANDPA_G6 + празната баня "
+               "нощем; 34 и 35 = кадър + HERO_V1 + GRANDPA_G6. Образци от готовото видео: `frames/day7-refs/`.")
 PROGRESS[5] = (6, "26–30", "готово (28.12.2026): в `WW3-FULL.mp4`, 4:10–5:00; 5 от 5 дословно (Whisper), 26, 27 и 30 са поправени без кредити", "Нов персонаж: OFFICER_G10 (Kore): Portrait + Body преди клип 28. Съставки: 26 = кадър + HERO_V1 + "
                "DETECTIVE_G7; 27 = същите + празната стая; 28 = кадър + HERO_V1 + DETECTIVE_G7 + OFFICER_G10; 29 = кадър + HERO_V1 + ANCHOR_G1; 30 = кадър + HERO_V1. "
                "Образци от готовото видео: `frames/day6-refs/`.")
@@ -1703,6 +1928,15 @@ EYES_LOCK = ("EYES LOCK (every white character, every shot, every emotion): each
 
 
 def video_prompt(i, c):
+    """The finished paragraphs; c["wording"] = [(old, new)] replaces words in this one clip only (after a refusal in Flow)."""
+    paras = video_paragraphs(i, c)
+    for a, b in c.get("wording", []):
+        assert any(a in x for x in paras), f"clip {i + 1}: not found: {a[:60]}"
+        paras = [x.replace(a, b) for x in paras]
+    return paras
+
+
+def video_paragraphs(i, c):
     n = i + 1
     new = n >= 16
     start, end = i * 10, n * 10
@@ -1717,7 +1951,8 @@ def video_prompt(i, c):
         *([EYES_LOCK] if n >= 28 else []),
         *([c["set_text"]] if c.get("set_text") else []),
         *([SET_LOCK + c.get("set_extra", "")] if c.get("set_lock") else []),
-        FORMAT.format(shots=len(c["shots"])) + (f" LIGHT, must match the starting frame in every shot: {c['light']}" if new else ""),
+        (FORMAT.replace("background music, sound effects,", "background music, invented sound effects,") if c.get("sound") else FORMAT).format(shots=len(c["shots"]))
+        + (f" SOUND, only quiet natural sounds of the scene: {c['sound']}" if c.get("sound") else "") + (f" LIGHT, must match the starting frame in every shot: {c['light']}" if new else ""),
         ASK,
         f"STORY POSITION: Clip {n} of {N}, timeline {ts(start)}-{ts(end)} of the {N * 10}-second story \"{TITLE}\". "
         f"Story so far: {c['state']}",

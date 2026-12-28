@@ -1,0 +1,19 @@
+Create an EXACTLY 6-second smooth horizontal 16:9 cinematic 3D animated clip, one single static shot, natural spoken English and accurate mouth sync. LIGHT: soft even daylight in a plain quiet room. No narrator, background music, sound effects, subtitles, captions, title words, logos or watermarks. The voice is clean, close and clear, with a completely silent room behind it.
+
+FACE AND BODY RULE: HERO_V1 is a smooth white toy-like figure, exactly as on the saved character picture. Between the eyes and the mouth the surface is smooth and empty like an egg; the sides of the head are one smooth empty curve. One single material, pure white #FFFFFF, from head to feet, with nothing added. Each eye is always one small solid flat dark oval #222222; the forehead above the eyes stays smooth and empty.
+
+ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!
+
+HERO_V1 — THE WHITE HERO, the only main protagonist, no marker and no accessory: smooth opaque #FFFFFF body; large almost circular separate head (about half of total figure height); small tapered torso; exactly two narrow arms with soft rounded mitten hands attached at the upper torso; two short sturdy rounded legs with small flat feet; two small spaced oval eyes #222222 and one tiny centered flat horizontal mouth #222222 on the head only (optional mouth interior #252525 during speech); kind, observant, slightly awkward, takes the daily news completely literally and answers everything with dry, deadpan sarcasm, brave when consequences demand it. Signature acting: slightly tilts the giant head, pauses before speaking, lifts one small hand, takes short anxious steps. Hands hold objects with the rounded mitten tip or by closing around the object; never floating or extra hands. He has no permanent accessory.
+
+VOICE LOCK (full profile of every audible speaker; do not swap, drift or reuse voices): HERO_V1 (WHITE HERO) — young-adult masculine mid-range/soft tenor, warm clear slightly breathy timbre, natural General American English, measured conversational pace, gentle reflective pauses, a light rising hesitation under stress and grounded sincere endings; friendly, subtly awkward and emotionally expressive without cartoon shouting. Same exact voice, accent, pitch impression, resonance, articulation and speaking manner in every clip.
+
+SETTING: a plain, quiet, empty room with one smooth warm-gray wall #CFC8BA and a simple light wooden table #B98446. The table is empty. Nothing else is in the room.
+
+STAGING: CLOSE MEDIUM at eye level. HERO_V1 sits alone behind the table in the middle of the picture, facing the camera, both hands resting on the table. Exactly one character, nobody else.
+
+ACTION (exactly 6.0 seconds): static camera; he looks slightly down, says the first short line softly to himself, stays silent for a moment, then says the second line slowly. After the last word he sits still with a closed mouth.
+
+EXACT SPOKEN DIALOGUE (local timestamps; natural pace, accurate synchronized mouth shapes; the mouth closes when a line ends; a clear silent pause between the two lines; no other words are added): 0.5-1.8s | HERO_V1 (voice HERO_V1) | soft, almost whispering, to himself | "Okay. Make a wish." 2.9-5.3s | HERO_V1 (voice HERO_V1) | slow, honest and quiet, three separate short sentences, the last one dry | "Somebody. Anybody. Not the police." End on a readable composition held for about half a second.
+
+Use Omni 1.2 Flash, 6-second 16:9 animated clip, 360p using 6 credits only. ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!

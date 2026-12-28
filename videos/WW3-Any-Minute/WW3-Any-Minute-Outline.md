@@ -70,11 +70,11 @@
 30. **Пейка, вечер.** Арестът му е вайръл, банката е закрила сметката му. *"Nine million views. No bank account."* … *"The news scared me. Now the news is scared of me."*
 
 ### Ден 7 (5:00–5:50)
-31. **Рожденият му ден.** Гривната мига; единственото известие на телефона е от банката. Героят тихо: *"Happy birthday to me."*
-32. **Емоционален момент 1.** В банята-бункер героят забива една свещичка в консерва боб и я духа. Тишина.
-33. **Чукане.** Ветеранът с малка торта: *"Nobody should be alone in a bunker on his birthday."*
-34. **Емоционален момент 2.** На ръба на ваната: *"I was in a real war. Nobody was prepared. We were scared kids."*
-35. *"What saved us were people who kept talking."* Героят гледа консервите: *"So the beans won't save me."* — *"Beans helped. A little."*
+31. **Рожденият му ден, рано сутринта.** Единственото съобщение е от банката: *"Happy birthday. Your account remains closed."* Героят тихо: *"Happy birthday to me."* Навежда се към червената лампичка на гривната като към свещичка; тя продължава да мига.
+32. **Емоционален момент 1, нощ.** Една свещичка в консерва боб. *"Okay. Make a wish."* Тишина. *"Somebody. Anybody. Not the police."* Духа я, става тъмно. Три почуквания.
+33. **Ветеранът с малка торта.** *"Password?"* — *"Cake."* — *"That's… correct."* (връзка с клип 25) — *"Nobody should be alone in a bunker on his birthday."*
+34. **Емоционален момент 2.** На ръба на ваната, с каската на героя в скута: *"I was in a real war. Nobody was prepared. We were scared kids."* Слага ръка върху каската като върху детска глава.
+35. *"What saved us were people who kept talking."* Героят гледа консервите: *"So the beans won't save me."* — *"Beans helped. A little."* Двамата вдигат по една консерва за наздраве.
 
 ### Ден 8 (5:50–6:40)
 36. **Сутринта.** Водещият: *"Breaking: peace agreement signed."* Героят с каската замръзва, гривната бипка.
