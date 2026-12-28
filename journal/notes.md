@@ -19,6 +19,7 @@ _От 23.12.2026 главното репо е това. Бележките ид�
 | **Mom** | [`videos/Mom-Dinner/`](../videos/Mom-Dinner/) | [`NOTES.md`](../videos/Mom-Dinner/NOTES.md) |
 | **Meteorite** | [`videos/Meteorite-Landlord/`](../videos/Meteorite-Landlord/) | [`NOTES.md`](../videos/Meteorite-Landlord/NOTES.md) |
 | **Fox** | [`videos/Fox-Every-Day/`](../videos/Fox-Every-Day/) | [`NOTES.md`](../videos/Fox-Every-Day/NOTES.md) |
+| **Puppies** | [`videos/Two-Puppies/`](../videos/Two-Puppies/) | [`NOTES.md`](../videos/Two-Puppies/NOTES.md) |
 
 ## Отворено
 
@@ -36,8 +37,11 @@ _От 23.12.2026 главното репо е това. Бележките ид�
 
 | Дата | Компютър | Какво | Статус |
 | --- | --- | --- | --- |
+| 28.12.2026 | Mac (Ralitsa) | **Puppies:** ново начало „Избери едното“ като клип 1, филмът е 61 клипа (10:10), старите номера са с един напред. Отчет за чужди малки канали: [`channel/2026-12-28-similar-channels.md`](../channel/2026-12-28-similar-channels.md) | Качено; клип 1 още не е правен |
 | 28.12.2026 | Mac (Ralitsa) | **Ново правило: силно начало** ([`how-we-work/08-strong-start.md`](../how-we-work/08-strong-start.md)). Гледани са началата на 20 видеа в YouTube. Puppies започва наново с двете кученца, изоставени и намерени някъде, където им е тежко | 0 кредита; качено в GitHub |
 | 28.12.2026 | Mac (Ralitsa) | **Втори анализ на канала**: [`channel/2026-12-28.md`](../channel/2026-12-28.md). 151 гледания; лентата с Shorts почти е спряла след 23.12, началната страница е показала само 11 миниатюри. Два нови урока в `how-we-work/07-channel-lessons.md`: по един Short на ден; заглавие и миниатюра не се сменят, преди да има показвания. В канала нищо не е променяно | В GitHub |
+| 28.12.2026 | Mac (Ralitsa) | **Puppies:** клипове 1–5 са направени и проверени (50 кредита), 2 и 5 са поправени без кредити; нови образци в `tools/fix-scene/examples-puppies/` и урок за дрехата, която минава на друг герой | видеото е 0:50, качено на 28.12.2026 |
+| 28.12.2026 | Mac (Ralitsa) | Нов проект **Puppies** („Two Puppies. One Got Adopted.“): концепцията и планът на 60-те клипа са одобрени, промптове 1–5 са написани. Ново в правилата за заглавия: в заглавието личи за кого е историята (`how-we-work/01-rules.md`) | В работа, качено на 28.12.2026 |
 | 25.12.2026 | Mac (Ralitsa) | Нови поуки в `how-we-work/05-lessons-learned.md` (картинката на празното място носи и камерата, и светлината си; надпис на екран). `tools/check_clips.py` разбира суми като „$8 million“. Нов образец за поправка „надпис на екран“ и „ден → нощ“: `tools/fix-scene/examples-ww3-night/` | Готово |
 | 25.12.2026 | Mac (Ralitsa) | **Ново правило: клиповете се правят по реда на историята.** Проблемният клип се решава пръв; прескача се само ако Ralitsa изрично каже (`how-we-work/01-rules.md`, `02-daily-flow-routine.md`, умението `flow-day`) | Важи за всички видеа |
 | 25.12.2026 | Mac (Ralitsa) | Нови поуки в `how-we-work/05-lessons-learned.md`: сцена, която Flow отказва, се прави от готовия кадър на компютъра; гласовете се взимат само от Flow, не от Google AI Studio; обстановката се пази с картинка на празното място | Готово |
