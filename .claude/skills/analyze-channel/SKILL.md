@@ -30,6 +30,8 @@ description: Analyze Ralitsa's YouTube channel in YouTube Studio — impressions
 
 **Къде е в Studio** (пробвано на 24.12.2026): `studio.youtube.com/video/<ID>/analytics/hub_reach`, `hub_engagement` и `hub_audience`; за канала `…/channel/<ID>/analytics/hub_overview`, `hub_content`, `hub_audience`. Зарежда бавно: чакай 10–15 секунди. Ако отвори началната страница на YouTube, повтори или смени раздела с щракване. Точните проценти по секунди са в картата „Key moments for audience retention“ → посочи графиката.
 
+**Най-бързо** (28.12.2026): канал → Insights → **Advanced mode** дава всички видеа в една таблица (гледания, показани миниатюри, CTR, средно гледане, останали в лентата), а с „Breakdown“ се сменя на източници или дни. Ако адресът на едно видео отваря началната страница на YouTube, влез през списъка „Content“ → видеото → Insights. Разширеният достъп се вижда в Settings → Channel → Feature eligibility; затваря се с „Close“, без „Save“.
+
 Числата се преписват точно. Каквото Studio не показва, се пише „няма данни“, не се предполага. Свалянето на файл от Studio иска разрешение.
 
 ## 3. Къде е проблемът
