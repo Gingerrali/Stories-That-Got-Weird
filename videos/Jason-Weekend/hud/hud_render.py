@@ -110,6 +110,20 @@ SPEC = {
     26: dict(stars=2, flash=True, heat=0.75, health=1.0, armor=0.0, money="$23",
              objective=("Lose the ", "cops", ".", BLUE_K),
              events=[(1.5, dict(stars=3, heat=0.80))]),
+    # hiding: the search cone sweeps over the map while the stars refuse to clear
+    27: dict(stars=3, flash=True, heat=0.80, health=1.0, armor=0.0, money="$23", cone=True,
+             objective=("", "Hide", ".", YELLOW_K)),
+    28: dict(stars=3, flash=True, heat=0.90, health=1.0, armor=0.0, money="$23",
+             objective=("Escape on ", "foot", ".", YELLOW_K),
+             events=[(3.0, dict(stars=4))]),
+    29: dict(stars=4, flash=True, heat=0.95, health=1.0, armor=0.0, money="$23",
+             objective=("Escape on ", "foot", ".", YELLOW_K),
+             events=[(7.5, dict(objective=None))]),
+    # BUSTED on the click of the cuffs, high in the picture so the hands stay visible. The picture keeps its colours:
+    # the hero asks "Is this where the screen goes gray?" and the officer says "No."
+    30: dict(stars=4, flash=True, heat=1.0, health=1.0, armor=0.0, money="$23",
+             screens=[(0.9, 2.4, "busted", "BUSTED", None)], busted_y=0.27, busted_gray=False,
+             events=[(0.9, dict(flash=False)), (6.75, dict(stars=0, money="$0", heat=0.0))]),
 }
 
 
@@ -243,12 +257,12 @@ def draw_frame(spec, t):
     for t0, t1, kind, title, sub in screens:
         k = min(1.0, (t - t0) / 0.25)  # quick slam-in
         if kind == "busted":
-            gray = min(1.0, (t - t0) / 0.5)
+            gray = min(1.0, (t - t0) / 0.5) if spec.get("busted_gray", True) else 0.0
         if kind == "wanted":
             if int((t - t0) * 6) % 2 == 0:
                 text(ImageDraw.Draw(hud), (W - 60, 270), title, F_SUB, RED, w=5, anchor="ra")
             continue
-        cy = H // 2 if kind == "busted" else int(H * 0.66)
+        cy = int(H * spec.get("busted_y", 0.5)) if kind == "busted" else int(H * 0.66)
         band = Image.new("RGBA", (W, 250), (0, 0, 0, int(150 * k)))
         hud.alpha_composite(band, (0, cy - 125))
         dd = ImageDraw.Draw(hud)

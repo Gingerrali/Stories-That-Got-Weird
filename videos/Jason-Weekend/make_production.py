@@ -12,7 +12,8 @@ What changes for the daily Flow run (approved by the user on 22.12.2026):
   * front matter: progress ledger, daily Flow rules, post-production HUD and game-screen plan.
 
 Run:  python3 -I make_production.py   (needs python-docx)
-Out:  Jason-Weekend-Production-v3.docx and .md next to this file (v3, 27.12.2026: clips 23-27 rewritten against the finished clips, two frames each;
+Out:  Jason-Weekend-Production-v4.docx and .md next to this file (v4, 28.12.2026: clips 28-32 from day5_scenes.py, eyes rule from 27 on;
+      v3, 27.12.2026: clips 23-27 rewritten against the finished clips, two frames each;
       v2, 25.12.2026: clips 18-56 follow the no-nose / no-ears rule,
       clips 18-20 and 22 have no face close-ups after a cut, clip 18 is 18 words, clip 19 is dusk everywhere).
 """
@@ -26,8 +27,8 @@ from docx.shared import Pt
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Jason-Weekend-56-Clip-Prompts.docx"
-OUT = HERE / "Jason-Weekend-Production-v3.docx"
-OUT_MD = HERE / "Jason-Weekend-Production-v3.md"
+OUT = HERE / "Jason-Weekend-Production-v4.docx"
+OUT_MD = HERE / "Jason-Weekend-Production-v4.md"
 
 TV_ONLY = {1, 2, 3, 4, 5, 52, 56}  # the HUD exists only inside the TV picture
 
@@ -37,8 +38,8 @@ PROGRESS = [
     ("1", "22.12.2026", "1–12 (по изключение 120 кредита)", "Готово с една поправка: clips/clip1–12.mp4, с HUD в hud-clips/, сглобени в Jason-FULL.mp4 (0:00–2:00). Репликите дословни в 11 от 12 клипа (Whisper). Клип 3: Flow сложи на героя кока на Лусия в последния кадър (6,45–10 с); махнат кадър по кадър без Flow (tools/debun_clip3.py), оригиналът е clips/clip3-flow-original.mp4. В репликата на клип 3 Flow изпусна „a boat“ („He has a partner and a tan. I have a lease.“); остава така. Клип 7: Flow написа „#CBBFO_G1“ долу вляво, замазано при монтажа"),
     ("2", "23.12.2026", "13–17", "Сглобени в Jason-FULL.mp4 (клипове 1–17, 2:50), одобрени от потребителя. Репликите са дословни в петте клипа (Whisper). Без Flow са поправени: 13 (небето е синьо вместо залез), 14 (емблемата на полицая е махната), 16 (отворената врата е извън кадъра), 17 (без очи на тила в телефона). Клип 13 остава за повторение след 11.01: шапката е полицейска, кичурът на Марко липсва, номерът е празен. Кредити: 0 до 11.01"),
     ("3", "25.12.2026", "18–22", "Сглобени в Jason-FULL.mp4 (клипове 1–22, 3:40). Репликите са дословни в петте клипа (Whisper). Поправени без Flow: 18, 19 и 22."),
-    ("4", "", "23–27", "Промптовете са готови (27.12.2026), по два кадъра на клип. Клиповете чакат кредитите на 11.01."),
-    ("5", "", "28–32", "предстои"),
+    ("4", "27–29.12.2026", "23–27", "Сглобени в Jason-FULL.mp4 (до 4:30). Гласът на героя в 26 е направен наново; картината на 27 е раздвижена от кадрите."),
+    ("5", "29.12.2026", "28–32", "28–30 са сглобени в Jason-FULL.mp4 (5:00). 31 и 32 чакат кредитите на 11.01; промптовете и кадрите им са готови."),
     ("6", "", "33–37", "предстои"),
     ("7", "", "38–42", "предстои"),
     ("8", "", "43–47", "предстои"),
@@ -289,6 +290,8 @@ SHOT_TIMES = {
     21: {"3.5–7.0s": "3.5–7.7s", "7.0–10.0s": "7.7–10.0s"},
     26: {"0.0–3.5s": "0.0–3.0s", "3.5–7.0s": "3.0–7.0s"},
     30: {"0.0–3.0s": "0.0–2.4s", "3.0–7.5s": "2.4–7.0s", "7.5–10.0s": "7.0–10.0s"},
+    31: {"0.0–3.5s": "0.0–3.0s", "3.5–7.0s": "3.0–6.0s", "7.0–10.0s": "6.0–10.0s"},
+    32: {"3.0–6.5s": "3.0–6.0s", "6.5–10.0s": "6.0–10.0s"},
     34: {"2.0–6.0s": "2.0–8.0s", "6.0–10.0s": "8.0–10.0s"},
     35: {"3.5–7.0s": "3.5–8.5s", "7.0–10.0s": "8.5–10.0s"},
     36: {"0.0–5.0s": "0.0–5.3s", "5.0–8.5s": "5.3–8.5s"},
@@ -309,6 +312,8 @@ RETIME = [
     (24, "DISPATCH", "Vehicle moving without an authorized driver.", "0.6", "2.8", "0.3", "2.9", None),
     (26, "LOUDSPEAKER", "Driver of the convertible, pull over and turn off the engine.", "4.0", "7.0", "3.2", "6.8", None),
     (26, "HERO", "Helicopter! That's three stars!", "7.4", "8.6", "7.2", "8.7", None),
+    (29, "PATROL", "Stop. Hands where I can see them.", "3.4", "5.4", "3.1", "4.9", None),
+    (29, "MARCO", "Get in!", "5.6", "6.4", "5.1", "5.8", None),
     (30, "PATROL", "You have the right to remain silent.", "3.0", "5.0", "2.5", "4.5", None),
     (30, "HERO", "Is this where the screen goes gray?", "5.3", "7.0", "4.8", "6.4", None),
     (30, "PATROL", "No.", "7.1", "7.5", "6.5", "6.9", None),
@@ -753,6 +758,23 @@ DAY4_PRESENCE = {
     26: ("PRESENCE: in the starting frame: HERO_V1, MARCO_G1, PATROL_G3.", "PRESENCE: in the starting frame: HERO_V1. Appear later in the clip: MARCO_G1 (from 8.9s). The windows of both police cars are dark, nobody is visible in them."),
     27: ("PRESENCE: in the starting frame: HERO_V1. Appear or become visible later in the clip: MARCO_G1.", "PRESENCE: in the starting frame: HERO_V1. Voice only, from the phone speaker, never on screen: MARCO_G1."),
 }
+# 28-32 (28.12.2026)
+sys.path.insert(0, str(HERE))
+import day5_scenes  # noqa: E402
+_DAY5, _cuts, THIRD_AT = day5_scenes.build(globals())
+DAY4.update(_DAY5)
+CUT_AT.update(_cuts)
+THREE_FRAMES = (" THREE FRAMES BELONG TO THIS CLIP: the first is the picture at 0.0s, the second is the picture right after the hard cut at {t}s, the third is the picture right "
+                "after the hard cut at {t3}s. Copy the place, the light and the camera of each frame; never blend them.")
+# general rule from WW3 (how-we-work/05-lessons-learned.md): feelings bring out eyebrows, lashes and white eyeballs
+EYES_LOCK = (" EYES LOCK (every white character, every shot, every emotion): each eye is always one small solid flat dark oval #222222 lying directly on the smooth white "
+             "head, the same size from the first to the last frame; the forehead above the eyes stays completely smooth and empty. Every feeling is shown only with the tilt of "
+             "the head, the shape of the mouth and the hands.")
+HANDCUFF_CLIPS = {30, 31}  # "no cuffs" in the hands rule must not remove the steel handcuffs
+
+
+def steel(n, text):
+    return text.replace("no cuffs, no sleeves", "no fabric at the wrist, no sleeves") if n in HANDCUFF_CLIPS else text
 
 
 def split_sentences(text):
@@ -1030,8 +1052,12 @@ def main():
                     new = DAY4[n][key]
                     day4_done.add((n, key))
                     if key == "START":
-                        insert_after(p, "SECOND FRAME (the picture right after the hard cut): " + DAY4[n]["SECOND"].replace(_SAME, HEAD_RULE + " " + NO_GLOVES_FRAME + _SAME))
+                        insert_after(p, "SECOND FRAME (the picture right after the hard cut): " + steel(n, DAY4[n]["SECOND"].replace(_SAME, HEAD_RULE + " " + NO_GLOVES_FRAME + _SAME)))
                         day4_done.add((n, "SECOND"))
+                        if "THIRD" in DAY4[n]:
+                            insert_after(next(q for q in doc.paragraphs if q._p is p._p.getnext()), "THIRD FRAME (the picture right after the second hard cut): "
+                                         + steel(n, DAY4[n]["THIRD"].replace(_SAME, HEAD_RULE + " " + NO_GLOVES_FRAME + _SAME)))
+                            day4_done.add((n, "THIRD"))
                 new = new.replace("mitten hands (no separate fingers)", "hands (no separate fingers)").replace("simple mitten hands", "simple rounded hands")
                 new = new.replace("mitten hand", "hand")
                 # colours of things that are not in the clip make Flow draw them
@@ -1068,7 +1094,9 @@ def main():
                 if n >= 23:
                     new += NO_GLOVES
                 if n in DAY4:
-                    new += TWO_FRAMES.format(t=CUT_AT[n])
+                    new += THREE_FRAMES.format(t=CUT_AT[n], t3=THIRD_AT[n]) if n in THIRD_AT else TWO_FRAMES.format(t=CUT_AT[n])
+                if n >= 27:
+                    new += EYES_LOCK
             if lab == "FORMAT: " and n in MUST_MATCH:
                 new = new.rstrip() + " MUST MATCH THE STARTING FRAME: " + MUST_MATCH[n].strip()
                 must_done.add(n)
@@ -1080,12 +1108,14 @@ def main():
                     new = new.replace("make the main character absolutely identical", HEAD_RULE + " make the main character absolutely identical")
                     head_done.add((n, "frame"))
                 new = new.replace("make the main character absolutely identical", "Every back and bottom is plain and smooth: no tail, no "
-                                  "bump. " + (NO_GLOVES_FRAME if n >= 23 else "") + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS - {21, 22} else "")
+                                  "bump. " + (NO_GLOVES_FRAME if n >= 23 else "") + ("Marco's hatchback has its front-passenger door shut, only the glass of its window is down. " if n in DOOR_CLIPS - {21, 22, 29, 30} else "")
                                   + "make the main character absolutely identical")
             m = re.match(r"\d+\.\d–\d+\.\ds", lab)
             if m and m.group(0) in SHOT_TIMES.get(n, {}):
                 p.runs[0].text = SHOT_TIMES[n][m.group(0)] + lab[m.end():]
                 shots_done.add((n, m.group(0)))
+            if lab == "FORMAT: " or kind.startswith("STARTING"):
+                new = steel(n, new)
             if new != txt:
                 set_body(p, new)
     bad2 = [(PROMPT_FIXES[fi][1][:70], n, hits2.get((fi, n), 0)) for fi, (clips, _, _) in enumerate(PROMPT_FIXES)

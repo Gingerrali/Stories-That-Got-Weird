@@ -1,6 +1,6 @@
 """Builds clips 23, 25 and 26 (10 s each) from the Flow parts in clips/sources. 0 credits.
 Run from videos/Jason-Weekend:  ~/.stories-tools/venv/bin/python tools/build_23_25_26.py STILLS_DIR [SHOUT.wav [OUT26.mp4]]
-STILLS_DIR holds aerial.mp4 and marco.mp4 made by clip26_stills.py; SHOUT.wav is another sound for the hero's line (default: the sound of clip26-part3.mp4).
+STILLS_DIR holds aerial.mp4 and marco.mp4 made by clip26_stills.py; SHOUT.wav is another sound for the hero's line (default: the sound of clip26-hero-voice.mp4).
 With OUT26.mp4 only clip 26 is built."""
 import subprocess
 import sys
@@ -8,7 +8,7 @@ import sys
 import imageio_ffmpeg
 
 FF, ST, SRC = imageio_ffmpeg.get_ffmpeg_exe(), sys.argv[1], "clips/sources/"
-SHOUT = sys.argv[2] if len(sys.argv) > 2 else SRC + "clip26-part3.mp4"
+SHOUT = sys.argv[2] if len(sys.argv) > 2 else SRC + "clip26-hero-voice.mp4"
 OUT26 = sys.argv[3] if len(sys.argv) > 3 else "clips/clip26.mp4"
 ENC = ["-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
 
@@ -35,7 +35,7 @@ if len(sys.argv) < 4:
 # 26: aerial 0-3.1, helicopter 3.1-6.1, hero 6.1-8.8, Marco 8.8-10; the loudspeaker line runs over the first cut
 S = "scale=960:540:flags=area,scale=1280:720:flags=lanczos,setsar=1"   # the stills are sharper than the Flow clips
 U = "scale=1280:720:flags=lanczos,setsar=1"
-run([f"{ST}/aerial.mp4", SRC + "clip26-part2.mp4", SRC + "clip26-part3.mp4", f"{ST}/marco.mp4", SRC + "clip26-loudspeaker-voice.mp4", SHOUT],
+run([f"{ST}/aerial.mp4", SRC + "clip26-part2.mp4", SRC + "clip26-hero-voice.mp4", f"{ST}/marco.mp4", SRC + "clip26-loudspeaker-voice.mp4", SHOUT],
     f"[0:v]trim=0:3.1,setpts=PTS-STARTPTS,{S}[v0];[1:v]trim=0:3,setpts=PTS-STARTPTS,{U}[v1];"
     f"[2:v]trim=0.2:2.9,setpts=PTS-STARTPTS,{U}[v2];[3:v]trim=0:1.2,setpts=PTS-STARTPTS,{S}[v3];[v0][v1][v2][v3]concat=n=4:v=1[v];"
     "[1:a]asplit=3[r0][r1][r2];"
