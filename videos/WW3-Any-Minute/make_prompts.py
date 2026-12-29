@@ -1730,14 +1730,229 @@ CLIPS += [
                ("4.9-6.7", "HERO_V1", "quiet, matter-of-fact", "So the beans won't save me."),
                ("7.4-9.0", "GRANDPA_G6", "dry, kind, a pause in the middle", "Beans helped. A little.")],
         final=("Medium two-shot: HERO_V1 at the left and GRANDPA_G6 at the right, each with one raised bean can like a glass, the two half-burned candles between them, both calm." + END_HOLD),
-        next_open=("the next morning, a straight frontal view of the small black TV on the washing machine: ANCHOR_G1 sits behind his news desk on the screen, and the round white head of HERO_V1 in his "
-                   "olive-green helmet is seen from behind at the lower right."),
+        next_open=("the next morning, a low front view: the small black TV on the washing machine is large in the left foreground with ANCHOR_G1 behind his news desk on the screen; HERO_V1 in his olive-green helmet "
+                   "sits in the bathtub at the right, a spoon of beans halfway to his mouth."),
         frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture but at night, the lamp off, lit only by two small candle flames and a little warm "
                "light from the right. Close view from the front at the height of the flames. In the middle of the foreground on a plain wooden board: one small round white cake with one short half-burned blue "
                "candle, and one open bean can with one short half-burned pale yellow candle, both burning. Behind them at the left: " + HERO_BARE + ", sitting among orange-labeled bean cans #E07A2F in the "
                "white bathtub, turned three-quarter to the right. Behind them at the right, sitting on the rim of the bathtub: GRANDPA_G6 exactly as on his saved picture, the same smooth white #FFFFFF "
                "toy-like figure with the same simple round face as the main character, ONE large round white medal on a short wide ribbon on the chest, turned three-quarter to the left, his hands empty. "
                "The candles are lower than the mouths and cover no face; both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two characters. " + FRAME_CLEAN),
+    ),
+]
+
+# ---------------------------------------------------------------- day 8 (29.12.2026): clips 36-40, peace breaks out; no new characters on screen (PRODUCER_G9 is only heard in 40)
+PLACE_ONLY = ("SET LOCK: the starting frame is the only picture of this place. In every shot it stays the same place with the same walls, furniture, objects and light; nothing is added, replaced "
+              "or moved unless a shot below says so. ")
+NO_FEET = (" In this clip HERO_V1's legs are hidden behind the {what} or below the picture in every shot; nothing at all is worn on the visible part of his body.")
+CLEAN_BUT = lambda allowed: FRAME_CLEAN.replace("No text, letters, numbers, names, logos or watermarks.", f"No text, letters or numbers except {allowed}; no names, no logos, no watermarks.")
+assert "except X" in CLEAN_BUT("X")
+PEACE_BOX = ("one small open cardboard box #B88A5A with one white toy dove #FFFFFF sitting in it, the dove holds one short green olive branch #7C9A4B in its beak, no words on the box")
+# the two shops exactly as on clip37-frame and clip38-frame (the shared SUPERMARKET and WEAPON_SHOP stay as they were for clips 6-9)
+CAN_LABEL = "orange label #E07A2F with a red band, the one white word BEANS and a picture of a bowl of beans"
+CHECKOUT_NOW = dict(SUPERMARKET, desc=("realistic dimensional 3D bright neighborhood supermarket, the same one as before, at the checkout: one long black conveyor belt #2B2B2B with a steel edge, a till screen at the left, "
+    "pale gray shelves with small colorful packages and a row of glass-door refrigerators in soft focus behind, cold fluorescent ceiling light #F4F7F9; the only printed word anywhere is BEANS on the can labels, the only digits are on "
+    "the small LED display. Places never change: CASHIER_G3 stands behind the checkout counter at the left; HERO_V1 stands at the customer side at the right, behind his cart."))
+SHOP_NOW = dict(WEAPON_SHOP, desc=("realistic dimensional 3D small, dark, cozy hunting-and-survival shop, the same one as before: dark reddish-brown wood-paneled walls #7A5533, a long wooden counter #5C3D22, a brown pegboard with "
+    "archery bows and one old wooden crossbow at the left, plain cardboard boxes on a low shelf, two hanging lamps with round green metal shades, an olive camouflage net #5B6B3A in the upper right corner, one camouflage backpack and "
+    "two black oil lanterns on the wall, one green camping lantern on the counter end at the right, low warm tungsten light #FFC98A; no firearms, no legible signs or words. Places never change: SELLER_G4 stands behind the counter "
+    "at the left; HERO_V1 stands on the customer side in front of it at the right."))
+BENCH_NOW = dict(
+    desc=("realistic dimensional 3D quiet little city square in the evening, the same bench as before: one long dark wooden park bench #5A4636 with black iron armrests #26292C on gray cobblestones "
+          "#6B6A68, one black street lamp with warm light #FFD08A behind the bench at the left, a few bare trees #4A4038 and far behind them soft blurred old town houses with warm lit windows #E9B872 "
+          "against a dark blue evening sky #2C3E57; no legible signs or words anywhere. Places never change: HERO_V1 sits near the right end of the bench; the small cardboard box stands on "
+          "the seat beside him at the left; the rest of the long bench at the left of the screen, under the lamp, is empty."),
+    palette=("bench #5A4636, iron #26292C, cobblestones #6B6A68, lamp light #FFD08A, trees #4A4038, windows #E9B872, sky #2C3E57, phone #1E1E24, call buttons green #34C759 and red #E53935, "
+             "cardboard #B88A5A, olive branch #7C9A4B, ankle monitor #1B1D20"),
+)
+MEETING_NOW = dict(
+    desc=("realistic dimensional 3D modern glass-walled office meeting room in daylight, the same room as before: glass walls #BFD4E0, gray carpet #6E7378, a long white meeting table #EDEDED with "
+          "black office chairs #2B2B2B, a projector screen in a black frame at the far end of the table at the left, neighboring glass office buildings behind the glass walls. Places never change: BOSS_G2 stands beside the projector "
+          "screen at the left; TRAINER_G5 sits at the right on the chair that used to be HERO_V1's; HERO_V1 stands behind the table in the middle, between them; all other chairs are empty."),
+    palette=("glass #BFD4E0, carpet #6E7378, table #EDEDED, chairs #2B2B2B, daylight #F5F8FA, skyline gray-blue #8FA3B5, sand in the photo #CDB98F, fog in the photo #C9CFCF, helmet in the photo "
+             "#556B2F, lanyard blue #2F80ED, badge card white #FAFAFA with blue stripe #2F80ED"),
+)
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 36
+        beat="Мирът, сутринта в банята. Водещият: „Breaking: peace agreement signed. We apologize for the inconvenience.“ Лъжицата спира на половината път (като в клип 2), гривната изпиуква. „Can I return beans?“",
+        cast=["HERO_V1", "ANCHOR_G1"],
+        face_extra=(" In this clip HERO_V1 also wears his olive-green helmet on top of his head and one black ankle monitor on one leg; these are the only extra things on any character."),
+        set_text=ROOM_ONLY.replace("every shot keeps the darkness of the starting frame", "every shot keeps the light of the starting frame"),
+        wording=ONE_TUB + [
+            ("no skin color, no wrinkles, no hair, no separate fingers, no clothes and no shoes; only the one approved marker is worn.",
+             "a simple plain toy surface, no wrinkles, no hair, no separate fingers; only the one approved marker is worn."),
+            ("(every white character, every shot): bare hands. The arm", "(every white character, every shot): plain toy hands. The arm"),
+            ("; his other leg is bare. It stays", "; the other leg has nothing on it. It stays"),
+            (" and nothing else: a flat black strap", ": a flat black plastic band"),
+            ("one small black box and one tiny red light #E53935, closed around", "one small black plastic case and one tiny red signal light #E53935, worn around")],
+        loc=birthday_room("Places in this clip: the washing machine with the small black TV is at the left in the foreground; HERO_V1 sits in the bathtub at the right behind it, facing the TV, his feet "
+                          "toward the TV; the foil window is on the back wall above the tub. The door and the helmet hook are outside the picture in every shot.",
+                          "morning light #DCE6EE, news red #C8102E, news navy #14213D, spoon #B9BEC3, ankle monitor #1B1D20, tiny light #E53935"),
+        presence=("in the starting still — HERO_V1 in the bathtub and ANCHOR_G1 only inside the TV screen. Nobody else enters or leaves. No unannounced extra and no second main hero."),
+        sound=("the calm voice of the TV, a small clink of the spoon against the can at the start, then silence; one short soft electronic beep from the ankle monitor at 6.6 seconds; no music."),
+        state=("The next morning. The neighbor has gone home, and HERO_V1 is having beans for breakfast in his bunker, almost happy. Then the TV that started everything tells him it is over, and says it "
+               "like bad news. He has given up his savings, his job and his name for a war that is not coming. State carried in: he put his helmet on again this morning."),
+        props=("HERO_V1 wears his olive-green military helmet #556B2F on top of his giant head, a little tilted, the strap hanging loose. " + ANKLE_ON + " Here he faces the left of the screen, so this leg "
+               "is the one nearer to the viewer; both short legs lie stretched out on the bean cans in front of him. In one rounded hand he holds one open bean can with its orange label #E07A2F, in the "
+               "other one plain metal spoon #B9BEC3 with a few beans #9C4A2A, raised halfway to his mouth. The small black TV #1A1A1A on the washing machine shows ANCHOR_G1 from the chest up "
+               "behind his news desk, the same navy studio #14213D with red #C8102E banners as before, and a plain world map without arrows; no words, letters or numbers on the screen."),
+        light=("early morning: thin pale cool daylight #DCE6EE around the edges of the foil, the blue glow of the TV on HERO_V1's face as the key light, the ceiling bulb is off, medium-low exposure, "
+               "medium contrast, cool-neutral white balance."),
+        staging=("Low view from the front of the room at the height of the bathtub rim: the TV is large and sharp in the left foreground, turned three-quarter to the camera, ANCHOR_G1 inside its screen facing the "
+                 "viewer; behind it at the right HERO_V1 sits in the bathtub, his face in three-quarter view with both eyes and the whole mouth visible under the helmet, the spoon halfway to his mouth. ON "
+                 "SCREEN and CAMERA AXIS LOCK: the TV always at the left, HERO_V1 always at the right."),
+        shots=[
+            "SHOT 1 (0.0-5.7s) — LOW MEDIUM-WIDE, static: ANCHOR_G1 lowers his head a little, as if somebody had died, and reads the news with deep regret. At the word 'signed' HERO_V1's spoon stops in "
+            "mid-air, halfway to his open mouth, and stays there. Only ANCHOR_G1 speaks. Visible: ANCHOR_G1 (inside the TV), HERO_V1.",
+            "SHOT 2 (5.7-10.0s) — MEDIUM on HERO_V1 from the same side, static, the blue TV glow on him, his nearer leg with the ankle monitor on the cans in the lower left of the picture: he does not move, the spoon is still in "
+            "the air. The ankle monitor blinks once and beeps once. Then his giant head slowly turns down toward the hundreds of cans around him, and he asks the TV politely. Visible: HERO_V1, the ankle monitor.",
+        ],
+        lines=[("0.6-2.8", "ANCHOR_G1", "deep regret, like very sad news", "Breaking: peace agreement signed."),
+               ("3.2-5.2", "ANCHOR_G1", "formal, sorry", "We apologize for the inconvenience."),
+               ("8.0-9.2", "HERO_V1", "small, polite, honestly worried", "Can I return beans?")],
+        final=("Medium: HERO_V1 at the right in his crooked helmet among the bean cans, the spoon still in mid-air, his mouth closed, looking toward the TV off screen-left." + END_HOLD),
+        next_open=("later that day at the supermarket checkout, a low close view along the black conveyor belt: one single orange bean can stands on the belt in the foreground, CASHIER_G3 behind the "
+                   "counter at the left, HERO_V1 with his heaped cart at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture, early morning, dim: thin pale cool daylight around the edges of the silver foil on "
+               "the window, no lamp. Low front view at the height of the bathtub rim. Left foreground, large and sharp: a small old black tube TV #1A1A1A on a white washing machine; on its screen ANCHOR_G1 exactly "
+               "as on his saved picture, a smooth white #FFFFFF toy-like figure with ONE small white microphone on the chest, behind a news desk in a navy studio #14213D with red #C8102E banners and a plain world map, facing the "
+               "viewer, no words on the screen. Right, behind the TV: " + HERO_BARE.replace(", no accessory)", ")") + ", sitting on top of orange-labeled bean cans #E07A2F in the one white bathtub, facing the TV, "
+               "three-quarter view, both eyes and the whole mouth visible. He wears an olive-green military helmet #556B2F on top of his head, a little tilted. He holds one open bean can in one simple rounded white hand and a "
+               "metal spoon with beans in the other, the spoon raised halfway to his mouth. His two short legs lie stretched out on the cans toward the TV; around the leg nearer to the viewer, just above the foot, one "
+               "black ankle monitor: a flat black strap with a small black box and one tiny red light. Blue TV glow on his face. Only one bathtub. Only these two characters, one of them only on the TV. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 37
+        beat="Супермаркетът. „I'd like to return an apocalypse.“ — „No returns on apocalypse items.“ Лентата му връща консервата. Таблото пада от $3 на $0.20: „Peace pricing.“",
+        cast=["HERO_V1", "CASHIER_G3"], loc=CHECKOUT_NOW, set_text=PLACE_ONLY,
+        face_extra=NO_FEET.format(what="counter and the cart"),
+        wording=[("the same size from the first to the last frame; the forehead", "the same size from the first to the last frame (only CASHIER_G3 keeps her bored look: the same dark ovals with a flat straight "
+                  "upper edge); the forehead")],
+        presence="in the starting still — HERO_V1, CASHIER_G3. Nobody else enters or leaves. No other customers; no unannounced extra and no second main hero.",
+        sound=("a quiet supermarket hum, one click of a button, the soft motor of the conveyor belt, a small tap when the can stops, one short electronic beep when the price changes; no music."),
+        state=("Later the same day. HERO_V1 has brought back everything he bought when prices went up because of the war. State carried in: three weeks ago this same cashier watched the price jump from "
+               "one to three dollars while he was reaching for a can, and he paid with his savings; this morning peace was signed."),
+        props=("HERO_V1 wears nothing: no helmet. His shopping cart #A9B0B7, heaped high with closed bean cans, stands in front of him at the right, both his rounded hands rest on its handle. Every can has the same " + CAN_LABEL + ". On the black "
+               "conveyor belt #2B2B2B in the middle of the foreground stands exactly ONE bean can. On a thin pole on the counter between them, a small black LED price display shows the red digits $3 #FF3B30. CASHIER_G3 stands behind the counter in her one white apron, one rounded hand beside a small gray button; the till stands next to her."),
+        light=("cold even fluorescent ceiling light #F4F7F9, a small red glow of the LED display, bright exposure, low contrast, cool-neutral white balance."),
+        staging=("Low close view along the conveyor belt at belt height: the single orange can is large and sharp in the middle of the foreground; behind the counter at the left CASHIER_G3, at the right on "
+                 "the customer side HERO_V1, both turned three-quarter to the camera, both faces fully visible with both eyes; the red $3 on the small display between them, clearly readable, not covered by anything. ON SCREEN and "
+                 "CAMERA AXIS LOCK: CASHIER_G3 always at the left behind the counter, HERO_V1 always at the right in front of it."),
+        shots=[
+            "SHOT 1 (0.0-6.4s) — LOW CLOSE VIEW along the belt, static: HERO_V1 states his wish as politely as at a bank. CASHIER_G3 does not even look at the can. She answers, then presses the small button once; the "
+            "belt starts to run backward, and the single can rides slowly along the belt to the right, standing upright, and stops right in front of HERO_V1's cart. Visible: CASHIER_G3, HERO_V1, the can.",
+            "SHOT 2 (6.4-10.0s) — CLOSER TWO-SHOT from the same side, static, the LED display large in the middle, CASHIER_G3's whole face at the left of it, HERO_V1's whole face at the right of it: at 7.1 seconds the red digits "
+            "change once from $3 to $0.20 and stay there. HERO_V1 looks at the number, then at his heaped cart. CASHIER_G3 says her two words without any expression. Visible: CASHIER_G3, HERO_V1, the display.",
+        ],
+        lines=[("0.6-2.6", "HERO_V1", "polite, completely serious", "I'd like to return an apocalypse."),
+               ("3.2-5.0", "CASHIER_G3", "flat, bored, by heart", "No returns on apocalypse items."),
+               ("8.0-9.1", "CASHIER_G3", "deadpan, matter-of-fact", "Peace pricing.")],
+        final=("Closer two-shot: the red $0.20 in the middle, CASHIER_G3 expressionless at the left, HERO_V1 at the right looking down at his cart full of cans." + END_HOLD),
+        next_open=("an hour later in the hunting-and-survival shop, a close view at counter height: a black crossbow lies in its open cardboard box in the foreground, SELLER_G4 behind the counter at the left bends over it, "
+                   "HERO_V1 waits at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, at the SAME supermarket checkout as in the attached picture but seen from a NEW camera position: low, just above the black conveyor belt "
+               "#2B2B2B, looking along it. In the middle of the foreground, large and sharp, exactly ONE bean can (" + CAN_LABEL + ") stands on the empty belt. Behind the counter at the left: CASHIER_G3 exactly as on her saved picture, "
+               "a smooth white #FFFFFF toy-like figure with ONE plain white apron and bored half-closed dark eyes, one rounded hand on the counter beside a small gray button. At the right, on the customer side: " + HERO_BARE + ", next to a metal shopping cart heaped high "
+               "with the same orange bean cans, looking hopefully at the cashier. Between them on a thin pole a small black LED display with the red digits $3 #FF3B30, clearly readable. Pale gray shelves behind, cold fluorescent light "
+               "#F4F7F9. Both eyes and the whole mouth of each face visible. Only these two characters. " + CLEAN_BUT("the red $3 on the display and the word BEANS on the cans")),
+    ),
+    dict(  # ------------------------------------------------------------ 38
+        beat="Оръжейният магазин. „Used once. Slightly embarrassed. Twenty bucks.“ На тезгяха вече има пакет за мир (гълъб играчка и маслинова клонка): „What's that?“ — „Starter peace bundle. Also twenty bucks.“ Банкнотата се връща при продавача.",
+        cast=["HERO_V1", "SELLER_G4"], loc=SHOP_NOW, set_text=PLACE_ONLY,
+        face_extra=(" Only SELLER_G4 has his one white handlebar mustache, directly above his mouth; the surface between his eyes and the mustache is flat and empty." + NO_FEET.format(what="counter")),
+        presence="in the starting still — SELLER_G4, HERO_V1. Nobody else enters or leaves. No other customers; no unannounced extra and no second main hero.",
+        sound=("a quiet old shop, one soft creak of the wooden counter, the whisper of a paper banknote sliding over wood, twice; no music."),
+        state=("An hour later. HERO_V1 tries to sell the rest of his war. State carried in: on this same counter the 'starter apocalypse bundle' used to stand, most popular that week; the supermarket has just "
+               "refused to take back his beans. The seller changed his window display as fast as the news changed its headline."),
+        props=("In the foreground on the wooden counter lies one long open cardboard box with one black crossbow #2B2B2B lying flat inside it, as a used product, with no arrows; nobody takes it out or touches its "
+               "string. Behind it on the counter, between the two characters, stands " + PEACE_BOX + ". SELLER_G4 rests one rounded hand on the edge of the crossbow box and holds one plain green paper banknote "
+               "#8FB08A in the other, with no readable print on it. HERO_V1 wears nothing: no helmet; one empty rounded hand lies on the edge of the counter near the dove box, his other arm hangs down."),
+        light=("warm tungsten light #FFC98A from hanging lamps above the counter, soft wood bounce, medium exposure, medium contrast, warm white balance."),
+        staging=("Close view at counter height from the customer side: the open crossbow box fills the lower foreground; behind the counter at the left SELLER_G4, large, bending a little over the box; at the right HERO_V1 in "
+                 "front of the counter; the small box with the white dove stands on the counter between them, clearly visible. Both faces turned three-quarter to the camera, both eyes and both mouths visible. ON SCREEN and CAMERA AXIS "
+                 "LOCK: SELLER_G4 always at the left, HERO_V1 always at the right; nobody changes sides of the counter."),
+        shots=[
+            "SHOT 1 (0.0-4.9s) — CLOSE VIEW at counter height, static: SELLER_G4 inspects the crossbow like a used car, with three short verdicts, and at the last one he lays the banknote on the counter and slides it slowly toward "
+            "HERO_V1. HERO_V1 watches the banknote come. Visible: SELLER_G4, HERO_V1, the crossbow box, the dove box.",
+            "SHOT 2 (4.9-10.0s) — MEDIUM TWO-SHOT from the same side, static: HERO_V1 lays one rounded hand on the banknote, then notices the white dove in its box and points at it with his other hand. SELLER_G4 answers "
+            "proudly and, while he speaks, gently pulls the same banknote back out from under HERO_V1's hand to his own side of the counter; then he pushes the box with the dove in front of HERO_V1. The banknote never leaves the "
+            "counter. Visible: SELLER_G4, HERO_V1, the banknote, the dove box.",
+        ],
+        lines=[("0.6-4.1", "SELLER_G4", "warm, slow, honest, with two pauses", "Used once. Slightly embarrassed. Twenty bucks."),
+               ("5.6-6.3", "HERO_V1", "quiet, curious", "What's that?"),
+               ("6.9-9.2", "SELLER_G4", "proud, warm, the same sales voice as before", "Starter peace bundle. Also twenty bucks.")],
+        final=("Medium two-shot: SELLER_G4 at the left with one hand flat on the banknote on his side of the counter; HERO_V1 at the right with the small box and the white dove in front of him, his hand still lying where the "
+               "money was." + END_HOLD),
+        next_open=("the next morning in the glass-walled office meeting room: BOSS_G2 beside the projector screen at the left, HERO_V1 standing behind the white table in the middle, TRAINER_G5 sitting on HERO_V1's old "
+                   "chair at the right."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small hunting-and-survival shop as in the attached picture but seen from a NEW camera position: close, at the height of the wooden counter "
+               "#5C3D22. In the lower foreground one long open cardboard box with one black crossbow lying flat inside, a used product, no arrows. Behind the counter at the left, large: SELLER_G4 exactly as on his saved picture, a smooth white "
+               "#FFFFFF toy-like figure with ONE white handlebar mustache, bending a little over the box, one simple rounded white hand on its edge, one plain green paper banknote in the other hand. At the right, in front of the counter: " + HERO_BARE +
+               ", waiting, one rounded hand on the edge of the counter, nothing on his head. On the counter between them, clearly visible: " + PEACE_BOX + ". The room is small, dark and cozy: reddish-brown wood paneling #7A5533, a pegboard with old bows at the left, two hanging lamps with green metal shades, "
+               "black oil lanterns, one camouflage backpack, an olive camouflage net in the upper right corner, low warm light #FFC98A. Both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two characters. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 39
+        beat="Офисът, заседателната зала от клип 4. На стола му седи фитнес инфлуенсърът, на екрана е падането му в пясъка. „Is my job still here?“ — „Meet our new Head of Resilience.“ — „Bro! Thanks for the content!“ Инфлуенсърът придърпва служебната му карта.",
+        cast=["HERO_V1", "BOSS_G2", "TRAINER_G5"], loc=MEETING_NOW, set_text=PLACE_ONLY,
+        face_extra=(" BOSS_G2 has only his white necktie, TRAINER_G5 has only his white sweatband around the head; HERO_V1 has neither." + NO_FEET.format(what="white table")),
+        presence=("in the starting still — BOSS_G2, HERO_V1, TRAINER_G5. HERO_V1 also appears ONLY as a small still photo on the projector screen; the photo never moves and never speaks. Nobody else enters or leaves. No unannounced extra and "
+                  "no second main hero in the room."),
+        sound=("a quiet office hum, one soft creak of an office chair, the light scrape of a plastic card sliding over the table; no music."),
+        state=("The next morning. The war is off, so HERO_V1 comes back to the job he quit. State carried in: in this room he once asked whether there would be a next quarter; there is one. His fall in the park, filmed by "
+               "TRAINER_G5, has millions of views, and the company now teaches resilience with it."),
+        props=("The projector screen shows one still photo: the small white figure of HERO_V1 sitting in the sand of a foggy park with a crooked olive-green helmet, no words, letters or numbers. TRAINER_G5 sits on HERO_V1's old "
+               "chair at the table. On the white table in front of TRAINER_G5 lies HERO_V1's old ID badge: a white card with a blue stripe on a blue lanyard #2F80ED, no words on it; one blank gray sheet of paper lies beside it and stays there. HERO_V1 wears nothing and holds nothing. "
+               "BOSS_G2 holds nothing."),
+        light=("bright soft daylight #F5F8FA from the window wall, cool projector glow on the screen, bright exposure, low contrast, neutral white balance."),
+        staging=("Medium-wide view across the white table at sitting eye height: the projector screen with the photo is at the left in the background and BOSS_G2 stands in front of its left edge without covering the photo; HERO_V1 stands behind the table in the middle; TRAINER_G5 "
+                 "sits at the table at the right, leaning back, the blue badge on the table in front of him. All three faces turned three-quarter to the camera, both eyes visible, clear space between the bodies. ON SCREEN and CAMERA "
+                 "AXIS LOCK: BOSS_G2 always at the left, HERO_V1 always in the middle, TRAINER_G5 always at the right; nobody changes place."),
+        shots=[
+            "SHOT 1 (0.0-5.5s) — MEDIUM-WIDE, static: HERO_V1 asks carefully, looking at BOSS_G2. BOSS_G2 answers with a big happy open-palm gesture toward the chair at the right, as if this were wonderful news for everybody. HERO_V1 "
+            "slowly turns his giant head to the chair. Visible: BOSS_G2, HERO_V1, TRAINER_G5.",
+            "SHOT 2 (5.5-10.0s) — MEDIUM TWO-SHOT from the same side, static, HERO_V1 at the left of the picture, TRAINER_G5 at the right, the blue badge on the table between them: TRAINER_G5 thanks him with both thumbs up. HERO_V1 "
+            "silently reaches for his old badge; just before he touches it, TRAINER_G5 lays one rounded hand on it and slides it over to himself, still friendly. HERO_V1's hand stays alone on the empty table. Visible: "
+            "HERO_V1, TRAINER_G5, the badge.",
+        ],
+        lines=[("0.6-2.1", "HERO_V1", "careful, hopeful, small", "Is my job still here?"),
+               ("2.8-5.0", "BOSS_G2", "upbeat, proud, unbothered", "Meet our new Head of Resilience."),
+               ("5.9-7.6", "TRAINER_G5", "loud, honestly grateful", "Bro! Thanks for the content!")],
+        final=("Medium two-shot: HERO_V1 at the left with his hand on the empty white table, TRAINER_G5 at the right on the chair with the blue badge under his hand, smiling." + END_HOLD),
+        next_open=("the evening of the same day, a low close view along the seat of the park bench: the small cardboard box with the white toy dove stands in the left foreground, HERO_V1 sits behind it at the right with a glowing "
+                   "phone in his hand."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME bright glass-walled office meeting room as in the attached picture, medium-wide view across the long white table #EDEDED at sitting eye height. At the left "
+               "in the background: a projector screen showing only one still photo of a small white round-headed figure sitting in the sand of a foggy park with a crooked olive-green helmet; beside the screen stands BOSS_G2 exactly as on his "
+               "saved picture, a smooth white #FFFFFF toy-like figure with ONE plain white necktie, smiling. In the middle, standing behind the table: " + HERO_BARE + ", arms down, looking at the boss, nothing on his head. At the right, sitting on a "
+               "black office chair at the table and leaning back comfortably: TRAINER_G5 exactly as on his saved picture, a smooth white #FFFFFF toy-like figure with ONE white sweatband around the head. On the table in front of him lies one white ID card with a "
+               "blue stripe on a blue lanyard #2F80ED. All other black chairs are empty, office buildings behind the glass, soft daylight #F5F8FA. Both eyes and the whole mouth of each face visible, clear space between the bodies. Only these three "
+               "characters in the room. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 40
+        # PRODUCER_G9 is only heard on the phone: she is not attached and has no line in this prompt (lesson from Jason 27); her voice is made separately and laid into the two pauses here
+        beat="Пейката, вечер. До него е само кутията с гълъба. Продуцентката (само глас по телефона): „Is this the war guy?“ — „Who's asking?“ — „Television. Do you still panic?“ Героят закрива гълъба с ръка: „Professionally?“",
+        cast=["HERO_V1"], loc=BENCH_NOW, set_text=PLACE_ONLY, face_extra=ANKLE_FACE,
+        presence="in the starting still — HERO_V1 is the only person. The caller is never seen and never heard in this clip. Nobody else enters or leaves. No unannounced extra and no second main hero.",
+        sound=("a quiet evening square, one short phone buzz at 0.2 seconds, soft wind; while he listens to the phone there is silence and no other voice is heard; no music."),
+        state=("The evening of the same day. No money, no job, no war. He came back to the bench where he once found out that the news was scared of him. State carried in: his last twenty dollars went into a box with a toy dove; he still wears "
+               "the ankle monitor; an unknown number is calling him."),
+        props=(ANKLE_ON + " On the wooden seat beside him at the left stands " + PEACE_BOX + ". HERO_V1 holds one dark phone #1E1E24 in the rounded hand at the right of the picture; its screen is dark with one round green button "
+               "#34C759 and one round red button #E53935 and no words, letters or numbers. His other hand rests on the bench beside the box."),
+        light=("dark blue evening, one warm street lamp #FFD08A from behind at the left as the main light, a weak cool glow from the phone on his face, low exposure, medium-high contrast, warm lamp against cool sky, no daylight."),
+        staging=("Low close view from the front along the seat of the bench: the small open box with the white dove is large and sharp in the left foreground; HERO_V1 sits right behind it at the right, his face almost from the front, "
+                 "turned a little to the left, both eyes and the whole mouth visible, the phone in his rounded hand at the right. ON SCREEN and CAMERA AXIS LOCK: the box always at the left, HERO_V1 always at the right, the lamp behind them at the left."),
+        shots=[
+            "SHOT 1 (0.0-4.6s) — LOW CLOSE VIEW, static: the phone buzzes once; HERO_V1 looks at it, presses the green button and holds the phone to the side of his smooth head. He listens with a closed mouth until 3.0 seconds, then he asks "
+            "his short question. Visible: HERO_V1, the dove box, the phone.",
+            "SHOT 2 (4.6-10.0s) — CLOSER from the same side, very slow push-in, the dove still in the left foreground: he listens again with a closed mouth until 6.8 seconds. Then he looks down at the dove, and gently covers the dove's head with one "
+            "rounded hand, as if it should not hear this. He speaks quietly into the phone and waits. Visible: HERO_V1, the dove, the phone.",
+        ],
+        lines=[("3.1-4.0", "HERO_V1", "dry, careful", "Who's asking?"),
+               ("8.1-9.2", "HERO_V1", "very quiet, honestly asking, almost a whisper", "Professionally?")],
+        final=("Closer view: HERO_V1 at the right with the phone at his head, his other hand over the head of the white toy dove at the left, looking straight ahead, mouth closed." + END_HOLD),
+        next_open=("the next day, a wide low view of a bright TV studio: PRODUCER_G9 walks fast between two big studio cameras toward the viewer, HERO_V1 two steps behind her, looking around."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME little city square with the SAME long dark wooden bench as in the attached picture, dark blue evening, but seen from a NEW camera position: low and close, along the "
+               "seat of the bench from the front. In the left foreground, large and sharp, on the seat: " + PEACE_BOX + ". Right behind it at the right, sitting on the bench: " + HERO_BARE + ", almost from the front, turned a little to the left, both eyes and "
+               "the whole mouth visible, looking at a dark phone that he holds in the simple rounded white hand at the right side of the picture; on its screen only one round green and one round red button. His other hand rests on the bench beside the "
+               "box. One warm street lamp behind at the left, bare trees, soft blurred windows. The picture ends at his lap. Only this one character. " + FRAME_CLEAN),
     ),
 ]
 
@@ -1758,6 +1973,7 @@ PACK = ("one big white tactical backpack on the back with side pouches and one r
         "chest strap with a buckle visible from the front")
 CAP = ("one plain white police officer's peaked service cap: a wide flat round top clearly wider than the band below it, a straight band around the head and a short stiff curved visor above "
        "the eyes, no badge, no emblem, no cord and no letters")
+HEADSET = ("one plain white headset: a thin white band over the top of the head, one round white cup at one side of the head and one short thin white microphone arm that ends beside the mouth and never covers it")
 BARE = lambda t: t.replace("mitten hands", "simple rounded bare hands")
 PREP = [
     ("ДЕН 4: ПРАЗНАТА БАНЯ (room-bunker), образец за клипове 16–20",
@@ -1782,6 +1998,12 @@ PREP = [
     ("ДЕН 7: ПРАЗНАТА БАНЯ НОЩЕМ (room-bunker-night), само за клип 33 (прави се от готовия кадър 33)",
      "Edit this image. Remove both white figures, the cake and the bean can with the candle; show the empty bathtub full of bean cans, the half-open door and the warm hallway behind it. Keep the camera, the "
      "room, the door, the foil window, the colors and the darkness exactly as they are. The room is EMPTY: no people, no characters. No text or watermarks."),
+    ("ДЕН 8: PRODUCER_G9, PORTRAIT (преди гласа за клип 40)", BARE(PORTRAIT.format(marker=HEADSET, pose="She stands very straight, quick and cheerful, arms at the sides."))),
+    ("ДЕН 8: PRODUCER_G9, BODY", SHEET.format(marker=HEADSET)),
+    ("ДЕН 8: ГЛАСЪТ НА PRODUCER_G9 ЗА КЛИП 40 (кратко видео с героинята, взима се само звукът; пуска се чак след „да“ за кредитите)",
+     "4-second 16:9 animated clip, 360p. PRODUCER_G9 exactly as on her saved picture, alone in front of a plain light-grey wall, medium close view from the front, static camera, soft even light. She speaks quickly and "
+     "cheerfully straight to the viewer, first one question, then a pause of half a second, then two short sentences. EXACT SPOKEN DIALOGUE: 0.3-1.5s | PRODUCER_G9 | fast, bright | \"Is this the war guy?\" 2.0-3.7s | PRODUCER_G9 | fast, "
+     "cheerful, ruthless | \"Television. Do you still panic?\" " + VOICES["PRODUCER_G9"] + " No other words, no music, no sound effects, no text."),
 ]
 
 # ---------------------------------------------------------------- outline of all 55 clips (approved 22.12.2026)
@@ -1821,11 +2043,11 @@ OUTLINE = [
     "Ветеранът с малка торта: „Password?“ — „Cake.“ — „That's… correct.“ — „Nobody should be alone in a bunker on his birthday.“",
     "Емоционален момент 2: „I was in a real war. Nobody was prepared. We were scared kids.“",
     "„What saved us were people who kept talking.“ — „So the beans won't save me.“ — „Beans helped. A little.“",
-    "Водещият: „Breaking: peace agreement signed.“ Героят замръзва, гривната бипка.",
-    "Супермаркетът: „No returns on apocalypse items.“ Бобът е вече $0.20.",
-    "Оръжейният: „Used once. Slightly embarrassed. Twenty bucks.“",
-    "Офисът: на бюрото му седи фитнес инфлуенсърът. „Meet our new Head of Resilience.“",
-    "Пейката: без пари, без работа, с гривна. Звъни телефонът: „Is this the war guy?“",
+    "Водещият: „Breaking: peace agreement signed. We apologize for the inconvenience.“ Лъжицата спира, гривната изпиуква. „Can I return beans?“",
+    "Супермаркетът: „I'd like to return an apocalypse.“ — „No returns on apocalypse items.“ Лентата връща консервата, цената пада от $3 на $0.20: „Peace pricing.“",
+    "Оръжейният: „Used once. Slightly embarrassed. Twenty bucks.“ — „What's that?“ — „Starter peace bundle. Also twenty bucks.“",
+    "Офисът: „Is my job still here?“ На стола му седи фитнес инфлуенсърът. „Meet our new Head of Resilience.“ — „Bro! Thanks for the content!“",
+    "Пейката, до него кутията с гълъба. Телефонът: „Is this the war guy?“ — „Who's asking?“ — „Television. Do you still panic?“ — „Professionally?“",
     "Студиото: „Ratings were never higher than when you panicked.“",
     "„We want you as our war expert.“ — „But there's peace.“ — „Peace doesn't sell. Fear has a subscription.“",
     "Договорът: $12,000 на месец. „Someone told me: keep people talking.“ — „Exactly. On air.“",
@@ -1847,7 +2069,9 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
-PROGRESS[6] = (7, "31–35", "петте кадъра са готови; 31–34 са готови, проверени и във филма (28.12.2026); 35 предстои", "Няма нови персонажи. Съставки: 31 и 32 = кадър + HERO_V1; 33 = кадър + HERO_V1 + GRANDPA_G6 + празната баня "
+PROGRESS[7] = (8, "36–40", "36–39 са готови (29.12.2026): в `WW3-FULL.mp4`, 5:50–6:30, поправени без кредити; 40 предстои", "Съставки: 36 = кадър + HERO_V1 + ANCHOR_G1; 37 = кадър + HERO_V1 + CASHIER_G3; 38 = кадър + HERO_V1 + SELLER_G4; "
+               "39 = кадър + HERO_V1 + BOSS_G2 + TRAINER_G5; 40 = кадър + HERO_V1. PRODUCER_G9 в 40 само се чува: гласът ѝ (Zephyr) се прави отделно и се слага при монтажа.")
+PROGRESS[6] = (7, "31–35", "готово (29.12.2026): в `WW3-FULL.mp4`, 5:00–5:50; 31, 33 и 35 са поправени, 32 е направен тук, без кредити", "Няма нови персонажи. Съставки: 31 и 32 = кадър + HERO_V1; 33 = кадър + HERO_V1 + GRANDPA_G6 + празната баня "
                "нощем; 34 и 35 = кадър + HERO_V1 + GRANDPA_G6. Образци от готовото видео: `frames/day7-refs/`.")
 PROGRESS[5] = (6, "26–30", "готово (28.12.2026): в `WW3-FULL.mp4`, 4:10–5:00; 5 от 5 дословно (Whisper), 26, 27 и 30 са поправени без кредити", "Нов персонаж: OFFICER_G10 (Kore): Portrait + Body преди клип 28. Съставки: 26 = кадър + HERO_V1 + "
                "DETECTIVE_G7; 27 = същите + празната стая; 28 = кадър + HERO_V1 + DETECTIVE_G7 + OFFICER_G10; 29 = кадър + HERO_V1 + ANCHOR_G1; 30 = кадър + HERO_V1. "
