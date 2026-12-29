@@ -1,4 +1,4 @@
-"""Builds the production document of "Two Puppies. One Got Adopted." (61 clips, 10:10).
+"""Builds the production document of "Two Puppies. One Got Adopted." (62 clips, 10:20).
 
 Format follows the master prompt `White man prompt.docx` (Stage 3) and the later decisions in how-we-work/.
 The plan, the cast table and the lines come from story.py. The prompts are written 5 clips a day; approved
@@ -207,6 +207,53 @@ HOME = dict(
     palette=("sofa #7E9B84, walls #E6D8C3, wooden floor #A9794F, coffee table #8A5A34, laptop #2B2E33, window #2A3A52, lamp shade #F3E3C2; in the photograph: cream-white bulldog puppy #F3EEE2, dark blue necktie #24324F, "
              "dark red cushion #8E2F3A, gold frame #C9A24B"),
 )
+KITCHEN_EVENING = ("late evening at home, the rain has just stopped: one round warm pendant lamp #FFD9A0 above the table lights the table, the bowl and both faces from above and from the front; behind them a dark blue window #2A3A52 with a "
+                   "few last drops; medium exposure, soft contrast, faces clear and evenly lit; the same evening light in every shot, no daylight.")
+KITCHEN = dict(
+    desc=("realistic dimensional 3D kitchen of the same small cozy city flat in the evening, exactly as in the starting frame: ONE round light wooden table #B98A58 with two simple wooden chairs, warm cream walls #E6D8C3, a row of low "
+          "moss-green kitchen cabinets #7E9B84 with a wooden top at the back, one plain cream fridge at the left, one window above the cabinets, one plain round pendant lamp above the table. On the table stands ONE brand-new small shiny steel "
+          "dog bowl and nothing else. No dog lives here yet: no dog bed, no toy, no food. No legible signs or words anywhere."),
+    palette=("table #B98A58, walls #E6D8C3, cabinets #7E9B84, fridge #EFE6D2, window #2A3A52, pendant lamp #F3E3C2, bowl steel #C4CACF"),
+)
+LOBBY_DAY = ("soft cool daylight #E6EEF2 through the glass front door and one high window, medium exposure, medium-low contrast, neutral white balance, soft contact shadows; faces clear and evenly lit from the front; daytime in every shot, "
+             "no golden hour, no sunset.")
+LOBBY = dict(
+    desc=("realistic dimensional 3D entrance hall of the same small, clean, old, friendly city dog shelter, exactly as in the starting frame: the same pale yellow wall tiles #E9DDB8, light gray concrete floor #9A9C98 and brown wooden ceiling "
+          "beams; ONE closed glass front door in a light-blue frame #7FA7B8 with bright daylight behind it; ONE long wooden reception counter #A9794F; behind the counter on the wall ONE old cream telephone with exactly ONE receiver lying in its "
+          "cradle; against the opposite wall ONE small side table with ONE old coffee machine #8E9498; beside the counter an open passage into the corridor with the light-blue kennel bars far in the background. No legible signs or words anywhere."),
+    palette=("wall tiles #E9DDB8, floor #9A9C98, ceiling beams #7A5638, door frame and bars #7FA7B8, counter #A9794F, coffee machine #8E9498, telephone #E8DFC8, paper #F6F4EC, pen #2B2E33"),
+)
+KITCHEN_SET = ("PICTURE ROLES: FRAME_11 is the starting frame at 0.0 seconds. The other attached scene picture (ROOM_KITCHEN) shows this same kitchen EMPTY; use it only for the walls, the cabinets, the window, the lamp and the table. There is "
+               "only ONE table and only ONE bowl in the room; the camera and the light come from the starting frame.")
+ONE_BOWL = ("ONE-BOWL LOCK: there is exactly ONE bowl in the whole clip. It is new, empty and shiny inside. It stays on its place in the middle of the table; it never moves, never doubles and is never filled.")
+PUSH_OUT = ("HALF-BOWL LOCK, the key picture of the whole film: one half of the round bottom of the bowl, the LEFT half on PEANUT's side, is bare shiny metal and the RIGHT half is still covered with brown kibble #8A5A34, with one clear "
+            "straight line between them, like a half-moon. PEANUT does not eat any more. He puts his nose on the left rim and pushes the bowl with his nose to the right; the heavy bowl really slides over the floor, slowly, "
+            "until its full right half is outside the picture. It stays there.")
+EXIT = dict(SHELTER, desc=SHELTER["desc"].replace("No legible signs", "At the far end the corridor opens into the bright entrance hall with the glass front door in a light-blue frame. No legible signs"))
+KENNEL_EVENING = ("evening: no window and no lamp is visible in the picture, behind everybody is only the plain tiled wall; one round warm ceiling lamp #FFD9A0 in the corridor, behind the camera, shines through the bars into the kennel and lights the bowl, the puppy and the face of WORKER_G2 softly from "
+                  "the front; long soft shadows of the bars lie on the floor; the back wall is dimmer; medium-low exposure, medium contrast, warm white balance; every face and the inside of the bowl are clear and readable; the same evening light in "
+                  "every shot, no daylight.")
+FLAT_EVENING = ("evening at home: one warm floor lamp #FFD9A0 beside the sofa and one round warm pendant lamp #FFD9A0 in the kitchen; dark blue evening #2A3A52 in the window, no rain; medium exposure, soft contrast, faces clear and evenly lit from the "
+                "front; the same evening light in every shot, no daylight.")
+FLAT = dict(
+    desc=("realistic dimensional 3D open living room and kitchen of the same small cozy city flat in the evening, exactly as in the starting frame: warm cream walls #E6D8C3, a wooden floor #A9794F, at the left the row of low moss-green kitchen "
+          "cabinets #7E9B84 with a wooden top, one tall plain cream fridge #EFE6D2 at their far end, one evening window with plain gray-brown curtains in the back wall, at the right ONE wide soft moss-green sofa #7E9B84 with two cushions, its back against the right wall, and a floor lamp with a plain round shade behind its far end; on the floor in front of the sofa, at its left, ONE small round cream dog bed #EADBC0 and ONE red rubber ball "
+          "#B23A32, both brand-new. No bowl is visible. No legible signs or words anywhere."),
+    palette=("walls #E6D8C3, wooden floor #A9794F, cabinets and sofa #7E9B84, dog bed #EADBC0, ball #B23A32, window #2A3A52, lamp shades #F3E3C2, doormat #8C6F4E"),
+)
+KITCHEN_FLOOR = dict(
+    desc=("realistic dimensional 3D kitchen of the same small cozy city flat in the evening, exactly as in the starting frame, seen from the floor: a wooden floor #A9794F, behind it the row of low moss-green kitchen cabinets #7E9B84, the plain cream fridge #EFE6D2 at the left, one round warm pendant lamp and one plain dark blue evening window high in the middle between the two heads, no rain, warm cream walls #E6D8C3. On the floor stands ONE brand-new small shiny steel dog bowl. There is no second bowl and no other dog. No legible signs or words anywhere."),
+    palette=("wooden floor #A9794F, cabinets #7E9B84, fridge #EFE6D2, walls #E6D8C3, bowl steel #C4CACF, kibble #8A5A34"),
+)
+GIVE_BACK = ("HALF-BOWL LOCK, the key picture of the whole film: one half of the round bottom of the bowl, the LEFT half, is bare shiny metal and the RIGHT half is still covered with brown kibble #8A5A34, with one clear straight line between them, like a "
+             "half-moon. This is the half that PEANUT has left for his friend. BUTTER does not eat it. He puts his nose on the right rim and pushes the bowl with his nose to the LEFT; the heavy bowl really slides over the floor, slowly, until it stands on "
+             "the empty half of the blanket where PEANUT always sat. The amount of kibble never changes.")
+PUSH_LEFT = ("HALF-BOWL LOCK, the key picture of the whole film: when BUTTER has eaten his half, the RIGHT half of the round bottom of the bowl, on his side, is bare shiny metal and the LEFT half is still covered with brown kibble #8A5A34, with one clear "
+             "straight line between them, like a half-moon. Then he stops, puts his nose on the right rim and pushes the bowl with his nose to the LEFT; the heavy bowl really slides over the floor, slowly, until it stands in front of the empty half of "
+             "the blanket. The left half stays full of kibble; nobody eats it.")
+PUSH_RIGHT = ("HALF-BOWL LOCK, the key picture of the whole film: when PEANUT has eaten his half, the LEFT half of the round bottom of the bowl, on his side, is bare shiny metal and the RIGHT half is still covered with brown kibble #8A5A34, with one clear "
+              "straight line between them, like a half-moon. Then he stops, puts his nose on the left rim and pushes the bowl with his nose to the RIGHT; the bowl really slides over the floor, slowly, until it stands in front of the empty place beside "
+              "him. The right half stays full of kibble; nobody eats it.")
 PHOTO = ("PHOTO LOCK: the laptop screen shows one still photograph and nothing else: a chubby cream-white bulldog puppy with a very serious, strict, unimpressed face and one small dark blue necktie sits upright on a dark red "
          "velvet cushion; beside him stands one framed certificate with a round gold seal and plain gray lines instead of writing. It is a photograph: it never moves, never blinks, never scrolls and never leaves the screen. No "
          "letters, no numbers, no price and no buttons are visible on the screen.")
@@ -492,9 +539,253 @@ CLIPS = [
         final=("Medium close from the front: WIFE_G1 at the left with one hand on HERO_V1's shoulder, sorry for him; HERO_V1 at the right looking down at his collar."),
         next_open=("later in the kitchen of the same flat: a round wooden table with ONE shiny new steel dog bowl exactly in the middle, HERO_V1 and WIFE_G1 sit opposite each other and both look at the bowl."),
     ),
+    dict(  # ------------------------------------------------------------ 11
+        cast=["HERO_V1", "WIFE_G1"], loc=KITCHEN, light=KITCHEN_EVENING, set_text=KITCHEN_SET, gesture=ONE_BOWL, half=True, animals="none",
+        sound="one last raindrop on the window sill, the quiet hum of a fridge, a soft touch of two hands",
+        state=("WIFE_G1 wanted an expensive bulldog puppy from the internet; HERO_V1 was shocked by the price. We already know that two abandoned puppies who share everything wait in the city shelter; these two people do not know it. State carried in: "
+               "later the same evening the rain has stopped. WIFE_G1 has already bought a dog bowl. Only one."),
+        presence="in the starting still — HERO_V1 and WIFE_G1. Nobody else enters or leaves. There is no animal in this clip.",
+        props=("ONE new shiny steel dog bowl stands exactly in the middle of the round table, empty. There is no laptop, no cup, no paper and no other thing on the table. The white collar belongs ONLY to HERO_V1, the long hair ONLY to WIFE_G1: he "
+               "has a bare smooth round head without hair, she wears no collar."),
+        staging=("Low view over the table, camera at the height of the table top, close to the bowl. ON SCREEN: the shiny empty bowl in the foreground in the middle, large and sharp; WIFE_G1 sits behind the table at the left, HERO_V1 sits behind the "
+                 "table at the right, both turned a little toward each other and toward us, their faces above the bowl, both pairs of eyes visible; the pendant lamp above them, the window behind them. CAMERA AXIS LOCK: every shot is filmed from this "
+                 "same side of the table; WIFE_G1 always left, HERO_V1 always right."),
+        shots=[
+            (0.0, 3.6, "LOW VIEW over the table, almost still: WIFE_G1 holds both rounded hands around the empty bowl, as if it were already warm, and looks into it like into a cradle; then she looks up at HERO_V1 and speaks. HERO_V1 looks at the bowl, "
+                       "then at her. Visible: WIFE_G1, HERO_V1, the bowl."),
+            (3.6, 7.2, "MEDIUM from the same side, a little higher and closer: HERO_V1 straightens his back, holds one rounded hand out over the bowl, as solemn as if they were signing a contract, and names his only condition. His hand stays there and "
+                       "waits. WIFE_G1 listens. Visible: WIFE_G1, HERO_V1, the bowl between them."),
+            (7.2, 10.0, "LOW VIEW over the table as in shot 1: one silent second; WIFE_G1 looks at the one bowl, then lays her rounded hand on his hand above it and gives her word. Their two hands stay together above the empty bowl; both look down into it. "
+                        "Visible: WIFE_G1, HERO_V1, the bowl."),
+        ],
+        lines=[(1.2, 3.0, "WIFE_G1", "warm, a little dreamy, already in love with a dog she has not met", "Let's check the shelters first."),
+               (4.2, 6.4, "HERO_V1", "friendly but firm, a small pause before the last word", "One dog. We agree? One."),
+               (8.4, 8.9, "WIFE_G1", "soft, honest, a promise", "One.")],
+        final=("Low view over the table: the empty shiny bowl large in the foreground, above it the two joined white hands, behind them WIFE_G1 at the left and HERO_V1 at the right, both looking into the one bowl."),
+        next_open=("the next day in the entrance hall of the shelter, seen from inside: the shelter worker stands at the left beside an old steaming coffee machine; in front of the closed glass door in the middle stand WIFE_G1 and HERO_V1, who have "
+                   "just come in."),
+    ),
+    dict(  # ------------------------------------------------------------ 12
+        cast=["HERO_V1", "WIFE_G1", "WORKER_G2"], loc=LOBBY, light=LOBBY_DAY, animals="none",
+        sound="a coffee machine that coughs and hisses, one small bell of the front door at the very beginning; at 7.6s, far away in the corridor, one short hopeful bark",
+        state=("HERO_V1 and WIFE_G1 have promised each other to take one dog, only one. State carried in: it is the next day, they have just walked into the city shelter where the two puppies live. Every visitor before them wanted only the bulldog."),
+        presence="in the starting still — HERO_V1, WIFE_G1 and WORKER_G2. Nobody else enters or leaves. No animal is visible; one dog is only heard, far away.",
+        props=("The front door is already CLOSED behind the couple and stays closed. The old coffee machine on the side table lets out a small gray cloud of steam; it makes no coffee. WORKER_G2 holds one empty plain cream paper cup in one hand. "
+               "HERO_V1 and WIFE_G1 hold nothing. The apron belongs ONLY to WORKER_G2, the collar ONLY to HERO_V1, the long hair ONLY to WIFE_G1."),
+        staging=("Eye-level view from inside the hall toward the front door. ON SCREEN: WORKER_G2 stands at the left beside the coffee machine, turned to the couple and half toward us, both eyes visible; WIFE_G1 stands in the middle and HERO_V1 close "
+                 "beside her at the right, both in front of the closed glass door, facing us and WORKER_G2; the end of the wooden counter at the right edge. CAMERA AXIS LOCK: every shot is filmed from this same side; WORKER_G2 always left, WIFE_G1 "
+                 "in the middle, HERO_V1 right."),
+        shots=[
+            (0.0, 4.6, "MEDIUM-WIDE, static: the coffee machine coughs and puffs one small cloud between them; WORKER_G2 looks at it, then into her empty cup, then at the couple, and welcomes them with a tired, honest kindness. WIFE_G1 looks around, "
+                       "full of hope; HERO_V1 politely waves the steam away with one hand. Visible: WORKER_G2, WIFE_G1, HERO_V1, the coffee machine."),
+            (4.6, 7.2, "MEDIUM on the couple from the same side: HERO_V1 bends a little forward and asks quietly, a bit ashamed, as if he were asking for a discount; WIFE_G1 holds his arm with both hands and nods. Visible: WIFE_G1, HERO_V1."),
+            (7.2, 10.0, "MEDIUM CLOSE on WORKER_G2 from the same side, the same smooth white head with two small oval eyes and one short mouth: for a moment she does not answer. Far away one dog barks once, hopefully. She turns her head toward the corridor, "
+                        "her shoulders sink, because everybody asks for the same one; then she looks back and answers politely. Visible: WORKER_G2, the edge of the coffee machine."),
+        ],
+        lines=[(1.0, 4.0, "WORKER_G2", "dry, tired, warm underneath", "Welcome. Forty dogs, one broken coffee machine."),
+               (5.0, 6.6, "HERO_V1", "careful, a small ashamed pause in the middle", "Do you have... a bulldog?"),
+               (8.6, 9.3, "WORKER_G2", "polite, flat, she has said it many times", "Of course.")],
+        final=("Medium close: WORKER_G2 at the left with the empty cup in her hand, her head a little lowered, looking at the couple outside the picture; the last steam of the coffee machine beside her."),
+        next_open=("a minute later in the kennel corridor, from the height of the puppies, very low above the floor: at the right the red and white bulldog puppy and behind him the golden one sit in front of their open kennel; at the left WIFE_G1 "
+                   "crouches down to them, HERO_V1 stands behind her."),
+    ),
+    dict(  # ------------------------------------------------------------ 13
+        cast=["HERO_V1", "WIFE_G1", "PUPS"], loc=SHELTER, light=DAY,
+        sound="two tails beating fast on the floor, one of them slower and slower at the end, then silence; one tiny breath through a puppy's nose",
+        state=("HERO_V1 and WIFE_G1 have agreed on one dog and have asked for a bulldog. State carried in: WORKER_G2 has opened the kennel for them and has gone back to her papers. For the first time somebody kneels down to the two puppies."),
+        props=("The barred kennel door stands wide open behind the puppies; the blanket lies inside at the right. ONE wide heavy old steel bowl with a few small dents, full of brown kibble, stands on the floor in front of PEANUT; nobody touches it and nobody eats in this clip. Both puppies sit completely in FRONT of the bars; no part of a body and no tail ever goes through or behind the bars. "
+               "HERO_V1 and WIFE_G1 hold nothing. The collar belongs ONLY to HERO_V1, the long hair ONLY to WIFE_G1. TAIL LOCK: PEANUT has only a tiny stub tail; the long feathery golden tail belongs ONLY to BUTTER."),
+        staging=("VERY LOW SIDE VIEW from the corridor, camera 25 cm above the floor, at the height of the puppies' eyes. ON SCREEN: at the left WIFE_G1 kneels on one knee, turned to the right to the puppies and half toward us, both eyes visible, "
+                 "her head low above them; behind her at the left edge HERO_V1 stands, bent a little forward, his whole face visible; at the right of the middle PEANUT sits closest to WIFE_G1; BUTTER sits right beside him, farther to the right, and "
+                 "stretches his neck to see over him; behind them the open kennel. CAMERA AXIS LOCK: every shot is filmed from this same side; the people always left, PEANUT in the middle, BUTTER always right."),
+        shots=[
+            (0.0, 3.8, "VERY LOW MEDIUM-WIDE, static: both puppies wag, BUTTER so hard that his whole back half moves. WIFE_G1 bends down to PEANUT, holds both rounded hands under his heavy cheeks and is enchanted. HERO_V1 looks satisfied. Visible: "
+                       "WIFE_G1, HERO_V1, PEANUT, BUTTER."),
+            (3.8, 7.0, "LOW MEDIUM from the same side, closer to WIFE_G1 and BUTTER: she notices BUTTER and holds out one open rounded hand to him. BUTTER stops wagging for a moment, because nobody has ever done that, then he stretches forward and lays his "
+                       "chin into her hand and stays completely still. She asks who he is, and her voice gets softer. Visible: WIFE_G1, BUTTER, PEANUT."),
+            (7.0, 10.0, "VERY LOW MEDIUM-WIDE as in shot 1: HERO_V1, from above, kindly and practically, reminds her. Her hand slowly slides out from under BUTTER's chin and goes back to her knee. BUTTER keeps his chin in the air exactly where the hand "
+                        "was; his tail beats once more, slower, and stops. Visible: WIFE_G1, HERO_V1, PEANUT, BUTTER."),
+        ],
+        lines=[(1.0, 2.6, "WIFE_G1", "a happy little gasp, then melting", "Oh! He's perfect."),
+               (5.0, 6.4, "WIFE_G1", "surprised, suddenly quiet and tender", "And who is this?"),
+               (7.4, 9.0, "HERO_V1", "gentle, practical, not unkind", "That one's not a bulldog.")],
+        final=("Very low medium-wide: BUTTER at the right with his chin still a little lifted, looking up at WIFE_G1, his tail lying still on the floor; PEANUT beside him looks at BUTTER, not at the people; WIFE_G1's hand is back on her knee."),
+        next_open=("a moment later, a tight low picture of PEANUT alone with the steel bowl in front of him, its left half already eaten empty; close behind him the faces of WIFE_G1 at the left and HERO_V1 at the right; the picture ends right beside the "
+                   "bowl, so we do not see who sits there."),
+    ),
+    dict(  # ------------------------------------------------------------ 14
+        cast=["HERO_V1", "WIFE_G1", "PEANUT"], loc=SHELTER, light=DAY, half=True, gesture=PUSH_OUT, animals="one",
+        sound="a steel bowl sliding over concrete; from outside the picture at the right a tail beating softly on the floor, it stops at 6.0s; at 9.2s one tiny whimper from PEANUT",
+        state=("WIFE_G1 and HERO_V1 have decided on the bulldog. We know what he does with every bowl and for whom; they do not. State carried in: PEANUT has just eaten exactly his half; the friend he always saves the other half for sits right beside "
+               "him, but outside this narrow picture."),
+        presence=("in the starting still — HERO_V1, WIFE_G1 and PEANUT. Nobody else enters or leaves. The place at the right, beyond the edge of the picture, is never shown in any shot: no ear, no paw, no tail and no golden fur ever comes into "
+                  "the picture."),
+        props=("The same ONE wide heavy old steel bowl stands on the corridor floor in front of PEANUT, exactly half eaten: the left half bare metal, the right half brown kibble. HERO_V1 and WIFE_G1 hold nothing at the start. The collar belongs ONLY to HERO_V1, the "
+               "long hair ONLY to WIFE_G1. TAIL LOCK: PEANUT has only a tiny stub tail."),
+        staging=("TIGHT LOW CLOSE VIEW from the corridor floor, slightly from the front. ON SCREEN: PEANUT sits in the middle, large, his muzzle above the bowl; the bowl stands in front of him, large, a little right of the middle, its right rim already close to the right edge of the picture; close behind him the faces of WIFE_G1 at "
+                 "the left and HERO_V1 at the right, both crouching, both looking down at PEANUT, both pairs of eyes visible; the right edge of the picture is close beside the bowl. CAMERA AXIS LOCK: every shot is filmed from this same side; WIFE_G1 "
+                 "always left, HERO_V1 always right, PEANUT between them."),
+        shots=[
+            (0.0, 5.2, "TIGHT LOW CLOSE VIEW, static, the camera never follows the bowl: PEANUT stops eating, puts his nose on the left rim and slowly pushes the bowl to the right, until half of it has left the picture. Then he sits still, looks after it, to "
+                       "the right, out of the picture, and waits. From there we hear a happy tail. WIFE_G1 watches only PEANUT and is touched by his good manners. Visible: PEANUT, the bowl, WIFE_G1, HERO_V1."),
+            (5.2, 10.0, "MEDIUM from the same side, the camera a little higher: HERO_V1 takes PEANUT around the chest with both arms and lifts him slowly up to his collar; the tail outside the picture stops beating. HERO_V1 is relieved about the price of "
+                        "dog food; WIFE_G1 strokes PEANUT's back. PEANUT looks at neither of them: he turns his head and looks down over HERO_V1's arm to the right, to the place we cannot see. Visible: WIFE_G1, HERO_V1, PEANUT in his arms."),
+        ],
+        lines=[(2.4, 4.6, "WIFE_G1", "charmed, she understands it completely wrong", "He pushed his bowl away. So polite."),
+               (6.7, 8.6, "HERO_V1", "dry, relieved, already counting the savings", "Good. He's cheap to feed.")],
+        final=("Medium: HERO_V1 at the right holds PEANUT in both arms, WIFE_G1 at the left has one hand on PEANUT's back, both content; PEANUT's face is turned away from them, to the right and down, looking back at somebody outside the picture."),
+        next_open=("a few minutes later in the entrance hall, from the short end of the wooden counter: the adoption papers lie in the foreground under the flat hand of the shelter worker, who stands behind the counter at the right; HERO_V1 and "
+                   "WIFE_G1 stand in front of it at the left."),
+    ),
+    dict(  # ------------------------------------------------------------ 15
+        cast=["HERO_V1", "WIFE_G1", "WORKER_G2"], loc=LOBBY, light=LOBBY_DAY, animals="none",
+        sound="an old telephone that rings loudly at 3.5s and again at 6.8s, a sheet of paper sliding on wood, one pen laid down on paper",
+        state=("The couple has chosen the bulldog puppy; he waits in the kennel until the papers are signed. They have seen how he pushed his bowl away and thought that he was only polite. State carried in: WORKER_G2 is the only one who knows the "
+               "truth, and she wants to tell them before it is too late."),
+        presence="in the starting still — HERO_V1, WIFE_G1 and WORKER_G2. Nobody else enters or leaves. There is no animal in this clip.",
+        props=("On the counter lie the adoption papers: a few cream sheets with plain gray lines instead of writing; under one paper clip a small folded photograph, only its plain empty back is visible. WORKER_G2 holds one dark pen in one hand and does not write; her "
+               "other flat hand lies on the papers and holds them back. The telephone on the wall behind her keeps its ONE receiver in the cradle; nobody answers it. The coffee machine is not visible. HERO_V1 and WIFE_G1 hold nothing. The apron "
+               "belongs ONLY to WORKER_G2, the collar ONLY to HERO_V1, the long hair ONLY to WIFE_G1."),
+        staging=("View from the short end of the counter, camera a little above the counter top, the wooden counter runs from the foreground away from us. ON SCREEN: the papers in the foreground in the middle under the flat hand of WORKER_G2; "
+                 "WORKER_G2 stands BEHIND the counter at the right, turned to the couple and half toward us, the telephone on the wall behind her; HERO_V1 stands in FRONT of the counter at the left, close to us; WIFE_G1 stands beside him, a little "
+                 "farther away, between him and WORKER_G2 in the picture; all three faces large, all eyes visible. CAMERA AXIS LOCK: every shot is filmed from this same end of the counter; the couple always left, WORKER_G2 always right."),
+        shots=[
+            (0.0, 6.6, "MEDIUM three-shot, static: WORKER_G2 keeps her hand flat on the papers and finally begins the important sentence. At 3.5s the telephone rings behind her and cuts her last word off. HERO_V1 smiles apologetically and answers a question "
+                       "that nobody has asked. Only WIFE_G1 has heard the word before it was cut: she tilts her head and looks at WORKER_G2, but says nothing. Visible: HERO_V1, WIFE_G1, WORKER_G2, the papers."),
+            (6.6, 10.0, "MEDIUM CLOSE on WORKER_G2 behind the counter, from the same side, the same smooth white head with two small oval eyes and one short mouth: the telephone rings again. She looks at the couple, her mouth stays closed, and she decides: "
+                        "her shoulders sink, she slowly lifts her hand off the papers and lays the pen on them. Then she says only the two words that are needed. Visible: WORKER_G2, the papers on the counter, the telephone."),
+        ],
+        lines=[(0.9, 3.7, "WORKER_G2", "careful, important, the last word breaks off in the middle", "Before you sign... they've always shared ev..."),
+               (4.1, 5.9, "HERO_V1", "friendly, quick, apologetic", "We only have room for one."),
+               (8.4, 9.2, "WORKER_G2", "quiet, defeated, polite", "Sign here.")],
+        final=("Medium close: WORKER_G2 behind the counter, both hands off the papers, her head lowered; in the foreground the pen lies on the papers; the telephone behind her is silent."),
+        next_open=("a few minutes later in the long kennel corridor, looking toward the exit: HERO_V1 walks away with the bulldog puppy in his arms, WIFE_G1 beside him with her long hair; at the right in the foreground the closed barred door, and "
+                   "behind it the golden puppy alone."),
+    ),
+    dict(  # ------------------------------------------------------------ 16
+        cast=["HERO_V1", "WIFE_G1", "PUPS"], loc=EXIT, light=DAY, half=True, gesture=GIVE_BACK,
+        sound="a metal latch that clicks at 0.2s, slow soft steps on concrete that stop at 4.8s, a steel bowl sliding over concrete from 7.8s to 9.0s, then silence",
+        state=("HERO_V1 and WIFE_G1 have signed the papers for the bulldog puppy. Only WIFE_G1 noticed that the shelter worker wanted to say something more. State carried in: the kennel door has just been closed; for the first time in their lives the two "
+               "puppies are on different sides of the bars."),
+        props=("HERO_V1 carries PEANUT against his chest in both arms from the first to the last frame. The barred kennel door is CLOSED and stays closed. Inside the kennel the ONE wide heavy old steel bowl with a few small dents stands on the floor in front of "
+               "BUTTER, with exactly the half that PEANUT has left; the left half of the blue blanket is empty. WIFE_G1 holds nothing. BARS LOCK: BUTTER is completely BEHIND the closed bars, inside the kennel; no paw, ear, nose or tail goes through or in "
+               "front of the bars. The collar belongs ONLY to HERO_V1, the long hair ONLY to WIFE_G1. TAIL LOCK: PEANUT has only a tiny stub tail; the long feathery golden tail belongs ONLY to BUTTER."),
+        staging=("LOW VIEW along the corridor toward the exit, camera 50 cm above the floor, close to the kennel. ON SCREEN: at the right in the foreground, large, the closed bars and behind them BUTTER, standing, his face turned to the left after the others, the half-full bowl on the floor at the right of him in the picture; in the middle, a few steps away, WIFE_G1 has stopped and has turned back toward BUTTER, her whole face visible; at the left HERO_V1 stands with PEANUT in his arms and has turned back toward WIFE_G1, his face and both eyes visible; PEANUT looks to the right at BUTTER, his face visible; at the far end the bright exit. CAMERA AXIS LOCK: every shot is filmed from this same side; the people always left, the kennel of BUTTER always right."),
+        shots=[
+            (0.0, 3.8, "LOW MEDIUM-WIDE, static: the latch clicks. WIFE_G1 bends a little toward the bars and says goodbye with one small wave of her rounded hand. BUTTER wags twice, politely, but he does not look at her: he looks past her at PEANUT. PEANUT "
+                       "looks back at him over the arm of HERO_V1. Visible: BUTTER behind the bars, WIFE_G1, HERO_V1, PEANUT."),
+            (3.8, 7.2, "MEDIUM at the end of the corridor, the bright exit behind them: HERO_V1 has stopped, PEANUT in his arms, and speaks to WIFE_G1 kindly over his shoulder. She takes one step to him, then stops on the threshold and turns around once more; "
+                       "her long hair swings around her in one soft wave. PEANUT still looks back. Visible: HERO_V1, PEANUT, WIFE_G1."),
+            (7.2, 10.0, "LOW MEDIUM CLOSE into the kennel, what WIFE_G1 sees from the exit, the camera looks between two bars: BUTTER is alone. He has walked around the bowl and now stands at its right side. He puts his nose on the right rim and slowly pushes the half-full bowl to the left, onto the empty half of the "
+                        "blanket. Then he sits down beside it, looks at the empty place and waits. Visible: BUTTER, the bowl, the empty half of the blanket."),
+        ],
+        lines=[(1.1, 2.4, "WIFE_G1", "soft, a little guilty, almost a whisper", "Bye, little one."),
+               (4.4, 6.2, "HERO_V1", "gentle, he wants to believe it himself", "Come on. He'll find someone.")],
+        final=("Low medium close between the bars: the bowl with its right half full of kibble stands on the empty left half of the blanket; BUTTER sits beside it at the right, quiet, and looks at the place where nobody sits."),
+        next_open=("the same evening, from the corridor close to the bars, low above the floor: inside the dim kennel WORKER_G2 kneels in the middle and has just put down one completely full steel bowl; the golden puppy sits alone at the right, the left half "
+                   "of the blue blanket is empty."),
+    ),
+    dict(  # ------------------------------------------------------------ 17
+        cast=["WORKER_G2", "BUTTER"], loc=SHELTER, light=KENNEL_EVENING, half=True, gesture=PUSH_LEFT, animals="butter",
+        sound="a heavy steel bowl put down on concrete at the very beginning, a puppy crunching kibble that stops at 5.0s, the bowl sliding over concrete from 5.4s to 6.6s, one long breath through a puppy's nose at 9.3s",
+        state=("For the first time in his life BUTTER is alone: his friend was adopted this morning. All their lives the two puppies had one bowl for two and shared it exactly in half. State carried in: it is evening. WORKER_G2 had to give them half portions for "
+               "weeks; tonight she can give one puppy a whole bowl."),
+        presence="in the starting still — WORKER_G2 and BUTTER. Nobody else enters or leaves. The left half of the blanket is empty in every shot.",
+        props=("ONE wide heavy old steel bowl with a few small dents stands on the floor in the middle, in front of the blanket; at the start it is completely FULL of brown kibble. WORKER_G2 has just let go of it and holds nothing. The gray-blue blanket is wide "
+               "enough for two; only its right half is used. The kennel door is closed behind the camera. BARS LOCK: the camera looks between two bars; one soft blurred bar stands at the left edge and one at the right edge of the picture; BUTTER, the bowl and "
+               "WORKER_G2 are all inside the kennel, behind the bars, and nothing goes through them. TAIL LOCK: BUTTER has ONE long feathery golden tail."),
+        staging=("LOW VIEW from the corridor through the gap between two bars, camera 40 cm above the floor. ON SCREEN: in the foreground in the middle the full bowl, we look slightly down into it; at the right behind it BUTTER sits on the right half of the "
+                 "blanket, turned to the bowl, his face visible; at the left the blanket is empty; behind the bowl, in the middle, WORKER_G2 kneels on both knees, turned to BUTTER and half toward us, both eyes visible. CAMERA AXIS LOCK: every shot is filmed "
+                 "from this same side; BUTTER always right, the empty place always left, WORKER_G2 in the middle behind them."),
+        shots=[
+            (0.0, 3.8, "LOW MEDIUM through the bars, static: WORKER_G2 takes her hands off the full bowl, puts them on her knees and offers it to him as if it were a birthday. BUTTER has never seen a whole bowl. He looks at it, then at the empty half of the "
+                       "blanket, then at her. Visible: BUTTER, WORKER_G2, the full bowl, the empty blanket."),
+            (3.8, 7.0, "LOW CLOSE on the bowl and BUTTER from the same side, a little later: the right half of the bowl is already eaten and bare. He takes the last piece on his side, stops exactly at the straight line, puts his nose on the right rim and "
+                       "slowly pushes the bowl to the left, in front of the empty half of the blanket. Visible: BUTTER, the bowl, the empty blanket."),
+            (7.0, 10.0, "LOW MEDIUM as in shot 1: WORKER_G2 looks at the bowl in front of nobody and her shoulders sink. She tells him the truth. BUTTER turns around once, lies down on his own half of the blanket with his face toward us, toward the door, puts "
+                        "his chin on his paws and keeps his eyes open. Visible: BUTTER, WORKER_G2, the half-full bowl in front of the empty place."),
+        ],
+        lines=[(0.9, 2.7, "WORKER_G2", "warm, trying to sound festive", "All yours tonight, Butter."),
+               (7.4, 9.0, "WORKER_G2", "very quiet, honest, it hurts her too", "He's not coming back, buddy.")],
+        final=("Low medium through the bars: BUTTER lies at the right with his chin on his paws and looks straight at the door; at the left the bowl with its left half full of kibble stands in front of the empty half of the blanket; WORKER_G2 kneels behind "
+               "them with lowered shoulders."),
+        next_open=("the same evening in the small flat of the couple, from the doormat, at the height of the bulldog puppy: he sits on the doormat in the foreground and looks back over his shoulder toward the door; behind him HERO_V1 and WIFE_G1 stand in their "
+                   "warm living room and show him his new home."),
+    ),
+    dict(  # ------------------------------------------------------------ 18
+        cast=["HERO_V1", "WIFE_G1", "PEANUT"], loc=FLAT, light=FLAT_EVENING, animals="peanut",
+        sound="a front door that closes softly at 0.3s, small claws on a wooden floor, the soft puff of a sofa cushion at 6.0s, one deep satisfied puppy sigh at 9.4s",
+        state=("HERO_V1 and WIFE_G1 have adopted the bulldog puppy today. They are happy and proud and do not know that he had a friend. State carried in: the same evening; they have just brought him home and the front door closes behind him."),
+        presence="in the starting still — HERO_V1, WIFE_G1 and PEANUT. Nobody else enters or leaves.",
+        props=("ONE brown doormat lies in the foreground. ONE small round cream dog bed and ONE red ball lie on the floor in front of the sofa, at its left end. HERO_V1 and WIFE_G1 hold nothing. PEANUT wears nothing, no leash and no collar. The white collar belongs "
+               "ONLY to HERO_V1, the long hair ONLY to WIFE_G1. TAIL LOCK: PEANUT has only a tiny stub tail."),
+        staging=("VERY LOW VIEW from the front door into the flat, camera 30 cm above the floor, at the height of PEANUT. ON SCREEN: in the foreground at the right, large, PEANUT sits on the doormat with his back half to us and has turned his head back over his "
+                 "shoulder toward us, toward the door, his whole face visible; behind him in the middle HERO_V1 stands and faces us, one arm stretched out toward the kitchen at the left; WIFE_G1 stands close beside him at the right, bent forward to PEANUT, both "
+                 "faces fully visible; at the left the green kitchen cabinets, at the right the green sofa with the small dog bed. CAMERA AXIS LOCK: every shot is filmed from the side of the front door; the kitchen always left, the sofa always right."),
+        shots=[
+            (0.0, 3.6, "VERY LOW MEDIUM-WIDE, static: the front door closes. PEANUT looks back at it, as if somebody else still had to come in. HERO_V1 presents the kitchen like a hotel guide, with one small elegant movement of his arm; WIFE_G1 claps her rounded "
+                       "hands together without a sound. Then PEANUT gets up and walks past both of them. Visible: PEANUT, HERO_V1, WIFE_G1."),
+            (3.6, 6.8, "LOW MEDIUM at the sofa from the same side: HERO_V1 points generously at the sofa. PEANUT walks past the new dog bed and the ball without a look, climbs up on the sofa, first the front paws, then the heavy back half, turns around once and "
+                       "drops down exactly in the middle. Visible: HERO_V1, PEANUT, the sofa, the dog bed."),
+            (6.8, 10.0, "LOW MEDIUM from the same side: HERO_V1 now sits on the floor in the much too small dog bed, his knees pulled up, his hands on his knees, and looks straight ahead with great dignity. PEANUT lies stretched out on the whole sofa above him. "
+                        "WIFE_G1 stands at the far end of the sofa beside the floor lamp and looks from one to the other. Visible: HERO_V1, PEANUT, WIFE_G1."),
+        ],
+        lines=[(1.0, 2.4, "HERO_V1", "proud, like a hotel guide", "This is your kitchen."),
+               (4.0, 5.2, "HERO_V1", "generous, friendly", "That's your sofa."),
+               (7.6, 9.0, "HERO_V1", "flat, deadpan, he has accepted his fate", "That was my sofa.")],
+        final=("Low medium: HERO_V1 sits in the tiny dog bed on the floor at the left, PEANUT lies on the sofa behind him at the right, his chin on the armrest, and looks toward us, toward the front door; WIFE_G1 stands at the far end of the sofa beside the floor lamp."),
+        next_open=("a little later on the kitchen floor of the same flat: the new shiny bowl large in the foreground in the middle, its left half already eaten; the bulldog puppy at the left behind it; behind him WIFE_G1 and HERO_V1 crouch side by side; the "
+                   "place at the right of the bowl is empty."),
+    ),
+    dict(  # ------------------------------------------------------------ 19
+        cast=["HERO_V1", "WIFE_G1", "PEANUT"], loc=KITCHEN_FLOOR, light=FLAT_EVENING, half=True, gesture=PUSH_RIGHT, animals="peanut",
+        sound="a puppy crunching kibble that stops at 1.2s, the bowl sliding over a wooden floor from 7.0s to 8.4s, one tiny questioning puppy whine at 9.2s",
+        state=("HERO_V1 and WIFE_G1 have a bulldog puppy since today and do not know that he had a friend. We know what the half bowl means; they do not. State carried in: his first dinner in the new home; for the first time nobody waits for the other half."),
+        presence="in the starting still — HERO_V1, WIFE_G1 and PEANUT. Nobody else enters or leaves. The place at the right of the bowl stays empty in every shot.",
+        props=("ONE new small shiny steel bowl stands on the wooden floor in the foreground, almost exactly half eaten: the left half bare metal, the right half brown kibble. HERO_V1 and WIFE_G1 hold nothing. PEANUT wears nothing. The white collar belongs ONLY to HERO_V1, "
+               "the long hair ONLY to WIFE_G1. TAIL LOCK: PEANUT has only a tiny stub tail."),
+        staging=("FLOOR VIEW, camera 25 cm above the wooden floor, straight in front of the bowl, looking slightly down into it. ON SCREEN: the bowl in the foreground in the middle, large and sharp; PEANUT sits at the left behind it, his muzzle above the left half; the "
+                 "floor at the right of the bowl is clearly EMPTY, wide enough for a second puppy; behind them, side by side, WIFE_G1 at the left and HERO_V1 at the right crouch and watch him like parents, both faces and all four eyes visible; the green "
+                 "cabinets behind them. CAMERA AXIS LOCK: every shot is filmed from this same side; PEANUT always left, the empty place always right."),
+        shots=[
+            (0.0, 4.2, "FLOOR VIEW, static: PEANUT eats the last piece of his half and stops exactly at the straight line, as if somebody had drawn it with a ruler. He licks his nose and sits still. WIFE_G1 leans forward and worries. Visible: PEANUT, the bowl, WIFE_G1, "
+                       "HERO_V1."),
+            (4.2, 10.0, "FLOOR VIEW from the same side, a little closer, static: HERO_V1 explains it with complete confidence. Right after his last word PEANUT puts his nose on the left rim and slowly pushes the bowl to the right, in front of the empty place. Then he "
+                        "sits down, looks at the empty place and waits. HERO_V1 and WIFE_G1 lean to the right, look at the empty floor, then at each other; they do not understand. Visible: PEANUT, the bowl, the empty place, WIFE_G1, HERO_V1."),
+        ],
+        lines=[(1.8, 2.8, "WIFE_G1", "quiet, worried", "Is he full?"),
+               (4.6, 5.6, "HERO_V1", "confident, an expert since this morning", "He's a bulldog."),
+               (5.8, 6.8, "HERO_V1", "certain, final", "They're never full.")],
+        final=("Floor view: the bowl with its right half full of kibble now stands at the right in front of the empty place; PEANUT sits at the left and looks at the empty place, to the right; behind him WIFE_G1 and HERO_V1 look at each other."),
+        next_open=("at the same time in the kennel, the same floor view as a mirror: the old dented bowl large in the foreground, its right half eaten; the golden puppy at the right behind it; the place at the left is empty; WORKER_G2 sits on the floor behind "
+                   "them."),
+    ),
+    dict(  # ------------------------------------------------------------ 20
+        cast=["WORKER_G2", "BUTTER"], loc=SHELTER, light=KENNEL_EVENING, half=True, gesture=PUSH_LEFT, animals="butter",
+        sound="a steel bowl sliding over concrete at 0.4s, again at 3.6s and again from 7.4s to 8.8s; far away one single drop of water",
+        state=("BUTTER is alone since this morning. He has eaten exactly his half and has left the other half for his friend, as always. State carried in: it is later the same evening; at this very moment, in another part of the city, his friend does exactly the "
+               "same thing. WORKER_G2 has come back because BUTTER has not touched the rest."),
+        presence="in the starting still — WORKER_G2 and BUTTER. Nobody else enters or leaves. The left half of the blanket is empty in every shot.",
+        props=("The same ONE wide heavy old steel bowl with a few small dents stands on the kennel floor in the foreground, exactly half eaten: the right half bare metal, the left half brown kibble. Nobody eats in this clip. WORKER_G2 holds nothing. No bars stand between "
+               "the camera and the puppy: the camera is INSIDE the kennel. TAIL LOCK: BUTTER has ONE long feathery golden tail."),
+        staging=("FLOOR VIEW inside the kennel, camera 25 cm above the concrete floor, straight in front of the bowl, looking slightly down into it, the mirror picture of the kitchen in the clip before. ON SCREEN: the bowl in the foreground in the middle, large and "
+                 "sharp; BUTTER sits at the right behind it on the right half of the blanket, his nose close to the right rim; at the left the blanket is clearly EMPTY, wide enough for a second puppy; behind them in the middle WORKER_G2 sits on the floor, bent "
+                 "forward to BUTTER, her whole face and both eyes visible; behind her the pale yellow tiles. CAMERA AXIS LOCK: every shot is filmed from this same side; BUTTER always right, the empty place always left."),
+        shots=[
+            (0.0, 5.2, "FLOOR VIEW, static: BUTTER pushes the bowl with his nose to the left, in front of the empty place, and looks at it. WORKER_G2 speaks to him gently, like to a child that does not want to sleep, and with both closed rounded hands slides the "
+                       "bowl back to the right, in front of him. Visible: BUTTER, WORKER_G2, the bowl, the empty blanket."),
+            (5.2, 10.0, "FLOOR VIEW from the same side, a little closer, static: she tries it with a joke. BUTTER listens politely, one ear up, one ear down. Then he puts his nose on the right rim and pushes the bowl to the left again, just as slowly, to exactly "
+                        "the same spot. WORKER_G2 does not push it back any more. Both look at the empty place. Visible: BUTTER, WORKER_G2, the bowl, the empty blanket."),
+        ],
+        lines=[(1.8, 3.4, "WORKER_G2", "tender, patient", "Butter, you have to eat."),
+               (5.6, 7.0, "WORKER_G2", "a small tired joke that does not work", "Half is not dinner.")],
+        final=("Floor view: the bowl with its left half full of kibble stands at the left in front of the empty half of the blanket; BUTTER sits at the right and looks at the empty place, to the left; WORKER_G2 behind them looks at it too, her hands on her knees."),
+        next_open=("the next day in a pet shop, low view up along high shelves full of plain food bags: the seller with a white necktie holds up one golden bag like a bottle of expensive wine; HERO_V1 stands in front of him with the bulldog puppy."),
+    ),
 ]
 # the pictures exactly as they went into Flow: free preparation pictures and starting frames with their later corrections.
 # Keys are clip numbers; in Flow the frames of clips 3-7 are still named FRAME_1-FRAME_5. Clip 1 is FRAME_COLD (FRAME_OPEN is the reference for its second picture), clip 2 is FRAME_HUG.
+# Clips 11-20 are written before Flow (29.12.2026); every free correction typed there is added to the same list.
 FLOW = json.loads((HERE / "flow_texts.json").read_text(encoding="utf-8"))
 # the free picture of the empty kennel may go in as the fourth ingredient only where two characters are attached
 SET_TEXT = ("SET LOCK: one of the attached pictures (ROOM_INSIDE) shows this same kennel EMPTY, seen from inside. Use it only for the walls, the bars, the blanket and the floor; the camera and the light "
@@ -531,6 +822,8 @@ PREP = [
     *prep_person(2, "HERO_V1", "He is calm, friendly and slightly awkward."),
     *prep_person(2, "WIFE_G1", "She is warm and lively, her head slightly tilted."),
     *map(tuple, FLOW["prep_home"]),
+    *map(tuple, FLOW["prep_day3"]),
+    *map(tuple, FLOW["prep_day4"]),
 ]
 
 # ---------------------------------------------------------------- the document
@@ -543,6 +836,11 @@ PROGRESS[1] = (2, "1, 2 и 8–10", "петте клипа са направен
                "Във Flow са DRIVER_G7 (Algenib), HERO_V1 с якичка (Achird), WIFE_G1 с дълга коса (Zephyr), ROOM_ALLEY, ROOM_LIVING, SCREEN_DOG и кадрите FRAME_COLD, FRAME_OPEN, FRAME_HUG, FRAME_8, FRAME_9 и FRAME_10. "
                "Клип 1 = FRAME_COLD + FRAME_OPEN + DRIVER_G7 + WORKER_G2; клип 2 = FRAME_HUG + WORKER_G2 + DRIVER_G7 + PUPS; клип 8 = FRAME_8 + ROOM_INSIDE + WORKER_G2 + PUPS; "
                "клип 9 = FRAME_9 + SCREEN_DOG + WIFE_G1 + HERO_V1; клип 10 = FRAME_10 + FRAME_9 + HERO_V1 + WIFE_G1.")
+PROGRESS[2] = (3, "11–15", "петте клипа са направени (50 кредита, 29.12.2026), проверени, поправени без кредити и приети; видеото е 2:30",
+               "Във Flow са ROOM_KITCHEN, ROOM_LOBBY, ROOM_DESK и FRAME_11–FRAME_15; текстовете за поправките на 11 и 13 са в flow_texts.json → frames_waiting. Съставки: 11 = FRAME_11 + ROOM_KITCHEN + WIFE_G1 + HERO_V1; 12 = FRAME_12 + WORKER_G2 + WIFE_G1 + HERO_V1; "
+               "13 = FRAME_13 + WIFE_G1 + HERO_V1 + PUPS; 14 = FRAME_14 + WIFE_G1 + HERO_V1 + PEANUT; 15 = FRAME_15 + WORKER_G2 + WIFE_G1 + HERO_V1.")
+PROGRESS[3] = (4, "16–20", "промптовете и петте кадъра са готови и одобрени (0 кредита, 29.12.2026); клиповете са насрочени за 30.12, малко след 15:54",
+               "Във Flow са ROOM_EXIT, ROOM_KENNEL, ROOM_FLAT, ROOM_FLOOR и FRAME_16–FRAME_20. Съставки: 16 = FRAME_16 + WIFE_G1 + HERO_V1 + PUPS; 17 = FRAME_17 + WORKER_G2 + BUTTER; 18 = FRAME_18 + HERO_V1 + WIFE_G1 + PEANUT; 19 = FRAME_19 + WIFE_G1 + HERO_V1 + PEANUT; 20 = FRAME_20 + WORKER_G2 + BUTTER.")
 RULES = [
     "Claude прави видеото сам във Google Flow: по 5 клипа на ден (50 безплатни кредита, 360p, 10 кредита на клип), докато станат 62 (10:20). Отделен акаунт и проект само за това видео.",
     "Ralitsa влиза в акаунта си сама. Преди да се харчат кредити, Claude пита.",
@@ -590,15 +888,63 @@ NO_DOGS = [  # clips without the puppies: the only dog is a photograph
 ]
 
 
+NO_ANIMALS = [  # clips without any animal, also not on a screen
+    (NO_DOGS[0][0], "There is no animal in this clip."),
+    (NO_DOGS[1][0], "The people are pure white; only the room and the things in it have color."),
+    (NO_DOGS[2][0], "ANIMALS: no animal is visible in this clip, not even in the background."),
+    ("Puppies never speak.", "No other voice is heard."),
+    ("names such as HERO_V1, WORKER_G2 or PEANUT", "names such as HERO_V1 or WIFE_G1"),
+]
+ONE_PUPPY = [  # clip 14: only the bulldog is in the picture
+    (NO_DOGS[0][0], "ONLY the puppy PEANUT is a real-looking animal with fur, ears, a nose and color."),
+    (NO_DOGS[1][0], "Only the puppy has color: red #B5622E and white #F8F4EC."),
+    (NO_DOGS[2][0], "ANIMALS: exactly ONE puppy is visible in the whole clip, PEANUT, never a second dog; he always has four legs, one tiny stub tail and his own red and white coat. When a person lifts him, the arms go around the OUTSIDE of his body, "
+                    "with clear edges, never through it. Nothing new appears from behind him or from the edge of the picture. He is healthy, clean and safe; everybody is gentle with him."),
+    ("Puppies never speak.", "The puppy never speaks."),
+    ("In the kennel of PEANUT and BUTTER a gray-blue", "In his kennel a gray-blue"),
+]
+ONE_PEANUT = ONE_PUPPY[:-1]  # clips 18 and 19: the bulldog at home, no kennel in the text
+ONE_BUTTER = [  # clips 17 and 20: only the golden puppy is left in the kennel
+    (NO_DOGS[0][0], "ONLY the puppy BUTTER is a real-looking animal with fur, ears, a nose and color."),
+    (NO_DOGS[1][0], "Only the puppy has color: golden #D9A441 and cream #F1D9A0."),
+    (NO_DOGS[2][0], "ANIMALS: exactly ONE puppy is visible in the whole clip, BUTTER, never a second dog; he always has four legs, one long feathery golden tail, one ear standing up and one ear hanging down. The place beside him stays empty; nothing new appears "
+                    "from behind him or from the edge of the picture. He is healthy, clean and safe; everybody is gentle with him."),
+    ("Puppies never speak.", "The puppy never speaks."),
+    ("In the kennel of PEANUT and BUTTER a gray-blue", "In his kennel a gray-blue"),
+    ("names such as HERO_V1, WORKER_G2 or PEANUT", "names such as WORKER_G2 or BUTTER"),
+]
+# clip 8 came out with a bow on the front of the apron, because "tied at the waist" asks for one; the approved prompts 1-10 stay as they are
+APRON_PLAIN = ("one plain white bib apron with a completely plain smooth front, exactly as in clip 7: no bow, no knot, no belt and no ribbon across the front; its narrow flat ties are visible only at the sides of the hips")
+
+# clip 11 came out with the hem of a short sleeve on the lifted arm of the hero (29.12.2026)
+BARE_ARMS = (" ARMS OF HERO_V1: both arms are bare from the shoulder to the hand, one smooth continuous white shape; when he lifts or stretches an arm, "
+             "the shoulder and the upper arm stay just as smooth, without any edge, hem or line. The small collar at his neck is the only thing he wears.")
+
+
+# clips 14 and 15 came out with separate fingers as soon as a hand lay on fur or paper, clip 15 also with happy arcs instead of eyes (29.12.2026)
+MITTEN = (" MITTEN RULE: also when a hand waves, points or lies on a knee, on the floor, on a bowl or on fur, it stays ONE closed rounded mitten shape with at most one small thumb; never separate fingers, never lines between fingers. SMILE RULE: a smile is "
+          "only one small curve of the short mouth; the eyes stay two plain solid dark ovals and never become happy arcs, slits or half-moons.")
+
+
 def video_prompt(i, c):
-    parts = video_parts(i, c)
+    text = "\x00".join(video_parts(i, c))
+    if i + 1 > 15:
+        assert text.count(HANDS) == 1, (i + 1, "hands")
+        text = text.replace(HANDS, HANDS + MITTEN)
+    if i + 1 > 11 and "HERO_V1" in c["cast"]:
+        assert text.count(HANDS) == 1, (i + 1, "hands")
+        text = text.replace(HANDS, HANDS + BARE_ARMS)
+    if i + 1 > 10 and "WORKER_G2" in c["cast"]:
+        assert text.count(MARKER["WORKER_G2"]) == 1, (i + 1, "apron")
+        text = text.replace(MARKER["WORKER_G2"], APRON_PLAIN)
     if "PUPS" in c["cast"]:
-        return parts
-    text = "\x00".join(parts)
-    for a, b in NO_DOGS:
+        return text.split("\x00")
+    kind = c.get("animals", "photo")
+    for a, b in {"photo": NO_DOGS, "none": NO_ANIMALS, "one": ONE_PUPPY, "peanut": ONE_PEANUT, "butter": ONE_BUTTER}[kind]:
         assert text.count(a) == 1, (i + 1, text.count(a), a[:60])
         text = text.replace(a, b)
-    assert not re.search(r"PEANUT|BUTTER|PUPS|pupp(y|ies) (is|are) healthy", text), (i + 1, "puppy text in a clip without puppies")
+    banned = r"BUTTER|PUPS|#D9A441" if kind in ("one", "peanut") else r"PEANUT|PUPS|#B5622E" if kind == "butter" else r"PEANUT|BUTTER|PUPS|pupp(y|ies) (is|are) healthy"
+    assert not re.search(banned, text), (i + 1, "puppy text in a clip without puppies")
     return text.split("\x00")
 
 
