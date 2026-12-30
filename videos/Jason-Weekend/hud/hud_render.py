@@ -45,6 +45,7 @@ YELLOW_K = (255, 214, 80, 255)
 #   on: (t0, t1) when the HUD is visible (None = whole clip); slide_in: t when it slides in
 #   stars: int, flash: bool, heat: 0..1, health: 0..1, armor: 0..1, money: str
 #   objective: (before, keyword, after, keyword_colour)
+#   dim: 0..1 = gray and paler; still: the map does not scroll; fade_out: (t0, t1)
 #   events: list of (t, dict-of-changes)
 #   screens: list of (t0, t1, kind, title, subtitle)   kind: band | busted
 SPEC = {
@@ -124,6 +125,17 @@ SPEC = {
     30: dict(stars=4, flash=True, heat=1.0, health=1.0, armor=0.0, money="$23",
              screens=[(0.9, 2.4, "busted", "BUSTED", None)], busted_y=0.27, busted_gray=False,
              events=[(0.9, dict(flash=False)), (6.75, dict(stars=0, money="$0", heat=0.0))]),
+    # 31 has no HUD. At the station the game is over: the HUD is gray and pale, nothing in it moves any more
+    32: dict(stars=0, flash=False, heat=1.0, health=1.0, armor=0.0, money="$0", dim=0.62, still=True),
+    33: dict(stars=0, flash=False, heat=1.0, health=1.0, armor=0.0, money="$0", dim=0.62, still=True,
+             objective=("", "Wait", ".", YELLOW_K)),
+    # a little brighter when the cell door is open (the cut at 2.0 s)
+    34: dict(stars=0, flash=False, heat=1.0, health=1.0, armor=0.0, money="$0", dim=0.62, still=True,
+             objective=("Leave the ", "station", ".", YELLOW_K),
+             events=[(2.0, dict(dim=0.85))]),
+    # the first honest moment of the film: the HUD goes away and stays away
+    35: dict(on=(0.0, 1.1), stars=0, flash=False, heat=1.0, health=1.0, armor=0.0, money="$0", dim=0.85, still=True,
+             fade_out=(0.5, 1.1)),
 }
 
 
@@ -225,7 +237,7 @@ def draw_frame(spec, t):
 
     # bottom-left minimap + bars
     mx, my, mw, mh = 50 - dx, H - 300, 380, 220
-    mm, mask = minimap(t, st["flash"] and st["stars"] > 0, tick, st.get("cone", False))
+    mm, mask = minimap(0.0 if st.get("still") else t, st["flash"] and st["stars"] > 0, tick, st.get("cone", False))
     layer.paste(mm, (mx, my), mask)
     d.rounded_rectangle([mx, my, mx + mw, my + mh], 14, outline=(0, 0, 0, 200), width=3)
     bw = (mw - 8) / 2
@@ -248,6 +260,14 @@ def draw_frame(spec, t):
             text(d, (x, H - 110), p, F_OBJ, c, w=4)
             x += d.textlength(p, font=F_OBJ)
 
+    if "dim" in st:  # drained to gray and paler
+        a = layer.getchannel("A")
+        layer = layer.convert("L").convert("RGBA")
+        layer.putalpha(a)
+        alpha *= st["dim"]
+    if "fade_out" in spec and t > spec["fade_out"][0]:
+        f0, f1 = spec["fade_out"]
+        alpha *= max(0.0, 1 - (t - f0) / (f1 - f0))
     if alpha < 1:
         a = layer.getchannel("A").point(lambda v: int(v * alpha))
         layer.putalpha(a)

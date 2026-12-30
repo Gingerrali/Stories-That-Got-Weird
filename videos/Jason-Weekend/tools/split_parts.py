@@ -3,7 +3,7 @@ Run from videos/Jason-Weekend:  python3 tools/split_parts.py      -> prompts-use
 import re
 from pathlib import Path
 
-DOC = Path("Jason-Weekend-Production-v4.md").read_text(encoding="utf-8")
+DOC = Path("Jason-Weekend-Production-v5.md").read_text(encoding="utf-8")
 # clip: [(from, to, frames in this part (time inside the clip), who is attached)]
 PARTS = {29: [(0, 6, [0.0], "HERO_V1, PATROL_G3, MARCO_G1"), (6, 10, [6.0], "HERO_V1")],
          30: [(0, 7, [0.0, 2.4], "HERO_V1, PATROL_G3"), (7, 10, [7.0], "HERO_V1, PATROL_G3, MARCO_G1")],

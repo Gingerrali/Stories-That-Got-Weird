@@ -12,7 +12,7 @@ What changes for the daily Flow run (approved by the user on 22.12.2026):
   * front matter: progress ledger, daily Flow rules, post-production HUD and game-screen plan.
 
 Run:  python3 -I make_production.py   (needs python-docx)
-Out:  Jason-Weekend-Production-v4.docx and .md next to this file (v4, 28.12.2026: clips 28-32 from day5_scenes.py, eyes rule from 27 on;
+Out:  Jason-Weekend-Production-v6.docx and .md next to this file (v6, 29.12.2026: clips 36-40 from day7_scenes.py, white-arms rule from 36 on; v5, 29.12.2026: 31 and 32 match clip 30, clips 33-35 from day6_scenes.py; v4, 28.12.2026: clips 28-32 from day5_scenes.py, eyes rule from 27 on;
       v3, 27.12.2026: clips 23-27 rewritten against the finished clips, two frames each;
       v2, 25.12.2026: clips 18-56 follow the no-nose / no-ears rule,
       clips 18-20 and 22 have no face close-ups after a cut, clip 18 is 18 words, clip 19 is dusk everywhere).
@@ -27,8 +27,8 @@ from docx.shared import Pt
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Jason-Weekend-56-Clip-Prompts.docx"
-OUT = HERE / "Jason-Weekend-Production-v4.docx"
-OUT_MD = HERE / "Jason-Weekend-Production-v4.md"
+OUT = HERE / "Jason-Weekend-Production-v6.docx"
+OUT_MD = HERE / "Jason-Weekend-Production-v6.md"
 
 TV_ONLY = {1, 2, 3, 4, 5, 52, 56}  # the HUD exists only inside the TV picture
 
@@ -39,12 +39,12 @@ PROGRESS = [
     ("2", "23.12.2026", "13–17", "Сглобени в Jason-FULL.mp4 (клипове 1–17, 2:50), одобрени от потребителя. Репликите са дословни в петте клипа (Whisper). Без Flow са поправени: 13 (небето е синьо вместо залез), 14 (емблемата на полицая е махната), 16 (отворената врата е извън кадъра), 17 (без очи на тила в телефона). Клип 13 остава за повторение след 11.01: шапката е полицейска, кичурът на Марко липсва, номерът е празен. Кредити: 0 до 11.01"),
     ("3", "25.12.2026", "18–22", "Сглобени в Jason-FULL.mp4 (клипове 1–22, 3:40). Репликите са дословни в петте клипа (Whisper). Поправени без Flow: 18, 19 и 22."),
     ("4", "27–29.12.2026", "23–27", "Сглобени в Jason-FULL.mp4 (до 4:30). Гласът на героя в 26 е направен наново; картината на 27 е раздвижена от кадрите."),
-    ("5", "29.12.2026", "28–32", "28–30 са сглобени в Jason-FULL.mp4 (5:00). 31 и 32 чакат кредитите на 11.01; промптовете и кадрите им са готови."),
-    ("6", "", "33–37", "предстои"),
-    ("7", "", "38–42", "предстои"),
-    ("8", "", "43–47", "предстои"),
-    ("9", "", "48–52", "предстои"),
-    ("10", "", "53–56", "предстои"),
+    ("5", "29.12.2026", "28–32", "Сглобени в Jason-FULL.mp4 (до 5:20). Репликите са дословни (Whisper). Поправени без кредити: 31 (ръцете отзад), 32 (белите ръце на полицая)."),
+    ("6", "29.12.2026", "33–35", "Сглобени в Jason-FULL.mp4 (до 5:50), одобрени от Ralitsa. Репликите са дословни (Whisper). Поправени без кредити: часовникът в 33, очите на Марко в 34 и 35."),
+    ("7", "", "36–40", "Промптовете (v6) са готови, 11-те начални кадъра са одобрени на 29.12.2026 и са в frames/. Клиповете са разрешени и насрочени за 30.12.2026 в 18:15 (50 кредита)."),
+    ("8", "", "41–45", "предстои"),
+    ("9", "", "46–50", "предстои"),
+    ("10", "", "51–56", "предстои"),
 ]
 
 NEW_HOOKS = [
@@ -292,10 +292,14 @@ SHOT_TIMES = {
     30: {"0.0–3.0s": "0.0–2.4s", "3.0–7.5s": "2.4–7.0s", "7.5–10.0s": "7.0–10.0s"},
     31: {"0.0–3.5s": "0.0–3.0s", "3.5–7.0s": "3.0–6.0s", "7.0–10.0s": "6.0–10.0s"},
     32: {"3.0–6.5s": "3.0–6.0s", "6.5–10.0s": "6.0–10.0s"},
+    33: {"0.0–3.5s": "0.0–3.0s", "3.5–7.0s": "3.0–6.0s", "7.0–10.0s": "6.0–10.0s"},
     34: {"2.0–6.0s": "2.0–8.0s", "6.0–10.0s": "8.0–10.0s"},
     35: {"3.5–7.0s": "3.5–8.5s", "7.0–10.0s": "8.5–10.0s"},
-    36: {"0.0–5.0s": "0.0–5.3s", "5.0–8.5s": "5.3–8.5s"},
-    40: {"0.0–3.5s": "0.0–3.0s", "3.5–7.0s": "3.0–8.6s", "7.0–10.0s": "8.6–10.0s"},
+    36: {"0.0–5.0s": "0.0–4.7s", "5.0–8.5s": "4.7–7.5s", "8.5–10.0s": "7.5–10.0s"},
+    37: {"3.0–6.5s": "3.0–5.6s", "6.5–10.0s": "5.6–10.0s"},
+    38: {"3.5–7.0s": "3.5–6.6s", "7.0–10.0s": "6.6–10.0s"},
+    39: {"0.0–3.5s": "0.0–3.2s", "3.5–7.0s": "3.2–6.0s", "7.0–10.0s": "6.0–10.0s"},
+    40: {"0.0–3.5s": "0.0–2.6s", "3.5–7.0s": "2.6–8.5s", "7.0–10.0s": "8.5–10.0s"},
     42: {"0.0–4.5s": "0.0–4.7s", "4.5–7.5s": "4.7–6.2s", "7.5–10.0s": "6.2–10.0s"},
     45: {"3.5–7.0s": "3.5–7.5s", "7.0–10.0s": "7.5–10.0s"},
     47: {"0.0–3.5s": "0.0–4.3s", "3.5–7.0s": "4.3–7.5s", "7.0–10.0s": "7.5–10.0s"},
@@ -321,9 +325,20 @@ RETIME = [
     (27, "HERO", "The stars aren't clearing.", "6.8", "8.4", "4.9", "6.3", None),
     (27, "MARCO", "Where are you?", "8.6", "9.8", "7.2", "8.2", None),
     (25, "HERO", "Two stars!", "7.0", "8.0", "6.8", "9.6", "Two stars! I never got two stars at work."),
-    (36, "MARCO", "For once I wanted to say yes to something stupid that wasn't a subscription.", "0.8", "4.6", "0.6", "5.0", None),
+    (34, "MARCO", "Don't make it weird.", "2.0", "3.4", "2.6", "4.0", None),
+    (35, "HERO", "Why did you really say yes?", "1.5", "3.4", "0.8", "2.6", None),
+    (36, "MARCO", "For once I wanted to say yes to something stupid that wasn't a subscription.", "0.8", "4.6", "0.5", "4.6", None),
+    (36, "HERO", "I just wanted someone to ride with.", "5.6", "8.4", "5.0", "6.8", None),
+    (37, "HERO", "Eighty-seven missed calls.", "3.2", "5.0", "3.4", "5.2", None),
+    (37, "HERO", "Emotional cleaning?", "7.6", "9.0", "7.0", "8.2", None),
+    (38, "HERO", "'A studio should hire him.'", "3.8", "6.4", "4.0", "5.8", None),
+    (38, "HERO", "'Pay your rent, bro.'", "7.2", "9.2", "6.8", "8.2", None),
+    (39, "DETECTIVE", "Good morning. We should talk.", "1.8", "3.6", "0.8", "2.7", None),
+    (39, "HERO", "Are you a—", "4.8", "5.6", "3.6", "4.4", None),
+    (39, "DETECTIVE", "Don't.", "5.7", "6.2", "4.5", "5.0", None),
+    (39, "DETECTIVE", "This is evidence.", "8.0", "9.2", "7.6", "8.8", None),
     (40, "DETECTIVE", "In the game, twenty seconds. In real life, we have your face, your plate and your Wi-Fi name.", "3.6", "9.4",
-     "3.1", "8.5", None),
+     "2.9", "8.4", None),
     (43, "HERO", "A mortgage for twelve minutes of a convertible.", "4.0", "6.6", "3.8", "6.8", None),
 ]
 # (clip, line it follows, speaker, table name, start, end, new line, tone): a line added after the first version (27.12.2026)
@@ -764,6 +779,23 @@ import day5_scenes  # noqa: E402
 _DAY5, _cuts, THIRD_AT = day5_scenes.build(globals())
 DAY4.update(_DAY5)
 CUT_AT.update(_cuts)
+# 33-35 (29.12.2026)
+import day6_scenes  # noqa: E402
+_DAY6, _cuts6, _presence6 = day6_scenes.build(globals())
+DAY4.update(_DAY6)
+CUT_AT.update(_cuts6)
+DAY4_PRESENCE.update(_presence6)
+# 36-40 (29.12.2026)
+import day7_scenes  # noqa: E402
+_DAY7, _cuts7, _third7, _must7, _presence7 = day7_scenes.build(globals())
+DAY4.update(_DAY7)
+CUT_AT.update(_cuts7)
+THIRD_AT.update(_third7)
+MUST_MATCH.update(_must7)
+DAY4_PRESENCE.update(_presence7)
+# learned from 32-35 (29.12.2026): close shots of hands came out as human skin, Marco's eyes got lids
+WHITE_ARMS = (" WHITE ARMS LOCK: the arms and hands of every character are the same pure white #FFFFFF material as their heads in every frame, never skin, never pink or beige; each hand is ONE "
+              "rounded white shape with one small round thumb and no separate fingers.")
 THREE_FRAMES = (" THREE FRAMES BELONG TO THIS CLIP: the first is the picture at 0.0s, the second is the picture right after the hard cut at {t}s, the third is the picture right "
                 "after the hard cut at {t3}s. Copy the place, the light and the camera of each frame; never blend them.")
 # general rule from WW3 (how-we-work/05-lessons-learned.md): feelings bring out eyebrows, lashes and white eyeballs
@@ -902,8 +934,8 @@ def main():
         "•  Героите се създават във Flow като персонажи (картинка + глас от Flow) и всеки клип се пуска в режим "
         "Ingredients: началният кадър + героите в него. Така гласът остава еднакъв (проверено при WW3).",
         "•  Началните кадри се правят с Nano Banana (0 кредита); всеки клип има свой нов кадър под нов ъгъл.",
-        "•  Акаунтът на това видео е с абонамент: кредитите се подновяват веднъж месечно (следващото подновяване е на 11.01), "
-        "а не по 50 на ден. На 23.12.2026 са изразходвани последните 50 (клипове 13–17), остават 0. Преди пускане: 360p, 10 сек, x1 (10 кредита); на 720p "
+        "•  Акаунтът на това видео е с абонамент. Менюто пише, че кредитите се нулират на 11.01, но нови 50 идват и по-рано: "
+        "на 29.12.2026 по обяд бяха 7, а в 18:12 вече 50. Винаги се гледа числото в менюто на профила. Преди пускане: 360p, 10 сек, x1 (10 кредита); на 720p "
         "един клип е 30 кредита.",
         "•  Във Flow се работи през агента вдясно: прикачват се началният кадър и героите, после пълният промпт; агентът пита "
         "„Одобряване“ за 10-те кредита. Режимът е „image + characters as references (not a literal start frame)“, за да "
@@ -1094,9 +1126,11 @@ def main():
                 if n >= 23:
                     new += NO_GLOVES
                 if n in DAY4:
-                    new += THREE_FRAMES.format(t=CUT_AT[n], t3=THIRD_AT[n]) if n in THIRD_AT else TWO_FRAMES.format(t=CUT_AT[n])
+                    new += THREE_FRAMES.format(t=CUT_AT[n], t3=THIRD_AT[n]) if n in THIRD_AT else TWO_FRAMES.format(t=CUT_AT[n]).replace("Copy the car, the place,", "Copy the place," if n >= 33 else "Copy the car, the place,")
+                if n >= 36:
+                    new += WHITE_ARMS
                 if n >= 27:
-                    new += EYES_LOCK
+                    new += EYES_LOCK.replace("one small solid flat dark oval", "one small, fully round, wide-open, solid flat dark oval") if n >= 36 else EYES_LOCK
             if lab == "FORMAT: " and n in MUST_MATCH:
                 new = new.rstrip() + " MUST MATCH THE STARTING FRAME: " + MUST_MATCH[n].strip()
                 must_done.add(n)

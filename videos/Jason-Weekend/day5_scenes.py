@@ -1,4 +1,5 @@
-"""Clips 28-32, written against the finished clips 23-26 and the general rules of 28.12.2026. Used by make_production.py (v4)."""
+"""Clips 28-32, written against the finished clips 23-26 and the general rules of 28.12.2026. Used by make_production.py.
+29.12.2026 (v5): 31 and 32 match the finished clip 30 (hands cuffed behind the back, white doors of the police car, hands without fingers)."""
 
 
 def build(g):
@@ -14,6 +15,11 @@ def build(g):
     BLOCK = (f"the neon beachfront street at night, wet asphalt #23252E, cream-pink hotels with cyan and magenta neon, royal palms. Exactly two police cars, {CRUISERS}, "
              "stand on the road in front of the entrance of the cream hotel PALM GRAND as a roadblock, with a gap between them; five orange cones #FF7A1A")
     STEEL = ("HERO_V1's two wrists are held by ONE pair of thin steel handcuffs #A7ADB3 with a short chain; they are the only thing on his arms")
+    BEHIND = ("HERO_V1's two hands stay cuffed BEHIND his back in the whole clip, exactly as at the end of clip 30: seen from the front both arms go behind his back, so no hand "
+              "and no handcuff is visible")
+    CAR_31 = ("the SAME police car as in clips 25-30: dark navy #1B2A49 hood, trunk and rear fender, plain WHITE #FFFFFF front and rear doors, white window frames and a white "
+              "roof, no letters and no badge")
+    ONE_THUMB = ("Each hand is ONE soft rounded shape with only one small round thumb, exactly like the hands in clip 30: no separate fingers")
     NIGHT = "Night, red #FF2A2A and blue #2A6BFF police light on the white bodies, high contrast. All people pure white #FFFFFF, soft 3D."
     day = {
         28: {
@@ -88,22 +94,24 @@ def build(g):
         31: {
             "STORY SO FAR: ": "The ride. In the back seat of the police car red and blue light moves over the hero's face exactly like the light of the TV in clip 1. FEELING OF THE CLIP: the first quiet moment; he "
                 "understands that nothing starts again from the beginning. Very little moves.",
-            "SETTING & PROPS: ": f"Inside a police car at night: a black vinyl back seat #24272B, a clear divider #AFC4D1 with a dark steel frame #3A3F47 behind the front seats and a steel mesh behind the driver; the neon street slides past the windows. {STEEL}; his "
-                "hands now lie IN FRONT of him in his lap. PATROL_G3 drives and has ONE small black radio microphone with a coiled cord. No other people.",
+            "SETTING & PROPS: ": f"Inside a police car at night: a black vinyl back seat #24272B, a clear divider #AFC4D1 with a dark steel frame #3A3F47 behind the front seats and a steel mesh behind the driver; the neon street slides past the windows. From outside it is {CAR_31}. "
+                f"{BEHIND}. PATROL_G3 drives and has ONE small black radio microphone with a coiled cord. No other people.",
             "SPATIAL STAGING AT 0.0s: ": "Camera at the front-passenger seat looking back through the clear divider: HERO_V1 sits small in the middle of the back seat, slightly at ON SCREEN left of the center, face from the front, "
-                "hands in his lap; the driver PATROL_G3 is in the foreground at ON SCREEN right, in three-quarter view, in dim light, looking past the camera at the road; the side window is at ON SCREEN left.",
-            "0.0–3.5s — THE GLOW: ": "Static, the view of the first frame: red and blue light moves slowly over HERO_V1's white face; he looks down at the handcuffs, then stays still. Visible: HERO_V1, PATROL_G3. "
+                "both arms going behind his back, no hands visible; the driver PATROL_G3 is in the foreground at ON SCREEN right, in three-quarter view, in dim light, looking past the camera at the road; the side window is at ON SCREEN left.",
+            "0.0–3.5s — THE GLOW: ": "Static, the view of the first frame: red and blue light moves slowly over HERO_V1's white face; he moves his shoulders once, as if he "
+                "forgot that his hands are cuffed behind him, then looks down and stays still. His hands never come to the front. Visible: HERO_V1, PATROL_G3. "
                 "No dialogue in this shot; all mouths stay closed.",
             "3.5–7.0s — THE RADIO: ": "The same static camera, no cut: PATROL_G3 lifts the radio microphone to his mouth with his right hand and speaks without turning; HERO_V1 hears it, lifts his head and looks at the side window. "
                 "HERO_V1's mouth stays closed. Visible: PATROL_G3, HERO_V1. DIALOGUE: at 4.0–5.4s PATROL (voice PATROL_G3), official, into the radio: “Suspect in custody.”.",
-            "7.0–10.0s — NO RESPAWN: ": "Hard cut to the view of the second frame, from outside through the closed side window, one still camera: HERO_V1's face behind the glass, neon reflections slide over the glass. One second "
+            "7.0–10.0s — NO RESPAWN: ": "Hard cut to the view of the second frame, from outside through the closed rear side window of the white rear door, one still camera: HERO_V1's face behind the glass, neon reflections slide over the glass. One second "
                 "of silence, then he whispers and rests his head against the window. Exactly one face, no second reflected face. Visible: HERO_V1. DIALOGUE: at 7.4–8.8s HERO (voice HERO_V1), a whisper: “No respawn.”.",
             "FINAL FRAME: ": "HERO_V1's face behind the car window, mouth closed, his head resting against the glass, neon reflections and red-blue light over it." + END,
             "START": ONE + "a night shot inside a police car, camera at the front-passenger seat looking back through a clear divider with a dark steel frame: the small hero sits in the middle of the gray vinyl back seat, "
-                "slightly left of the center, seen from the front, both hands in his lap with ONE pair of thin steel handcuffs on his wrists, head lowered a little, both dot eyes and the flat closed mouth visible, red "
+                "slightly left of the center, seen from the front, both arms going behind his back, no hands and no handcuffs visible, empty lap, head lowered a little, both dot eyes and the flat closed mouth visible, red "
                 "light on one side of his face and blue on the other. In the foreground at screen-right, large and dark, the driver in profile facing toward the right edge, one white peaked police cap. A side window with "
                 "blurred neon at screen-left. " + HERO + PATROL + NIGHT + CLEAN + SAME,
-            "SECOND": ONE + "a night close-up from outside through the closed rear side window of a dark navy police car: behind the glass the small hero's face, seen from the front, two dot eyes and one flat closed mouth, "
+            "SECOND": ONE + "a night close-up from outside through the closed rear side window of a police car. The rear door around the window, the window frames and the roof are plain WHITE, "
+                "only the rear fender at the edge of the picture is dark navy; no letters, no badge. Behind the glass the small hero's face, seen from the front, two dot eyes and one flat closed mouth, "
                 "looking out; soft pink and cyan neon reflections on the glass, red and blue light on his white head. Exactly one face, no reflected second face. " + HERO + NIGHT + CLEAN + SAME,
         },
         32: {
@@ -115,6 +123,7 @@ def build(g):
             "SPATIAL STAGING AT 0.0s: ": "Shot 1 close-up on the counter from above, only hands; shot 2 front view of HERO_V1 against the height-line wall at screen-center, the placard in both hands at chest level; shot 3 "
                 "medium two-shot: HERO_V1 at ON SCREEN left in front of the counter, PATROL_G3 at ON SCREEN right behind it.",
             "0.0–3.0s — THE INK: ": "Close-up, the view of the first frame: PATROL_G3's bigger hand from ON SCREEN right gently presses HERO_V1's smaller hand from ON SCREEN left onto the ink pad and then onto the card; one plain round black print stays on the card. "
+                f"{ONE_THUMB}. "
                 "Visible: PATROL_G3 (hand), HERO_V1 (hand). No dialogue in this shot; all mouths stay closed.",
             "3.0–6.5s — THE MUG SHOT: ": "Hard cut to the view of the second frame, one still camera: HERO_V1 stands against the wall with the placard, very stiff. He tries a small polite smile; at 5.0s the camera "
                 "flash fires, and the smile is gone. Visible: HERO_V1. No dialogue in this shot; all mouths stay closed.",
@@ -123,7 +132,7 @@ def build(g):
                 "PATROL_G3), flat: “A blanket.”.",
             "FINAL FRAME: ": "HERO_V1 at ON SCREEN left holding the folded gray blanket against his chest, PATROL_G3 behind the counter at ON SCREEN right, mouths closed." + END,
             "START": ONE + "a close-up from above on a gray police booking counter: a bigger bare white hand gently holds a smaller simple rounded bare white hand over a black ink pad; beside it lies one empty fingerprint card "
-                "without text. Only the two hands and forearms, no heads, no bodies. Cold fluorescent light. All people pure white #FFFFFF, soft 3D." + CLEAN + SAME,
+                f"without text. {ONE_THUMB}. " "Only the two hands and forearms, no heads, no bodies. Cold fluorescent light. All people pure white #FFFFFF, soft 3D." + CLEAN + SAME,
             "SECOND": ONE + "a police photo seen from the front: the small hero stands against a pale gray wall with plain black horizontal lines and no numbers, at screen-center, from the waist up, very stiff, both bare hands "
                 "hold one small cream placard at chest level that reads exactly 0412, both dot eyes and the flat closed mouth visible. " + HERO + "Cold fluorescent light, soft 3D." + CLEAN + SAME,
             "THIRD": ONE + "a medium two-shot in a police booking room: the small hero stands at screen-left in front of a gray counter, the taller patrol officer stands at screen-right behind it, both faces in three-quarter "
