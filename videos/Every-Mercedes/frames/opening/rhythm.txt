@@ -1,0 +1,8 @@
+frames/opening/s-class.jpg|1.1|What if you had
+frames/opening/gle.jpg|0.9|every Mercedes
+frames/opening/a-class.jpg|1.2|model ever created?
+frames/opening/300-sl.jpg|1.2|The old ones.
+frames/opening/c63.jpg|1.3|The loud ones.
+frames/opening/g-class.jpg|0.8|Every.
+frames/opening/e212.jpg|0.8|Single.
+frames/opening/s-class.jpg|1.4|One.
