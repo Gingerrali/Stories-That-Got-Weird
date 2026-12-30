@@ -21,7 +21,7 @@
 | 6 | 0:50 | Отгоре над масата с пет чинии | Дъщерята се обажда. Той прибира чиниите една по една, докато остане само неговата. | DAUGHTER (по телефона): „Next week, Dad. Promise.“<br>GRANDPA: „Next week is even better.“ | GRANDPA_G1 |
 | 7 | 1:00 | От двора към отворената врата | Дядо излиза да изтупа покривката. На прага седи лисица и го гледа. Той отстъпва и ѝ прави път. | GRANDPA: „You're late. Sit down.“ | GRANDPA_G1, FOX |
 | 8 | 1:10 | На височината на масата, през чиниите | Лисицата се качва на стола на зетя и яде от неговата чиния. | GRANDPA: „That's my son-in-law's chair. Fine. He never liked it.“ | GRANDPA_G1, FOX |
-| 9 | 1:20 | През прозореца отвън, две сенки на светло | Дядо ѝ разказва нещо дълго и изведнъж млъква: чул е собствения си глас. | GRANDPA: „I haven't talked this much since October.“ | GRANDPA_G1, FOX |
+| 9 | 1:20 | През прозореца отвън, две сенки на светло | Разказва на лисицата за малкия Peanut и се смее. После става тихо: чул е собствения си глас. | GRANDPA: „Peanut was this small.“, „And he ate nine sausages!“, „I haven't talked this much since October.“ | GRANDPA_G1, FOX |
 | 10 | 1:30 | Ниско до пода, пантофките са отпред | Лисицата грабва едната пантофка и изчезва в тъмното. Дядо остава на прага с другата. | GRANDPA: „Not that one! She made those!“ | GRANDPA_G1, FOX |
 | 11 | 1:40 | Зад гърба на дядо, той гледа вратата | Следващата вечер. Прави се, че не чака, но е сложил две чинии. На вратата се драска. | GRANDPA: „You took Peanut's slipper. So you must be Peanut.“ | GRANDPA_G1, FOX |
 

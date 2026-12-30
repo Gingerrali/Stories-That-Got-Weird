@@ -87,11 +87,14 @@ _Сцените са разписани на 29.12.2026 и **приети от R
 40. **Пейката, вечер.** До него е само кутията с гълъба. Звъни непознат номер; продуцентката (само глас): *"Is this the war guy?"* — *"Who's asking?"* — *"Television. Do you still panic?"* Героят закрива гълъба с ръка, за да не чуе: *"Professionally?"*
 
 ### Ден 9 (6:40–7:30)
-41. **Телевизионното студио.** Продуцентката го води между камерите: *"Ratings were never higher than when you panicked."*
-42. **Кабинетът ѝ:** *"We want you as our war expert."* — *"But there's peace."* — *"Peace doesn't sell. Fear has a subscription."*
-43. **Договорът:** $12,000 на месец. Героят се колебае: *"Someone told me: keep people talking."* — *"Exactly. Keep talking. On air."*
-44. **Апартаментът.** Под вратата се плъзга заповед за изваждане от жилището. Героят подписва договора на коляно: *"Morals are expensive."*
-45. **Гримьорната.** Водещият влиза и му стиска ръката: *"Welcome to the industry."* Гривната се вижда.
+
+_Сцените са разписани на 29.12.2026 и **приети от Ralitsa** („Да, почни в 18:58“, 29.12.2026). Старият план по едно изречение е в историята на GitHub._
+
+41. **Телевизионното студио.** Продуцентката го води към бюрото. На големия монитор е снимката му от стълбите пред участъка с отворена уста, а червената линия на рейтинга се качва над нея: *"Ratings were never higher than when you panicked."* — *"I was scared."* — *"I know. It was beautiful."* Тя гали екрана, той притиска кутията с гълъба.
+42. **Водещото бюро, столът на експерта.** *"We want you as our war expert."* — *"But there's peace."* — *"Peace doesn't sell. Fear has a subscription."* Докато го казва, тя избутва гълъба извън картината. Героят се навежда да види къде отиде.
+43. **Договорът.** *"Twelve thousand dollars a month?"* — *"Plus makeup."* — *"Someone told me: keep people talking."* — *"Exactly. On air."* Тя слага писалката в ръката му и я затваря с двете си ръце. Той още не подписва.
+44. **Банята, нощ.** Под вратата се плъзга лист с червено EVICTION: *"They're evicting me from a bathtub."* Подлага го под договора, на коляното си, спира за секунда и подписва: *"Morals are expensive."*
+45. **Гримьорната.** Гривната се вижда. *"The war. Did you ever believe it?"* — *"Believe what?"* Мълчание. Водещият, който го изплаши и после го обяви за виновен, му подава ръка: *"Welcome to the industry."*
 
 ### Ден 10 (7:30–8:20)
 46. **В ефир.** Героят чете от аутокюто изречението, с което всичко започна: *"World War 3 could start any minute."*

@@ -11,7 +11,7 @@ from scipy.io import wavfile
 FF = imageio_ffmpeg.get_ffmpeg_exe(); SR = 48000; N = SR * 10
 HERE = Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(6)
-DAUGHTER_AT, GRANDPA_AT, CLINKS = .75, 3.25, (6.50, 7.26, 8.02)
+DAUGHTER_AT, GRANDPA_AT, CLINKS = .85, 3.45, (6.10, 6.95, 7.80)
 def load(p):
     r = subprocess.run([FF, '-v', 'error', '-i', str(p), '-vn', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, np.int16).astype(np.float64) / 32768
@@ -23,21 +23,11 @@ def level(x, db):
 def put(track, x, at, longest):
     assert len(x) / SR <= longest, f'репликата е {len(x) / SR:.2f} сек, а мястото е {longest}'
     i = int(at * SR); track[i:i + len(x)] += x; return at, at + len(x) / SR
-def speech(x):  # само звучащите части
-    f = x[:len(x) // 2048 * 2048].reshape(-1, 2048); e = np.sqrt((f * f).mean(1)); return f[e > e.max() * .25]
-def spectrum(x): f = speech(x) * np.hanning(2048); return (np.abs(np.fft.rfft(f)) ** 2).mean(0)
-def match(x, ref):
-    """Прави тембъра като в клиповете от Flow: разлика в спектъра по третинооктави, най-много 5 dB."""
-    F = np.fft.rfftfreq(2048, 1 / SR); c = 125 * 2 ** (np.arange(0, 19) / 3); band = lambda s: np.array([s[(F > q / 1.19) & (F < q * 1.19)].mean() for q in c])
-    a, b = band(spectrum(x)), band(spectrum(ref)); g = 10 * np.log10(b / b.sum()) - 10 * np.log10(a / a.sum()); g = np.convolve(np.pad(g, 1, 'edge'), [.25, .5, .25], 'valid'); g = np.clip(g, -4, 5)
-    X = np.fft.rfft(x, len(x) + SR); f = np.fft.rfftfreq(len(x) + SR, 1 / SR); print('тембър, dB:', dict(zip(c.round().astype(int).tolist(), g.round(1).tolist())))
-    return np.fft.irfft(X * 10 ** (np.interp(np.log2(np.maximum(f, 20)), np.log2(c), g) / 20))[:len(x)]
-REF = np.concatenate([load(HERE / 'clips/clip8.mp4')[int(2.0 * SR):int(7.6 * SR)], load(HERE / 'clips/clip7.mp4')[int(5.4 * SR):int(7.2 * SR)]])
-daughter, grandpa = level(trim(load(sys.argv[1])), -17), level(match(trim(load(sys.argv[2])), REF), -14)
+daughter, grandpa = level(trim(load(sys.argv[1])), -17), level(trim(load(sys.argv[2])), -14)  # гласът е от Flow и тембърът му не се пипа
 phone = sosfiltfilt(butter(4, [380, 3200], 'band', fs=SR, output='sos'), daughter); phone = level(np.tanh(phone * 5) / 5, -17)
 soft = lambda x, k=.55, r=.32: np.where(np.abs(x) > k, np.sign(x) * (k + r * np.tanh((np.abs(x) - k) / r)), x); grandpa = soft(grandpa)  # меко ограничаване на върховете
 d, g = np.zeros(N), np.zeros(N)
-print('дъщерята %.2f-%.2f' % put(d, phone, DAUGHTER_AT, 2.25), '| дядо %.2f-%.2f' % put(g, grandpa, GRANDPA_AT, 2.7))
+print('дъщерята %.2f-%.2f' % put(d, phone, DAUGHTER_AT, 2.25), '| дядо %.2f-%.2f' % put(g, grandpa, GRANDPA_AT, 2.15))
 # шумът на стаята: същият спектър като в тихата част на вечерята, но без повторения
 q = load(HERE / 'clips/clip8.mp4')[int(4.15 * SR):int(5.25 * SR)]; W = 4096; win = np.hanning(W)
 mag = np.sqrt(np.mean([np.abs(np.fft.rfft(q[i:i + W] * win)) ** 2 for i in range(0, len(q) - W, W // 2)], 0)); room = np.zeros(N + 2 * W)

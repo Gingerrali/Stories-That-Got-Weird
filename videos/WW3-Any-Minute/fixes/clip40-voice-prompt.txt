@@ -1,0 +1,19 @@
+Create an EXACTLY 6-second smooth horizontal 16:9 cinematic 3D animated clip, one single static shot, natural spoken English and accurate mouth sync. LIGHT: soft even daylight in a plain quiet room. No narrator, background music, sound effects, subtitles, captions, title words, logos or watermarks. The voice is clean, close and clear, with a completely silent room behind it.
+
+FACE AND BODY RULE: PRODUCER_G9 is a smooth white toy-like figure, exactly as on the saved character picture. Between the eyes and the mouth the surface is smooth and empty like an egg. One single material, pure white #FFFFFF, from head to feet, with nothing added except her one plain white headset. Each eye is always one small solid flat dark oval #222222; the forehead above the eyes stays smooth and empty. The short white microphone arm ends beside the mouth and never covers it.
+
+ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!
+
+PRODUCER_G9 — THE TV PRODUCER: the SAME pure-white species and proportions as HERO_V1 (enormous round #FFFFFF head about half of figure height, small narrow torso, two slim attached arms with mitten hands, two short legs with rounded feet, two tiny oval eyes #222222 and one short flat mouth #222222, mouth interior #252525 only while speaking), about 5% shorter than the hero; exactly ONE white #FFFFFF marker and nothing else worn or attached: one white sculpted headset (a thin band over the head, one ear cup and a short mic boom). Fast, cheerful, ruthless; thinks only in ratings. Signature acting: walks fast, talks while moving, snaps the mitten fingers-tip toward people.
+
+VOICE LOCK (full profile of every audible speaker; do not swap, drift or reuse voices): PRODUCER_G9 (voice PRODUCER_V1) — adult feminine bright mid-high register, fast clipped delivery, General American English, cheerful and ruthless. One-off episode role voice; identical in every clip.
+
+SETTING: a plain, quiet, empty room with one smooth warm-gray wall #CFC8BA and a simple light wooden table #B98446. The table is empty. Nothing else is in the room.
+
+STAGING: CLOSE MEDIUM at eye level. PRODUCER_G9 sits alone behind the table in the middle of the picture, facing the camera, both hands resting on the table. Exactly one character, nobody else.
+
+ACTION (exactly 6.0 seconds): static camera; she asks the first short question quickly, stays silent for a full second, then says the second line. After the last word she sits still with a closed mouth.
+
+EXACT SPOKEN DIALOGUE (local timestamps; natural pace, accurate synchronized mouth shapes; the mouth closes when a line ends; a clear silent pause between the two lines; no other words are added): 0.5-1.8s | PRODUCER_G9 (voice PRODUCER_V1) | fast, bright, curious | "Is this the war guy?" 3.1-5.2s | PRODUCER_G9 (voice PRODUCER_V1) | one proud word, then warm, very interested, as if it were good news | "Television. Do you still panic?" End on a readable composition held for about half a second.
+
+Use Omni 1.2 Flash, 6-second 16:9 animated clip, 360p using 6 credits only. ALWAYS ASK FOR PERMISSION BEFORE GENERATING A RESULT THAT WILL COST CREDITS!!!

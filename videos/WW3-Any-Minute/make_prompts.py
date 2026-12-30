@@ -1948,11 +1948,185 @@ CLIPS += [
         lines=[("3.1-4.0", "HERO_V1", "dry, careful", "Who's asking?"),
                ("8.1-9.2", "HERO_V1", "very quiet, honestly asking, almost a whisper", "Professionally?")],
         final=("Closer view: HERO_V1 at the right with the phone at his head, his other hand over the head of the white toy dove at the left, looking straight ahead, mouth closed." + END_HOLD),
-        next_open=("the next day, a wide low view of a bright TV studio: PRODUCER_G9 walks fast between two big studio cameras toward the viewer, HERO_V1 two steps behind her, looking around."),
+        next_open=("the next day, a wide low view inside a dark TV news studio: PRODUCER_G9 walks fast toward the viewer left of the middle, HERO_V1 follows two steps behind her at the right with the small dove box in both hands; a big monitor stands at the left edge."),
         frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME little city square with the SAME long dark wooden bench as in the attached picture, dark blue evening, but seen from a NEW camera position: low and close, along the "
                "seat of the bench from the front. In the left foreground, large and sharp, on the seat: " + PEACE_BOX + ". Right behind it at the right, sitting on the bench: " + HERO_BARE + ", almost from the front, turned a little to the left, both eyes and "
                "the whole mouth visible, looking at a dark phone that he holds in the simple rounded white hand at the right side of the picture; on its screen only one round green and one round red button. His other hand rests on the bench beside the "
                "box. One warm street lamp behind at the left, bare trees, soft blurred windows. The picture ends at his lap. Only this one character. " + FRAME_CLEAN),
+    ),
+]
+
+# ---------------------------------------------------------------- day 9 (29.12.2026): clips 41-45, television buys him; PRODUCER_G9 is on screen for the first time
+STUDIO = dict(
+    desc=("realistic dimensional 3D television news studio, the one HERO_V1 always saw on his small TV, now seen from inside: a dark high room with a black ceiling full of small spotlights, a shiny dark floor #23262B, one curved "
+          "white news desk #E9ECEF with a red front stripe #C8102E, and behind the desk one big navy-blue wall #14213D with a plain lighter-blue world map #3E6FB0 and two thin glowing white lines; big black studio cameras #1B1D20 on wheels "
+          "in front of the desk. No other people, no legible signs or words. Places never change: PRODUCER_G9 always at the left of the screen, HERO_V1 always at the right."),
+    palette=("navy wall #14213D, map blue #3E6FB0, desk white #E9ECEF, red #C8102E, floor #23262B, cameras #1B1D20, spotlight #F4F7FA, cardboard #B88A5A, olive branch #7C9A4B, paper #FAFAF7, pen #1E1E24, ankle monitor #1B1D20"),
+)
+HEADSET_ONLY = (" PRODUCER_G9 has only her one white headset: a thin white band over the top of the head, one round white cup at one side and one short thin white microphone arm that ends beside the mouth and never covers it. "
+                "HERO_V1 has no headset.")
+STUDIO_LIGHT = ("cool white studio spotlights #F4F7FA from above on the desk and the characters, the rest of the room falls into soft darkness, medium exposure, medium-high contrast, neutral-cool white balance.")
+MAKEUP = dict(
+    desc=("realistic dimensional 3D small make-up room behind the TV studio, seen from the place where the mirror hangs: along the left and the right edge of the picture stands one row each of round warm light bulbs #FFE2B0 in a white "
+          "frame, very near and out of focus; behind them a narrow white shelf with one powder box and one big soft powder puff #F1E3D6, one black make-up chair #2B2B2B, a plain dark-red wall #7A2E33 and one closed gray door #6B7075. The mirror itself is "
+          "never seen and nothing is reflected anywhere. No legible signs or words. Places never change: ANCHOR_G1 at the left of the screen, HERO_V1 at the right on the chair."),
+    palette=("bulbs #FFE2B0, frame white #F2F2EF, shelf #EDEDEA, chair #2B2B2B, wall dark red #7A2E33, door #6B7075, powder #F1E3D6, ankle monitor #1B1D20, tiny light #E53935"),
+)
+EVICTION = "one white sheet of paper with exactly ONE big red printed word, EVICTION #C8102E, across its upper half and only plain thin gray lines below it"
+CONTRACT = "one white sheet of paper with exactly ONE big black printed number, $12,000, in its middle and only plain thin gray lines around it"
+CLIPS += [
+    dict(  # ------------------------------------------------------------ 41
+        beat="Студиото. На големия монитор е снимката му от стълбите пред участъка, най-лошият му ден, а червената линия на рейтинга се качва над нея. „Ratings were never higher than when you panicked.“ — „I was scared.“ — „I know. It was beautiful.“ Тя гали екрана.",
+        cast=["HERO_V1", "PRODUCER_G9"], loc=STUDIO, set_text=PLACE_ONLY,
+        face_extra=HEADSET_ONLY + " In this clip HERO_V1 also wears one black ankle monitor on one leg; it is the only extra thing on him.",
+        presence=("in the starting still — PRODUCER_G9, HERO_V1. HERO_V1 also appears ONLY as one still photo on the studio monitor; the photo never moves and never speaks. Nobody else enters or leaves, nobody stands behind the cameras. No unannounced extra "
+                  "and no second main hero in the room."),
+        sound=("quick soft steps on a hard floor, a low quiet hum of a big studio, one soft tap of a hand on glass; no music."),
+        state=("The next day. HERO_V1 said yes to an unknown voice on the phone and came to the place all his fear came from. State carried in: he brought the toy dove, because he has nobody to leave it with; he still wears the ankle monitor."),
+        props=("At the left, on a black stand, one big flat studio monitor shows one still photo of HERO_V1 on gray stone steps with his mouth wide open in front of a red microphone #C8102E, and over the photo ONE thin red line #E53935 that climbs steeply "
+               "to the upper right corner; no words, letters or numbers. HERO_V1 carries in both rounded hands " + PEACE_BOX + ". " + ANKLE_ON + " PRODUCER_G9 holds nothing."),
+        light=STUDIO_LIGHT,
+        staging=("Wide low view from the studio floor: PRODUCER_G9 walks toward the viewer at the left of the middle, large; HERO_V1 follows two steps behind her at the right, smaller, the box in his hands; the big monitor with the photo stands at the left edge, turned to "
+                 "the viewer; far behind them the bright empty news desk in front of the navy wall with the world map. Both faces from the front, both eyes and mouths visible, clear space between the bodies. ON SCREEN and CAMERA AXIS LOCK: the monitor at the "
+                 "left edge, PRODUCER_G9 left of the middle, HERO_V1 at the right; nobody changes sides."),
+        shots=[
+            "SHOT 1 (0.0-4.6s) — WIDE LOW VIEW, static: PRODUCER_G9 walks fast toward the viewer and talks while walking. HERO_V1 follows with small quick steps and holds the box tight. Beside the monitor she stops; he stops too, sees his own open mouth on "
+            "the screen, and stands still. Visible: PRODUCER_G9, HERO_V1, the monitor.",
+            "SHOT 2 (4.6-10.0s) — MEDIUM TWO-SHOT from the same side, static, the monitor large at the left edge, PRODUCER_G9 beside it, HERO_V1 at the right with the box: he looks at the photo and says his line to it, not to her. She lays one rounded hand on the "
+            "glass, on the red line above his open mouth, as tenderly as on a child's drawing. He pulls the box with the dove a little closer to his chest. Visible: PRODUCER_G9, HERO_V1, the monitor.",
+        ],
+        lines=[("0.6-3.4", "PRODUCER_G9", "fast, bright, full of admiration", "Ratings were never higher than when you panicked."),
+               ("5.4-6.3", "HERO_V1", "quiet, honest", "I was scared."),
+               ("6.9-8.8", "PRODUCER_G9", "warm, dreamy, in love with the number", "I know. It was beautiful.")],
+        final=("Medium two-shot: PRODUCER_G9 at the left with her hand on the glowing monitor, HERO_V1 at the right holding the box with the white dove against his chest, looking at his own photo." + END_HOLD),
+        next_open=("a minute later at the white news desk, a front view from the place of the studio camera: HERO_V1 sits behind the desk at the right on the expert's chair, the small box with the white dove on the desk in front of him; PRODUCER_G9 stands at the left and "
+                   "leans on the desk."),
+        frame=("16:9 cinematic still, a frozen instant before any motion. A dark high television news studio seen from inside, wide low view from the shiny dark floor #23262B: far behind, one curved white news desk with a red front stripe #C8102E under bright "
+               "spotlights, empty, in front of a big navy-blue wall #14213D with a plain lighter-blue world map; one big black studio camera on wheels at the right edge; a black ceiling with small spotlights. Left of the middle, large, walking toward the viewer: PRODUCER_G9 "
+               "exactly as on her saved picture, a smooth white #FFFFFF toy-like figure with ONE plain white headset, her microphone arm beside the mouth and not covering it, nothing in her hands. Right, two steps behind her, smaller: " +
+               HERO_BARE.replace(", no accessory)", ")") + ", walking too, holding in both simple rounded white hands " + PEACE_BOX + "; around one leg, just above the foot, one black ankle monitor: a flat black strap with a small black box and one tiny red light. At the left "
+               "edge, on a black stand, one big flat monitor turned to the viewer, showing one photo of the same white hero alone on gray stone steps, his mouth wide open in front of a red microphone, and over the photo one thin red line that climbs steeply to the upper "
+               "right corner. Both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two characters in the room. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 42
+        beat="Водещото бюро, столът на експерта. „We want you as our war expert.“ — „But there's peace.“ — „Peace doesn't sell. Fear has a subscription.“ Докато го казва, тя избутва кутията с гълъба извън картината. Той се навежда да види къде отиде.",
+        cast=["HERO_V1", "PRODUCER_G9"], loc=STUDIO, set_text=PLACE_ONLY,
+        face_extra=HEADSET_ONLY + NO_FEET.format(what="white news desk"),
+        presence="in the starting still — PRODUCER_G9, HERO_V1. Nobody else enters or leaves, nobody stands behind the camera. No unannounced extra and no second main hero.",
+        sound=("a low quiet hum of a big studio, one short creak of a chair, the slow scrape of a cardboard box over a smooth desk; no music."),
+        state=("A minute later. She has put him on the chair where experts sit. State carried in: he saw his worst day on her monitor and she called it beautiful; the toy dove he bought with his last twenty dollars stands in front of him."),
+        props=("On the white desk #E9ECEF in front of HERO_V1 stands " + PEACE_BOX + "; nothing else lies on the desk. HERO_V1 wears nothing, both his rounded hands rest on the desk beside the box. PRODUCER_G9 holds nothing."),
+        light=STUDIO_LIGHT,
+        staging=("Front view at desk height from the place of the studio camera: behind the white desk HERO_V1 sits at the right, small on a big black chair; PRODUCER_G9 stands behind the desk at the left and leans toward him with one hand on the desk; the box with the dove "
+                 "stands on the desk in front of HERO_V1, between them; behind them the navy wall with the plain world map. Both faces turned three-quarter to the camera, both eyes and mouths visible. ON SCREEN and CAMERA AXIS LOCK: PRODUCER_G9 always at the left, HERO_V1 "
+                 "always at the right."),
+        shots=[
+            "SHOT 1 (0.0-5.0s) — MEDIUM-WIDE FRONT VIEW, static: PRODUCER_G9 makes her offer like a present. HERO_V1 looks at the dove, then at her, and answers carefully, as if she had not heard the news. Visible: PRODUCER_G9, HERO_V1, the dove box.",
+            "SHOT 2 (5.0-10.0s) — CLOSER TWO-SHOT from the same side, static: with her first sentence PRODUCER_G9 lays one rounded hand on the box; with her second sentence she slides the box with the dove slowly over the desk to the left, all the way out of the picture, "
+            "still smiling at him. HERO_V1 follows it with his whole head and then leans to the side to see where it went. Visible: PRODUCER_G9, HERO_V1, the dove box until it leaves the picture.",
+        ],
+        lines=[("0.6-2.7", "PRODUCER_G9", "bright, generous, like a present", "We want you as our war expert."),
+               ("3.4-4.5", "HERO_V1", "careful, polite", "But there's peace."),
+               ("5.5-6.8", "PRODUCER_G9", "friendly, matter-of-fact", "Peace doesn't sell."),
+               ("7.1-9.0", "PRODUCER_G9", "slower, delighted with her own words", "Fear has a subscription.")],
+        final=("Closer two-shot: the white desk is empty, PRODUCER_G9 smiles at the left, HERO_V1 at the right leans to the side with his giant head tilted, looking toward the left edge where the dove went." + END_HOLD),
+        next_open=("a few minutes later at the same desk, a low close view along the desk top: one contract with the number $12,000 lies in the foreground, HERO_V1 bends over it at the right, PRODUCER_G9 stands at the left with a black pen in her hand."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME television news studio as in the attached picture but seen from a NEW camera position: a front view at desk height, from the place where the TV camera stands. Across the lower part of the "
+               "picture the curved white news desk #E9ECEF with its red front stripe. Behind the desk at the right, small on a big black chair: " + HERO_BARE + ", both simple rounded white hands on the desk, looking at the producer. Behind the desk at the left, standing and leaning "
+               "toward him with one hand on the desk: PRODUCER_G9 exactly as on her saved picture, a smooth white #FFFFFF toy-like figure with ONE plain white headset, smiling. On the desk in front of him: " + PEACE_BOX + ". Behind them the big navy-blue wall #14213D with a "
+               "plain lighter-blue world map. The monitor with the photo and the studio camera are not in this view. Cool white spotlights from above, soft darkness around. Both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two "
+               "characters. " + FRAME_CLEAN),
+    ),
+    dict(  # ------------------------------------------------------------ 43
+        beat="Договорът: $12,000 на месец. „Twelve thousand dollars a month?“ — „Plus makeup.“ — „Someone told me: keep people talking.“ — „Exactly. On air.“ Съветът на ветерана става реклама. Тя слага писалката в ръката му и я затваря с двете си ръце.",
+        cast=["HERO_V1", "PRODUCER_G9"], loc=STUDIO, set_text=PLACE_ONLY,
+        face_extra=HEADSET_ONLY + NO_FEET.format(what="white news desk"),
+        presence="in the starting still — PRODUCER_G9, HERO_V1. Nobody else enters or leaves. No unannounced extra and no second main hero.",
+        sound=("a low quiet hum of a big studio, a soft rustle of paper, one small click of a pen; no music."),
+        state=("A few minutes later. HERO_V1 has no job, no savings and no bank account, and in front of him lies more money than he ever had. State carried in: the neighbor who lived through a real war told him what saves people is to keep talking; the producer has just "
+               "put his dove away."),
+        props=("On the white desk #E9ECEF in the foreground lies " + CONTRACT + ". PRODUCER_G9 holds one black pen #1E1E24 in one rounded hand. HERO_V1 wears nothing and holds nothing, both rounded hands lie on the desk at the two sides of the paper. The dove box is no longer "
+               "there."),
+        light=STUDIO_LIGHT,
+        staging=("Macro close view, the camera stands on the desk top itself: the contract lies flat, large and sharp in the foreground, its number $12,000 upright and readable for the viewer; right behind it at the right HERO_V1, very large, bending his giant head over the paper; at the left PRODUCER_G9, leaning in, the pen in her hand. "
+                 "Both faces turned three-quarter to the camera, both eyes and mouths visible. ON SCREEN and CAMERA AXIS LOCK: PRODUCER_G9 always at the left, HERO_V1 always at the right."),
+        shots=[
+            "SHOT 1 (0.0-4.6s) — LOW CLOSE VIEW along the desk, static: HERO_V1 reads the number, looks up at her and asks. PRODUCER_G9 answers at once, as if that were the small part. Visible: HERO_V1, PRODUCER_G9, the contract.",
+            "SHOT 2 (4.6-10.0s) — CLOSE TWO-SHOT from the same side, static: HERO_V1 remembers something and says it slowly and seriously, almost proud. PRODUCER_G9 nods with delight, puts the black pen into his rounded hand and closes both her hands around it. She lets go; he "
+            "looks at the pen in his hand and does not write. Visible: HERO_V1, PRODUCER_G9, the pen.",
+        ],
+        lines=[("0.8-2.8", "HERO_V1", "small, unbelieving", "Twelve thousand dollars a month?"),
+               ("3.2-4.1", "PRODUCER_G9", "fast, light, by the way", "Plus makeup."),
+               ("5.0-7.2", "HERO_V1", "slow, serious, remembering a friend", "Someone told me: keep people talking."),
+               ("7.7-9.1", "PRODUCER_G9", "delighted, quick", "Exactly. On air.")],
+        final=("Close two-shot: HERO_V1 at the right looks down at the black pen in his rounded hand, the paper with $12,000 unsigned below it, PRODUCER_G9 smiles at the left." + END_HOLD),
+        next_open=("late the same evening in the bathroom bunker, a view from the floor: HERO_V1 sits on the tiles beside the white bathtub at the left, the contract on his knee, a pen in his hand; at the right, under the closed wooden door, a sheet of paper "
+                   "with a red word pushes in."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, macro close view: the camera stands ON a smooth white desk top #E9ECEF, only a few centimeters above it, looking along the desk at two characters who are very near. The white desk top fills the whole lower "
+               "third of the picture from edge to edge; the front of the desk is not visible. Flat on the desk top, very near the camera, lies " + CONTRACT + ", the number upright and clearly readable for the viewer. Right behind the paper, at the right half of the picture, very "
+               "large and close: " + HERO_BARE + ", sitting behind the desk, bending forward so that his giant head hangs over the paper, his eyes looking down at the number, both simple rounded white hands lying flat on the desk at the two sides of the paper. At the left half, "
+               "a little behind him, large, leaning in: PRODUCER_G9 exactly as on her saved picture, a smooth white #FFFFFF toy-like figure with ONE plain white headset (one round cup with the microphone arm at the right side of the picture, only a small flat pad at the other "
+               "end of the band), smiling, holding up one black pen in one simple rounded white hand, looking at him. Behind them, strongly out of focus: a dark navy-blue wall #14213D with a plain lighter-blue world map and soft white studio spotlights. Both eyes and the whole "
+               "mouth of each face visible, clear space between the two heads. Only these two characters, no box, no other objects. " + CLEAN_BUT("the black number $12,000 on the paper")),
+    ),
+    dict(  # ------------------------------------------------------------ 44
+        beat="Банята, нощ. Под вратата се плъзга лист с червено EVICTION. „They're evicting me from a bathtub.“ Подлага заповедта под договора, на коляното си, и подписва: „Morals are expensive.“",
+        cast=["HERO_V1"], set_text=ROOM_ONLY,
+        face_extra=ANKLE_FACE,
+        loc=birthday_room("Places in this clip: the bathtub stands along the wall at the left; the closed wooden door is at the right; HERO_V1 sits on the floor at the left end of the bathtub. The TV, the washing machine and the helmet hook are outside "
+                          "the picture in every shot.",
+                          "paper #FAFAF7, eviction red #C8102E, pen #1E1E24, hallway light #F3C98B, ankle monitor #1B1D20, tiny light #E53935"),
+        presence="in the starting still — HERO_V1 is the only person. Whoever brings the paper stays outside and is never seen or heard. Nobody else enters or leaves. No unannounced extra and no second main hero.",
+        sound=("a quiet room at night, the whisper of paper sliding over tiles, soft steps going away outside, later the short scratch of a pen; no music."),
+        state=("Late the same evening. He took the contract home and has not signed it. State carried in: his neighbor's sentence is still in his head and the producer's pen is in his hand; the rent has not been paid since the bank closed his account."),
+        props=(ANKLE_ON + " He sits on the small gray floor tiles #9BA3A1 with bent knees. On his knee he holds " + CONTRACT + ", not signed, turned to him, so that its number is not seen; in the other rounded hand he holds the black pen #1E1E24 from the studio. Under the closed door two thirds of " + EVICTION +
+               " are already inside the room."),
+        light=("night; one weak warm bulb #FFD9A0 on the ceiling as the key light, a thin line of warm hallway light #F3C98B under the closed door, low exposure, medium contrast, warm white balance, soft shadows; never daylight."),
+        staging=("Low view from the floor: at the left HERO_V1, large, sits on the tiles beside the white bathtub, his whole body in the picture, his face turned three-quarter to the door, both eyes and the whole mouth visible; at the right the closed wooden door, and at its foot the "
+                 "white paper with the red word EVICTION coming in through the bright gap; between them empty floor. ON SCREEN and CAMERA AXIS LOCK: HERO_V1 always at the left, the door always at the right."),
+        shots=[
+            "SHOT 1 (0.0-5.4s) — FLOOR VIEW, static: the paper slides the rest of the way in under the door, glides over the tiles and stops in front of his foot. HERO_V1 looks up at the door, then down at the one red word, and says his line to the closed door. The door stays "
+            "closed. Visible: HERO_V1, the paper, the door.",
+            "SHOT 2 (5.4-10.0s) — MEDIUM CLOSE VIEW on HERO_V1 from the front, static: the sheet with the red word EVICTION now lies on his bent knee as something hard to write on, and the contract with the number $12,000 lies on top of it, so that the red word still shows below "
+            "it. For one second he stops with the pen over the paper. Then he signs with one short stroke and says his line without looking up. Visible: HERO_V1, both papers, the pen.",
+        ],
+        lines=[("2.8-5.0", "HERO_V1", "dry, tired, almost amused", "They're evicting me from a bathtub."),
+               ("7.9-9.2", "HERO_V1", "very quiet, flat, not proud", "Morals are expensive.")],
+        final=("Medium close view: HERO_V1 on the floor beside the bathtub, the signed contract on top of the red eviction notice on his knee, the pen still in his hand, looking down, mouth closed." + END_HOLD),
+        next_open=("the next evening in the make-up room of the TV studio, seen from the place of the mirror between two rows of warm bulbs: HERO_V1 sits on the black make-up chair at the right, ANCHOR_G1 stands beside him at the left."),
+        frame=("16:9 cinematic still, a frozen instant before any motion, in the SAME small bathroom as in the attached picture at night, but seen from a completely NEW camera position: the camera lies on the floor and looks along the small gray floor tiles #9BA3A1. At the right the closed light wooden "
+               "door #B98446; from under it slides in " + EVICTION + ", its right third still hidden under the door, the rest already inside, flat on the tiles, the red word readable; a thin line of warm light under the door. At the left, large, sitting on the floor tiles beside the one white "
+               "bathtub full of orange-labeled bean cans: " + HERO_BARE.replace(", no accessory)", ")") + ", knees bent, his whole body visible, his face three-quarter, looking down at the paper by the door. On his knee lies one other white sheet of paper with thin gray lines, in one simple rounded white "
+               "hand a black pen. Around one leg, just above the foot, one black ankle monitor: a flat black strap with a small black box and one tiny red light. Sea-green wall tiles #7FA9A0, one weak warm bulb from above, dim. Both eyes and the whole mouth visible. Only this one "
+               "character. " + CLEAN_BUT("the one red word EVICTION on the paper")),
+    ),
+    dict(  # ------------------------------------------------------------ 45
+        beat="Гримьорната. „The war. Did you ever believe it?“ — „Believe what?“ Мълчание. Водещият, който го изплаши и после го обяви за виновен, му подава ръка: „Welcome to the industry.“",
+        cast=["HERO_V1", "ANCHOR_G1"], loc=MAKEUP, set_text=PLACE_ONLY,
+        face_extra=" In this clip ANCHOR_G1 has only his one small white microphone on the chest and nothing on the legs; HERO_V1 has only one black ankle monitor on the leg at the right side of the picture, nothing on the chest.",
+        presence=("in the starting still — ANCHOR_G1, HERO_V1. Both are real figures in the room; there is no mirror picture and no reflection of anybody. Nobody else enters or leaves. No unannounced extra and no second main hero."),
+        sound=("a quiet small room, the low electric hum of the light bulbs, one soft pat of a powder puff; no music."),
+        state=("The next evening, ten minutes before his first broadcast. For the first time he sits next to the voice that started everything. State carried in: this anchor frightened him at breakfast and later called him the man who panicked the city; HERO_V1 signed the "
+               "contract last night."),
+        props=("On the narrow white shelf in the foreground stands one small open black powder box. ANCHOR_G1 holds one big soft powder puff #F1E3D6 in the rounded hand at the left of the picture. HERO_V1 sits on the black make-up chair, both hands in his lap. " + ANKLE_ON + " ANCHOR_G1 has no ankle monitor."),
+        light=("warm frontal light #FFE2B0 of the two rows of bulbs on both faces, the room behind them darker, medium exposure, low-medium contrast, warm white balance."),
+        staging=("View from the place of the mirror, at the height of the faces: one row of big round warm bulbs, out of focus, along the left edge and one along the right edge of the picture; between them ANCHOR_G1 stands at the left and HERO_V1 sits at the right, side by side, both "
+                 "faces from the front, both eyes and mouths visible, both looking at the viewer as if into a mirror. ON SCREEN and CAMERA AXIS LOCK: ANCHOR_G1 always at the left, HERO_V1 always at the right."),
+        shots=[
+            "SHOT 1 (0.0-4.9s) — MEDIUM TWO-SHOT from the place of the mirror, static: ANCHOR_G1 pats his own cheek once with the powder puff. HERO_V1 turns his giant head to him and asks what he has wanted to know since that breakfast. ANCHOR_G1 answers without turning "
+            "his head, honestly puzzled. Visible: ANCHOR_G1, HERO_V1.",
+            "SHOT 2 (4.9-10.0s) — CLOSER from the same side, from the waist up, static, the legs are now below the picture: nobody speaks; HERO_V1 waits for a smile that does not come. Then ANCHOR_G1 puts the puff down, turns to him and holds out one rounded hand between them. HERO_V1 looks at the hand, and slowly shakes it once. "
+            "Visible: ANCHOR_G1, HERO_V1, the handshake in the middle.",
+        ],
+        lines=[("1.2-3.2", "HERO_V1", "quiet, really wants to know", "The war. Did you ever believe it?"),
+               ("3.8-4.6", "ANCHOR_G1", "calm, honestly puzzled", "Believe what?"),
+               ("7.0-8.7", "ANCHOR_G1", "warm, low, private broadcast voice", "Welcome to the industry.")],
+        final=("Closer two-shot: the two rounded white hands joined in the middle, ANCHOR_G1 calm at the left, HERO_V1 at the right looking at the handshake." + END_HOLD),
+        next_open=("ten minutes later in the news studio, a low view from beside the big black studio camera with its small red light on: HERO_V1 sits alone behind the white news desk under the spotlights, one sheet of paper in his hands."),
+        frame=("16:9 cinematic still, a frozen instant before any motion. A small make-up room behind a TV studio, seen exactly from the place where the mirror hangs, so that the two characters look at the viewer; no mirror and no reflection is visible. Along the left edge and along the "
+               "right edge of the picture one row of big round warm glowing bulbs #FFE2B0 in a white frame, very near and out of focus. Across the bottom a narrow white shelf with one small open black powder box. At the left, standing: ANCHOR_G1 exactly as on his saved picture, a smooth white "
+               "#FFFFFF toy-like figure with ONE small white microphone on the chest, one big soft powder puff in the simple rounded white hand at the left of the picture. At the right, sitting on a black make-up chair #2B2B2B: " + HERO_BARE.replace(", no accessory)", ")") + ", nothing on his chest, both hands in his lap; around the lower leg at the right side of the picture, just above the foot, one black ankle monitor: a flat black strap with one small black box and one tiny red light; his face the same height as "
+               "the other face. Behind them a plain dark-red wall #7A2E33 and one closed gray door. Both faces from the front, both eyes and the whole mouth of each face visible, clear space between the bodies. Only these two characters. " + FRAME_CLEAN),
     ),
 ]
 
@@ -2048,11 +2222,11 @@ OUTLINE = [
     "Оръжейният: „Used once. Slightly embarrassed. Twenty bucks.“ — „What's that?“ — „Starter peace bundle. Also twenty bucks.“",
     "Офисът: „Is my job still here?“ На стола му седи фитнес инфлуенсърът. „Meet our new Head of Resilience.“ — „Bro! Thanks for the content!“",
     "Пейката, до него кутията с гълъба. Телефонът: „Is this the war guy?“ — „Who's asking?“ — „Television. Do you still panic?“ — „Professionally?“",
-    "Студиото: „Ratings were never higher than when you panicked.“",
-    "„We want you as our war expert.“ — „But there's peace.“ — „Peace doesn't sell. Fear has a subscription.“",
-    "Договорът: $12,000 на месец. „Someone told me: keep people talking.“ — „Exactly. On air.“",
-    "Заповед за изваждане под вратата; подписва договора на коляно: „Morals are expensive.“",
-    "Гримьорната: водещият му стиска ръката: „Welcome to the industry.“",
+    "Студиото: на монитора е най-лошият му ден. „Ratings were never higher than when you panicked.“ — „I was scared.“ — „I know. It was beautiful.“",
+    "„We want you as our war expert.“ — „But there's peace.“ — „Peace doesn't sell. Fear has a subscription.“ Тя избутва гълъба извън картината.",
+    "Договорът: „Twelve thousand dollars a month?“ — „Plus makeup.“ — „Someone told me: keep people talking.“ — „Exactly. On air.“ Слага писалката в ръката му.",
+    "Заповед за изваждане под вратата: „They're evicting me from a bathtub.“ Подписва договора върху нея, на коляно: „Morals are expensive.“",
+    "Гримьорната: „The war. Did you ever believe it?“ — „Believe what?“ Водещият му подава ръка: „Welcome to the industry.“",
     "В ефир чете: „World War 3 could start any minute.“",
     "Режисьорската: рейтингът скача, в паузата рекламата на курса. „Now sell the bundle.“",
     "В ефир продава собствените си консерви по $10: „Only three left.“",
@@ -2069,6 +2243,8 @@ assert len(OUTLINE) == N
 PROGRESS = [  # day, clips, status, notes
     (d + 1, f"{d * 5 + 1}–{d * 5 + 5}", "предстои", "") for d in range(11)
 ]
+PROGRESS[8] = (9, "41–45", "петте начални кадъра (`clip41-frame` … `clip45-frame`) са готови във Flow; предстоят клиповете", "Нов персонаж на екрана: PRODUCER_G9 (Zephyr), Portrait + Body са готови (29.12.2026). Съставки: 41, 42 и 43 = кадър + HERO_V1 + PRODUCER_G9; "
+               "44 = кадър + HERO_V1; 45 = кадър + HERO_V1 + ANCHOR_G1. Образци от готовото видео: `frames/day9-refs/`.")
 PROGRESS[7] = (8, "36–40", "36–39 са готови (29.12.2026): в `WW3-FULL.mp4`, 5:50–6:30, поправени без кредити; 40 предстои", "Съставки: 36 = кадър + HERO_V1 + ANCHOR_G1; 37 = кадър + HERO_V1 + CASHIER_G3; 38 = кадър + HERO_V1 + SELLER_G4; "
                "39 = кадър + HERO_V1 + BOSS_G2 + TRAINER_G5; 40 = кадър + HERO_V1. PRODUCER_G9 в 40 само се чува: гласът ѝ (Zephyr) се прави отделно и се слага при монтажа.")
 PROGRESS[6] = (7, "31–35", "готово (29.12.2026): в `WW3-FULL.mp4`, 5:00–5:50; 31, 33 и 35 са поправени, 32 е направен тук, без кредити", "Няма нови персонажи. Съставки: 31 и 32 = кадър + HERO_V1; 33 = кадър + HERO_V1 + GRANDPA_G6 + празната баня "

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Масата за петима (клип 6) без Flow: раздвижва frames/clip6-start.jpg на компютъра, 0 кредита.
    python animate_table_clip6.py <изход.mp4> voice=<само дядо.wav> [sound=<целият звук.wav>] [frames=0,48,90]  (проба: само тези кадри)
-   0.0-3.05 цялата маса, дядо слага лъжицата и слуша; 3.05-6.05 отблизо, отговаря; 6.05-10 чиниите се прибират една по една, остава само неговата.
+   0.0-3.1 цялата маса, дядо слага лъжицата и слуша; 3.1-5.6 отблизо, отговаря; 5.6-10 чиниите се прибират една по една, остава само неговата.
    Координатите са в пиксели на кадъра 1280x720."""
 import subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -56,7 +56,7 @@ def without(gone):
     return im
 def PLATE_SHADOW(n): return gaussian_filter(np.roll(PL, -6 * n + 3, 0), 1.2)
 STATES = [without(()), without(('near_r',)), without(('near_r', 'near_l')), without(('near_r', 'near_l', 'far_r'))]
-SWAP = (6.50, 7.26, 8.02)  # тук звъннят чиниите в sound_table_clip6.py
+SWAP = (6.10, 6.95, 7.80)  # тук звъннят чиниите в sound_table_clip6.py
 
 # --- лицето
 def up(im): return np.stack([np.clip(map_coordinates(im[..., q], np.mgrid[0:H * K, 0:W * K].astype(np.float32) / K - .5 + .5 / K, order=1, mode='nearest'), 0, 255) for q in range(3)], -1)
@@ -92,7 +92,7 @@ def camera(t):
     if t < 5.6: return 662, 300, 2.05 + .10 * (t - 3.1) / 2.5
     return 640 + 6 * ss(7.6, 10.4, t), 360 - 12 * ss(7.6, 10.4, t), 1.02 + .03 * (t - 5.6) / 4.4 + .27 * ss(7.6, 10.6, t)
 OW, OH = 1280, 720
-CLOCK = ([0, 3.05, 6.05, 10], [0, 3.1, 5.6, 10])  # истинската реплика на дядо е по-дълга от временната: часовникът на сцената се разтяга, без да се пренаписва
+CLOCK = ([0, 10], [0, 10])  # първоначалният ритъм, който Ralitsa хареса; ако реплика е по-дълга, тук сцената се разтяга
 def frame(i):
     r_t = i / FPS; t = float(np.interp(r_t, *CLOCK)); n = sum(r_t >= s - .15 for s in SWAP); im = BIG[n].copy()
     if n: a = float(ss(SWAP[n - 1] - .15, SWAP[n - 1] + .15, r_t)); im = BIG[n - 1] * (1 - a) + im * a
